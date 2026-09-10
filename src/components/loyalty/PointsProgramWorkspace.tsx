@@ -681,6 +681,21 @@ function EligibleItemsStep({
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+        <div aria-hidden="true" className="hidden xl:block" />
+        <div aria-hidden="true" className="hidden xl:block" />
+        <label className="text-sm font-bold">
+          Search Available Products
+          <span className="relative mt-2 block">
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+            <input
+              value={productSearch}
+              onChange={(event) => onProductSearchChange(event.target.value)}
+              className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`}
+              placeholder="Product #, barcode, name, department"
+            />
+          </span>
+        </label>
+
         <ProductTransferTable
           title="Eligible Items"
           products={eligibleProducts}
@@ -713,28 +728,14 @@ function EligibleItemsStep({
           </button>
         </div>
 
-        <div className="grid gap-3">
-          <label className="text-sm font-bold">
-            Search Available Products
-            <span className="relative mt-2 block">
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
-              <input
-                value={productSearch}
-                onChange={(event) => onProductSearchChange(event.target.value)}
-                className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`}
-                placeholder="Product #, barcode, name, department"
-              />
-            </span>
-          </label>
-          <ProductTransferTable
-            title="Available Products"
-            products={availableProducts}
-            selectedIds={selectedAvailableIds}
-            styles={styles}
-            empty={productsLoading ? "Loading products..." : "No available products match this search."}
-            onSelectedIdsChange={onSelectedAvailableIdsChange}
-          />
-        </div>
+        <ProductTransferTable
+          title="Available Products"
+          products={availableProducts}
+          selectedIds={selectedAvailableIds}
+          styles={styles}
+          empty={productsLoading ? "Loading products..." : "No available products match this search."}
+          onSelectedIdsChange={onSelectedAvailableIdsChange}
+        />
       </div>
 
       {productsError ? (
@@ -776,13 +777,13 @@ function ProductTransferTable({
   }
 
   return (
-    <section className={`overflow-hidden rounded-[8px] border ${styles.panel}`}>
+    <section className={`flex h-[460px] flex-col overflow-hidden rounded-[8px] border ${styles.panel}`}>
       <div className={`border-b px-4 py-3 ${styles.border}`}>
         <h3 className="text-sm font-extrabold">{title}</h3>
       </div>
-      <div className="max-h-[420px] overflow-auto">
+      <div className="min-h-0 flex-1 overflow-auto">
         <table className="w-full min-w-[460px] border-collapse text-left text-sm">
-          <thead>
+          <thead className={`sticky top-0 z-10 ${styles.panel}`}>
             <tr className={`border-b text-xs font-extrabold uppercase ${styles.border} ${styles.muted}`}>
               <th className="w-20 px-4 py-3">Select</th>
               <th className="px-4 py-3">Item #</th>
