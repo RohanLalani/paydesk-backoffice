@@ -21,6 +21,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { inventoryNavigation } from "@/src/features/inventory/navigation";
+import { loyaltyNavigation } from "@/src/features/loyalty/navigation";
 import { logsNavigation } from "@/src/features/logs/navigation";
 import { productSetupNavigation } from "@/src/features/product-setup/navigation";
 import { productNavigation } from "@/src/features/products/navigation";
@@ -224,10 +225,13 @@ export const primaryNavigation: PrimaryNavigationItem[] = [
   {
     key: "loyalty",
     label: "Loyalty",
-    href: "/loyalty",
+    href: "/loyalty/summary",
     icon: Gift,
     category: "setup",
+    match: ["/loyalty"],
     requires: "loyalty",
+    secondaryLabel: "Loyalty",
+    secondaryNavigation: loyaltyNavigation,
   },
   {
     key: "bank",
