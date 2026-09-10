@@ -1,4 +1,13 @@
-import { Gift } from "lucide-react";
+import {
+  BadgeCent,
+  CircleDollarSign,
+  Footprints,
+  Gift,
+  PackageSearch,
+  Stamp,
+  Trophy,
+  Users,
+} from "lucide-react";
 import type { SecondaryNavigationItem } from "@/src/features/navigation/primaryNavigation";
 
 export const loyaltyNavigation: SecondaryNavigationItem[] = [
@@ -8,6 +17,62 @@ export const loyaltyNavigation: SecondaryNavigationItem[] = [
     href: "/loyalty/summary",
     icon: Gift,
     description: "Review loyalty tools and rewards for this store.",
+    exact: true,
+  },
+  {
+    id: "customer-summary",
+    label: "Customer Summary",
+    href: "/loyalty/customer-summary",
+    icon: Users,
+    description: "Review customer loyalty participation and account details.",
+    exact: true,
+  },
+  {
+    id: "points-program",
+    label: "Points Program",
+    href: "/loyalty/points-program",
+    icon: BadgeCent,
+    description: "Configure points customers earn from purchases and redeem for rewards.",
+    exact: true,
+  },
+  {
+    id: "punch-card-program",
+    label: "Punch Card Program",
+    href: "/loyalty/punch-card-program",
+    icon: Stamp,
+    description: "Configure buy-count rewards, such as buy 9 coffees and get the 10th free.",
+    exact: true,
+  },
+  {
+    id: "visit-based-program",
+    label: "Visit-Based Program",
+    href: "/loyalty/visit-based-program",
+    icon: Footprints,
+    description: "Configure rewards customers earn after a set number of visits.",
+    exact: true,
+  },
+  {
+    id: "spend-based-program",
+    label: "Spend-Based Program",
+    href: "/loyalty/spend-based-program",
+    icon: CircleDollarSign,
+    description: "Configure rewards customers earn after spending a set dollar amount.",
+    exact: true,
+  },
+  {
+    id: "item-based-program",
+    label: "Item-Based Program",
+    href: "/loyalty/item-based-program",
+    icon: PackageSearch,
+    description: "Configure rewards tied to specific products or product groups.",
+    exact: true,
+  },
+  {
+    id: "tiered-loyalty-program",
+    label: "Tiered Loyalty Program",
+    href: "/loyalty/tiered-loyalty-program",
+    icon: Trophy,
+    description: "Configure loyalty levels based on spend, points, or visits.",
     exact: true,
   },
 ];
