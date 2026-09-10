@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Loader2, Search, Star } from "lucide-react";
 import { BackOfficeShell, type BackOfficeShellContext } from "@/src/components/layout/BackOfficeShell";
 import { PayDeskSwitch } from "@/src/components/ui/Switch";
+import { createPointsProgram } from "@/src/features/loyalty/api";
 import {
   listPriceBookProducts,
   type PriceBookProduct,
@@ -145,6 +146,9 @@ function PointsProgramContent({ capabilities, selectedStore, theme }: BackOffice
   const [productsLoading, setProductsLoading] = useState(false);
   const [productsError, setProductsError] = useState(false);
   const [isReviewing, setIsReviewing] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
+  const [saveMessage, setSaveMessage] = useState("");
 
   const pointsEarned = parsePositiveInteger(pointsAmount);
   const spendThresholdCents = parseMoneyToCents(spendAmount);
@@ -252,6 +256,8 @@ function PointsProgramContent({ capabilities, selectedStore, theme }: BackOffice
       return;
     }
 
+    setSaveError("");
+    setSaveMessage("");
     const nextStep = steps[stepIndex + 1];
 
     if (nextStep) {
@@ -281,6 +287,29 @@ function PointsProgramContent({ capabilities, selectedStore, theme }: BackOffice
     const selected = new Set(selectedEligibleIds);
     setEligibleProductIds((current) => current.filter((id) => !selected.has(id)));
     setSelectedEligibleIds([]);
+  }
+
+  async function saveProgram() {
+    if (!configuration || (needsEligibleItems && !configuration.eligibleProductIds.length)) {
+      setSaveError("Select at least one eligible product before saving this program.");
+      return;
+    }
+
+    setIsSaving(true);
+    setSaveError("");
+    setSaveMessage("");
+
+    try {
+      await createPointsProgram(selectedStore.id, {
+        ...configuration,
+        isActive: true,
+      });
+      setSaveMessage("Points program saved.");
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : "Could not save the points program.");
+    } finally {
+      setIsSaving(false);
+    }
   }
 
   if (!canUseLoyalty) {
@@ -375,8 +404,10 @@ function PointsProgramContent({ capabilities, selectedStore, theme }: BackOffice
               <SummaryField label="Eligible Products" value={requiresEligibleItems(configuration) ? String(configuration.eligibleProductIds.length) : "Not required for store-wide cashback"} mutedClass={styles.muted} />
             </dl>
             <p className={`mt-4 text-sm font-semibold leading-6 ${styles.muted}`}>
-              No program has been saved yet. Backend and database persistence still need to be added before this configuration can be stored.
+              Review the configuration, then save it for this store.
             </p>
+            {saveMessage ? <p className="mt-4 text-sm font-bold text-emerald-500">{saveMessage}</p> : null}
+            {saveError ? <p className="mt-4 text-sm font-bold text-red-500">{saveError}</p> : null}
           </div>
         ) : null}
 
@@ -392,12 +423,13 @@ function PointsProgramContent({ capabilities, selectedStore, theme }: BackOffice
           </button>
           <button
             type="button"
-            onClick={continueFlow}
-            disabled={!stepIsValid(step)}
+            onClick={isReviewing ? saveProgram : continueFlow}
+            disabled={isSaving || !stepIsValid(step)}
             className="inline-flex h-11 items-center justify-center gap-2 rounded-[7px] bg-[#4f2df2] px-5 text-sm font-extrabold text-white transition hover:bg-[#4322dd] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {stepIndex === steps.length - 1 ? "Review" : "Continue"}
-            <ArrowRight className="size-4" aria-hidden="true" />
+            {isSaving ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
+            {isReviewing ? "Save Program" : stepIndex === steps.length - 1 ? "Review" : "Continue"}
+            {!isReviewing ? <ArrowRight className="size-4" aria-hidden="true" /> : null}
           </button>
         </div>
       </section>
