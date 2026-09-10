@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Loader2, Search, Star } from "lucide-react";
 import { BackOfficeShell, type BackOfficeShellContext } from "@/src/components/layout/BackOfficeShell";
+import { PayDeskSwitch } from "@/src/components/ui/Switch";
 import {
   listPriceBookProducts,
   type PriceBookProduct,
@@ -11,6 +12,7 @@ import {
   calculatePointsEarned,
   centsToMoneyInput,
   parseMoneyToCents,
+  requiresEligibleItems,
   type PointsProgramConfiguration,
   type PointsRedemptionMode,
 } from "@/src/features/loyalty/pointsProgram";
@@ -56,6 +58,7 @@ const defaultConfiguration: PointsProgramConfiguration = {
   spendThresholdCents: 100,
   pointValueCents: 1,
   redemptionMode: "PRODUCTS",
+  cashbackStoreWide: true,
   eligibleProductIds: [],
 };
 
@@ -89,13 +92,13 @@ function parsePositiveInteger(value: string) {
   return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : null;
 }
 
-function getSteps(redemptionMode: PointsRedemptionMode): Array<{ id: StepId; label: string }> {
+function getSteps(requiresItems: boolean): Array<{ id: StepId; label: string }> {
   const steps: Array<{ id: StepId; label: string }> = [
     { id: "details", label: "Program Details" },
     { id: "rules", label: "Points & Redemption" },
   ];
 
-  if (redemptionMode !== "CASHBACK") {
+  if (requiresItems) {
     steps.push({ id: "items", label: "Eligible Items" });
   }
 
@@ -132,6 +135,7 @@ function PointsProgramContent({ capabilities, selectedStore, theme }: BackOffice
   const [spendAmount, setSpendAmount] = useState(centsToMoneyInput(defaultConfiguration.spendThresholdCents));
   const [pointValue, setPointValue] = useState(centsToMoneyInput(defaultConfiguration.pointValueCents));
   const [redemptionMode, setRedemptionMode] = useState<PointsRedemptionMode>(defaultConfiguration.redemptionMode);
+  const [cashbackStoreWide, setCashbackStoreWide] = useState(defaultConfiguration.cashbackStoreWide);
   const [eligibleProductIds, setEligibleProductIds] = useState<string[]>([]);
   const [selectedEligibleIds, setSelectedEligibleIds] = useState<string[]>([]);
   const [selectedAvailableIds, setSelectedAvailableIds] = useState<string[]>([]);
@@ -156,10 +160,12 @@ function PointsProgramContent({ capabilities, selectedStore, theme }: BackOffice
       spendThresholdCents,
       pointValueCents,
       redemptionMode,
+      cashbackStoreWide,
       eligibleProductIds,
     };
-  }, [eligibleProductIds, name, pointValueCents, pointsEarned, redemptionMode, spendThresholdCents]);
-  const steps = useMemo(() => getSteps(redemptionMode), [redemptionMode]);
+  }, [cashbackStoreWide, eligibleProductIds, name, pointValueCents, pointsEarned, redemptionMode, spendThresholdCents]);
+  const needsEligibleItems = requiresEligibleItems({ redemptionMode, cashbackStoreWide });
+  const steps = useMemo(() => getSteps(needsEligibleItems), [needsEligibleItems]);
   const stepIndex = Math.max(0, steps.findIndex((item) => item.id === step));
   const canUseLoyalty = capabilities.loyalty.available;
   const eligibleIdSet = useMemo(() => new Set(eligibleProductIds), [eligibleProductIds]);
@@ -222,12 +228,12 @@ function PointsProgramContent({ capabilities, selectedStore, theme }: BackOffice
   }, [loadProducts]);
 
   useEffect(() => {
-    if (redemptionMode === "CASHBACK" && step === "items") {
+    if (!needsEligibleItems && step === "items") {
       queueMicrotask(() => {
         setStep("rules");
       });
     }
-  }, [redemptionMode, step]);
+  }, [needsEligibleItems, step]);
 
   function stepIsValid(currentStep: StepId) {
     if (currentStep === "details") {
@@ -238,7 +244,7 @@ function PointsProgramContent({ capabilities, selectedStore, theme }: BackOffice
       return Boolean(pointsEarned && spendThresholdCents && pointValueCents && redemptionMode);
     }
 
-    return true;
+    return !(redemptionMode === "CASHBACK" && !cashbackStoreWide) || eligibleProductIds.length > 0;
   }
 
   function continueFlow() {
@@ -326,12 +332,14 @@ function PointsProgramContent({ capabilities, selectedStore, theme }: BackOffice
               spendThresholdCents={spendThresholdCents}
               pointValueCents={pointValueCents}
               redemptionMode={redemptionMode}
+              cashbackStoreWide={cashbackStoreWide}
               configuration={configuration}
               styles={styles}
               onPointsAmountChange={setPointsAmount}
               onSpendAmountChange={setSpendAmount}
               onPointValueChange={setPointValue}
               onRedemptionModeChange={setRedemptionMode}
+              onCashbackStoreWideChange={setCashbackStoreWide}
             />
           ) : null}
 
@@ -363,7 +371,8 @@ function PointsProgramContent({ capabilities, selectedStore, theme }: BackOffice
               <SummaryField label="Redemption Type" value={redemptionOptions.find((option) => option.mode === configuration.redemptionMode)?.label ?? configuration.redemptionMode} mutedClass={styles.muted} />
               <SummaryField label="Earning Rule" value={`${configuration.pointsEarned} points per ${formatCurrency(configuration.spendThresholdCents)} spent`} mutedClass={styles.muted} />
               <SummaryField label="Point Value" value={`1 point = ${formatCurrency(configuration.pointValueCents)}`} mutedClass={styles.muted} />
-              <SummaryField label="Eligible Products" value={configuration.redemptionMode === "CASHBACK" ? "Not required for cashback-only programs" : String(configuration.eligibleProductIds.length)} mutedClass={styles.muted} />
+              <SummaryField label="Cashback Scope" value={configuration.redemptionMode === "CASHBACK" && configuration.cashbackStoreWide ? "Store wide" : "Selected eligible products"} mutedClass={styles.muted} />
+              <SummaryField label="Eligible Products" value={requiresEligibleItems(configuration) ? String(configuration.eligibleProductIds.length) : "Not required for store-wide cashback"} mutedClass={styles.muted} />
             </dl>
             <p className={`mt-4 text-sm font-semibold leading-6 ${styles.muted}`}>
               No program has been saved yet. Backend and database persistence still need to be added before this configuration can be stored.
@@ -492,12 +501,14 @@ function RulesStep({
   spendThresholdCents,
   pointValueCents,
   redemptionMode,
+  cashbackStoreWide,
   configuration,
   styles,
   onPointsAmountChange,
   onSpendAmountChange,
   onPointValueChange,
   onRedemptionModeChange,
+  onCashbackStoreWideChange,
 }: {
   pointsAmount: string;
   spendAmount: string;
@@ -506,12 +517,14 @@ function RulesStep({
   spendThresholdCents: number | null;
   pointValueCents: number | null;
   redemptionMode: PointsRedemptionMode;
+  cashbackStoreWide: boolean;
   configuration: PointsProgramConfiguration | null;
   styles: ThemeClasses;
   onPointsAmountChange: (value: string) => void;
   onSpendAmountChange: (value: string) => void;
   onPointValueChange: (value: string) => void;
   onRedemptionModeChange: (value: PointsRedemptionMode) => void;
+  onCashbackStoreWideChange: (value: boolean) => void;
 }) {
   const examplePoints = configuration ? calculatePointsEarned(2500, configuration) : 0;
   const exampleDiscount = pointValueCents && pointsEarned ? pointsEarned * pointValueCents : 0;
@@ -556,6 +569,9 @@ function RulesStep({
             Example: {examplePoints.toLocaleString()} points earned on {formatCurrency(2500)} eligible spend.
           </p>
         )}
+        <p className={`mt-4 rounded-[8px] border p-4 text-sm font-semibold leading-6 ${styles.panel} ${styles.muted}`}>
+          All products in the store contribute toward earning points. Redemption eligibility only controls where those points can be used.
+        </p>
       </section>
 
       <section className={`rounded-[8px] border p-5 ${styles.nested}`}>
@@ -603,6 +619,22 @@ function RulesStep({
             );
           })}
         </div>
+
+        {redemptionMode === "CASHBACK" ? (
+          <div className={`mt-5 rounded-[8px] border p-4 ${styles.panel}`}>
+            <PayDeskSwitch
+              label="Store Wide"
+              helper={
+                cashbackStoreWide
+                  ? "All products in the store are eligible for cashback redemption. Turn this off to restrict cashback redemption to selected products."
+                  : "Cashback can only be redeemed against products selected in Eligible Items."
+              }
+              checked={cashbackStoreWide}
+              onChange={onCashbackStoreWideChange}
+              className="flex-row-reverse items-center justify-between"
+            />
+          </div>
+        ) : null}
       </section>
     </div>
   );

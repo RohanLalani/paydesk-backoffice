@@ -8,8 +8,17 @@ export type PointsProgramConfiguration = {
   spendThresholdCents: number;
   pointValueCents: number;
   redemptionMode: PointsRedemptionMode;
+  cashbackStoreWide: boolean;
   eligibleProductIds: string[];
 };
+
+export function requiresEligibleItems(configuration: Pick<PointsProgramConfiguration, "cashbackStoreWide" | "redemptionMode">) {
+  return (
+    configuration.redemptionMode === "PRODUCTS" ||
+    configuration.redemptionMode === "BOTH" ||
+    (configuration.redemptionMode === "CASHBACK" && !configuration.cashbackStoreWide)
+  );
+}
 
 export function calculatePointsEarned(eligibleSpendCents: number, configuration: PointsProgramConfiguration) {
   if (configuration.spendThresholdCents <= 0 || configuration.pointsEarned <= 0) {
