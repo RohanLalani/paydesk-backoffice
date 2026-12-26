@@ -68,7 +68,7 @@ export function QuickActions({ account, theme }: QuickActionsProps) {
               isPrimary
                 ? "border-action bg-action text-white hover:bg-action-hover"
                 : isDark
-                  ? "border-slate-400/15 bg-[#171d31] text-foreground hover:border-accent/60 hover:bg-[#1d2440]"
+                  ? "border-slate-400/15 bg-raised text-foreground hover:border-accent/60 hover:bg-tint"
                   : "border-line bg-white text-slate-800 hover:border-accent/60 hover:text-accent"
             }`}
           >

@@ -44,15 +44,15 @@ const styles = {
   light: {
     button:
       "border-line bg-white text-slate-700 hover:border-accent/50 hover:text-accent",
-    menu: "border-[#ddd6fe] bg-white text-slate-800 shadow-lg",
-    item: "hover:bg-[#f1efff]",
-    selected: "bg-[#f1efff] text-accent",
+    menu: "border-line bg-white text-slate-800 shadow-lg",
+    item: "hover:bg-tint",
+    selected: "bg-tint text-accent",
     muted: "text-slate-500",
   },
   dark: {
     button:
-      "border-indigo-200/10 bg-raised text-slate-300 hover:border-accent/60 hover:text-accent",
-    menu: "border-indigo-200/10 bg-raised text-slate-200 shadow-lg",
+      "border-line bg-raised text-slate-300 hover:border-accent/60 hover:text-accent",
+    menu: "border-line bg-raised text-slate-200 shadow-lg",
     item: "hover:bg-action/14",
     selected: "bg-action/18 text-accent",
     muted: "text-slate-400",

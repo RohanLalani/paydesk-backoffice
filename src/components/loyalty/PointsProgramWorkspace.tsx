@@ -75,7 +75,7 @@ function classesFor(theme: "light" | "dark"): ThemeClasses {
     border: isDark ? "border-slate-400/15" : "border-line",
     input: isDark
       ? "border-slate-400/15 bg-white/[0.04] text-white placeholder:text-slate-500"
-      : "border-line bg-white text-slate-950 placeholder:text-slate-400",
+      : "border-line bg-white text-slate-950 placeholder:text-slate-500",
     hover: isDark ? "hover:bg-white/[0.04]" : "hover:bg-background",
     selected: isDark ? "border-accent bg-action/18" : "border-accent bg-tint",
   };
@@ -320,7 +320,7 @@ function PointsProgramContent({ capabilities, selectedStore, theme }: BackOffice
         <p className={`mt-2 max-w-[720px] text-sm font-semibold leading-6 ${styles.muted}`}>
           Customers will earn points from purchases and redeem those points for rewards.
         </p>
-        <div className={`mt-8 rounded-[8px] border p-5 ${styles.nested}`}>
+        <div className="mt-5 border-t border-line pt-5">
           <h2 className="text-base font-bold tracking-normal">Feature unavailable</h2>
           <p className={`mt-2 text-sm font-semibold leading-6 ${styles.muted}`}>
             Loyalty is a paid service and is not active for the selected store.
@@ -407,7 +407,7 @@ function PointsProgramContent({ capabilities, selectedStore, theme }: BackOffice
             <p className={`mt-4 text-sm font-semibold leading-6 ${styles.muted}`}>
               Review the configuration, then save it for this store.
             </p>
-            {saveMessage ? <p className="mt-4 text-sm font-bold text-emerald-500">{saveMessage}</p> : null}
+            {saveMessage ? <p className="mt-4 text-sm font-bold text-accent">{saveMessage}</p> : null}
             {saveError ? <p className="mt-4 text-sm font-bold text-red-500">{saveError}</p> : null}
           </div>
         ) : null}
@@ -458,7 +458,7 @@ function Stepper({
 }) {
   return (
     <div>
-      <div className={`h-2 overflow-hidden rounded-full ${styles.isDark ? "bg-white/[0.06]" : "bg-tint"}`}>
+      <div className="h-2 overflow-hidden rounded-full bg-tint">
         <div
           className="h-full rounded-full bg-action transition-all"
           style={{ width: `${((currentIndex + 1) / steps.length) * 100}%` }}

@@ -71,7 +71,7 @@ function classesFor(theme: "light" | "dark"): ThemeClasses {
     border: isDark ? "border-slate-400/15" : "border-line",
     input: isDark
       ? "border-slate-400/15 bg-white/[0.04] text-white placeholder:text-slate-500"
-      : "border-line bg-white text-slate-950 placeholder:text-slate-400",
+      : "border-line bg-white text-slate-950 placeholder:text-slate-500",
     sticky: isDark ? "bg-raised" : "bg-white",
     hover: isDark ? "hover:bg-white/[0.04]" : "hover:bg-background",
   };
@@ -106,7 +106,7 @@ function ageLabel(value: number | null) {
 
 function boolBadge(value: boolean, yes = "Yes", no = "No") {
   return (
-    <span className={`inline-flex rounded-[4px] px-2 py-1 text-xs font-extrabold ${value ? "bg-emerald-500/15 text-emerald-500" : "bg-slate-500/15 text-slate-500"}`}>
+    <span className={`inline-flex rounded-[4px] px-2 py-1 text-xs font-extrabold ${value ? "bg-emerald-500/15 text-accent" : "bg-slate-500/15 text-slate-500"}`}>
       {value ? yes : no}
     </span>
   );
@@ -116,8 +116,8 @@ function marginDisplay(value: string | null) {
   if (!value) return EMPTY;
   const amount = Number(value);
   if (!Number.isFinite(amount)) return EMPTY;
-  if (amount < 0) return <span className="font-extrabold text-rose-500">{amount.toFixed(2)}% - Negative</span>;
-  if (amount === 0) return <span className="font-extrabold text-amber-500">0.00% - Zero</span>;
+  if (amount < 0) return <span className="font-extrabold text-danger">{amount.toFixed(2)}% - Negative</span>;
+  if (amount === 0) return <span className="font-extrabold text-caution">0.00% - Zero</span>;
   return `${amount.toFixed(2)}%`;
 }
 

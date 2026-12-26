@@ -599,7 +599,7 @@ function ItemsWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
   const cardClass = isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white";
   const inputClass = isDark
     ? "border-slate-400/15 bg-white/[0.04] text-foreground placeholder:text-slate-500 disabled:bg-white/[0.02] disabled:text-slate-500"
-    : "border-line bg-white text-slate-950 placeholder:text-slate-400 disabled:bg-slate-50 disabled:text-slate-500";
+    : "border-line bg-white text-slate-950 placeholder:text-slate-500 disabled:bg-slate-50 disabled:text-slate-500";
   const mutedClass = isDark ? "text-slate-400" : "text-slate-500";
   const selectedDepartment = departments.find((item) => item.id === form.departmentId);
   const visibleCategories = categories.filter(
@@ -611,7 +611,7 @@ function ItemsWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
   const inheritedTax = selectedDepartment?.defaultTax ?? taxes.find((item) => item.id === selectedDepartment?.defaultTaxId);
   const canSave = canEdit && !referenceLoading && departments.length > 0 && Boolean(selectedDepartment?.defaultTaxId || form.taxId);
   const validationCount = Object.values(fieldErrors).filter(Boolean).length;
-  const modeTone = mode === "edit" ? "bg-emerald-500/15 text-emerald-500" : mode === "create" ? "bg-sky-500/15 text-sky-500" : "bg-tint text-accent";
+  const modeTone = mode === "edit" ? "bg-emerald-500/15 text-accent" : mode === "create" ? "bg-sky-500/15 text-sky-500" : "bg-tint text-accent";
 
   return (
     <form onSubmit={handleSave} className="mx-auto w-full max-w-[1320px] space-y-6">
@@ -807,7 +807,7 @@ function ItemsWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
               </button>
             </div>
             <video ref={videoRef} className="mt-4 aspect-video w-full rounded-[8px] bg-black object-cover" muted playsInline />
-            <p className={`mt-3 text-sm font-semibold ${cameraError ? "text-rose-500" : mutedClass}`}>
+            <p className={`mt-3 text-sm font-semibold ${cameraError ? "text-danger" : mutedClass}`}>
               {cameraError || (isScanning ? "Point the camera at a barcode." : "Preparing camera...")}
             </p>
           </div>
@@ -823,7 +823,7 @@ function FormField({ label, error, required, helperText, children, className = "
       <span className="text-[13px] font-bold text-slate-500">{label}{required ? " (required)" : ""}</span>
       <span className="mt-2 block">{children}</span>
       {error ? (
-        <span className="mt-2 block min-h-4 text-xs font-bold text-rose-500">{error}</span>
+        <span className="mt-2 block min-h-4 text-xs font-bold text-danger">{error}</span>
       ) : (
         <span className="mt-2 block min-h-4 text-xs font-semibold leading-5 text-slate-500">{helperText}</span>
       )}
@@ -955,9 +955,9 @@ function MetricGrid({ values, className = "" }: { values: { discountPerUnit: num
 function InlineAlert({ tone, title, body, actionHref, actionLabel }: { tone: "info" | "success" | "warning" | "error"; title: string; body?: string; actionHref?: string; actionLabel?: string }) {
   const toneClass = {
     info: "border-line bg-tint text-accent",
-    success: "border-emerald-500/20 bg-emerald-500/10 text-emerald-600",
-    warning: "border-amber-500/25 bg-amber-500/10 text-amber-700",
-    error: "border-rose-500/25 bg-rose-500/10 text-rose-600",
+    success: "border-emerald-500/20 bg-emerald-500/10 text-accent",
+    warning: "border-amber-500/25 bg-amber-500/10 text-caution",
+    error: "border-rose-500/25 bg-rose-500/10 text-danger",
   }[tone];
   const Icon = tone === "success" ? CheckCircle2 : tone === "info" ? LoaderCircle : AlertCircle;
 
@@ -967,11 +967,11 @@ function InlineAlert({ tone, title, body, actionHref, actionLabel }: { tone: "in
         <Icon className={`mt-0.5 size-4 shrink-0 ${tone === "info" ? "animate-spin" : ""}`} aria-hidden="true" />
         <div className="min-w-0">
           <p className="text-sm font-extrabold">{title}</p>
-          {body ? <p className="mt-1 text-xs font-semibold leading-5 opacity-80">{body}</p> : null}
+          {body ? <p className="mt-1 text-xs font-semibold leading-5">{body}</p> : null}
         </div>
       </div>
       {actionHref && actionLabel ? (
-        <a href={actionHref} className="inline-flex h-9 shrink-0 items-center justify-center rounded-[7px] bg-white/80 px-3 text-xs font-extrabold text-slate-800 transition hover:bg-white">
+        <a href={actionHref} className="inline-flex h-9 shrink-0 items-center justify-center rounded-[7px] border border-line bg-surface px-3 text-xs font-semibold text-foreground transition hover:border-accent">
           {actionLabel}
         </a>
       ) : null}
@@ -1003,7 +1003,7 @@ function SecondaryButton({ children, inputClass, ...props }: ButtonHTMLAttribute
 
 function ActionBar({ isDark, mutedClass, updatedAt, mode, isSaving, canSave, inputClass, onReset }: { isDark: boolean; mutedClass: string; updatedAt: string | null; mode: FormMode; isSaving: boolean; canSave: boolean; inputClass: string; onReset: () => void }) {
   return (
-    <div className={`sticky bottom-0 z-10 rounded-[8px] border p-4 backdrop-blur sm:flex sm:items-center sm:justify-between ${isDark ? "border-slate-400/15 bg-night/90" : "border-line bg-background/90"}`}>
+    <div className={`sticky bottom-16 z-10 rounded-lg border p-4 lg:bottom-0 sm:flex sm:items-center sm:justify-between ${isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white"}`}>
       <p className={`text-xs font-semibold ${mutedClass}`}>
         {updatedAt ? `Last updated ${new Date(updatedAt).toLocaleString()}` : "Scan or enter a barcode before saving."}
       </p>

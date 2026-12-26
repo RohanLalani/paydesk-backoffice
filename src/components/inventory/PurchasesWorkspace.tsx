@@ -109,9 +109,9 @@ function classesFor(theme: "light" | "dark"): ThemeClasses {
     muted: isDark ? "text-slate-400" : "text-slate-500",
     input: isDark
       ? "border-slate-400/15 bg-white/[0.04] text-white placeholder:text-slate-500"
-      : "border-line bg-white text-slate-950 placeholder:text-slate-400",
+      : "border-line bg-white text-slate-950 placeholder:text-slate-500",
     hover: isDark ? "hover:bg-white/[0.04]" : "hover:bg-background",
-    selected: isDark ? "bg-[#261b62]/45" : "bg-tint",
+    selected: "bg-tint",
   };
 }
 

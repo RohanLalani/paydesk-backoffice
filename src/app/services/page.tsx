@@ -329,7 +329,7 @@ function ServicesContent({ selectedStore, capabilities, theme }: BackOfficeShell
         Manage included store features and optional paid services.
       </p>
 
-      {successMessage ? <p className="mt-5 rounded-[8px] border border-emerald-500/25 bg-emerald-500/10 p-3 text-sm font-bold text-emerald-500">{successMessage}</p> : null}
+      {successMessage ? <p className="mt-5 rounded-[8px] border border-emerald-500/25 bg-emerald-500/10 p-3 text-sm font-bold text-accent">{successMessage}</p> : null}
       {error ? <p className="mt-5 rounded-[8px] border border-red-500/25 bg-red-500/10 p-3 text-sm font-bold text-red-500">{error}</p> : null}
 
       <div className="mt-7 grid gap-5">

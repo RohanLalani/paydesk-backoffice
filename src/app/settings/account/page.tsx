@@ -23,21 +23,21 @@ const styles = {
   light: {
     screen:
       "bg-background text-slate-950",
-    frame: "border-line bg-[#f7f6fe]/95 shadow-lg",
+    frame: "border-line bg-surface",
     card: "border-line bg-white",
     muted: "text-slate-600",
     title: "text-slate-950",
     control: "border-line bg-white text-slate-700 hover:border-accent/60 hover:text-accent",
-    selected: "border-accent bg-[#edeaff] text-accent",
+    selected: "border-accent bg-tint text-accent",
   },
   dark: {
     screen:
       "bg-background text-foreground",
-    frame: "border-indigo-200/12 bg-[#071126]/94 shadow-lg",
-    card: "border-indigo-200/10 bg-raised/88",
+    frame: "border-line bg-surface",
+    card: "border-line bg-raised",
     muted: "text-slate-300",
-    title: "text-[#f3f1ff]",
-    control: "border-indigo-200/10 bg-raised text-slate-300 hover:border-accent/60 hover:text-accent",
+    title: "text-foreground",
+    control: "border-line bg-raised text-slate-300 hover:border-accent/60 hover:text-accent",
     selected: "border-accent bg-action/20 text-accent",
   },
 } satisfies Record<PayDeskTheme, Record<string, string>>;
@@ -109,7 +109,7 @@ export default function AccountSettingsPage() {
   return (
     <main data-paydesk-theme={theme} className={`min-h-dvh w-full px-4 py-6 sm:px-6 lg:px-8 ${themeStyles.screen}`}>
       <motion.section
-        className={`mx-auto min-h-[calc(100dvh-3rem)] w-full max-w-[900px] rounded-[14px] border p-5 backdrop-blur-xl sm:p-7 lg:p-9 ${themeStyles.frame}`}
+        className={`mx-auto min-h-[calc(100dvh-3rem)] w-full max-w-[900px] rounded-xl border p-5 sm:p-7 lg:p-9 ${themeStyles.frame}`}
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: "easeOut" }}

@@ -922,7 +922,7 @@ function Content({
   const panel = dark
     ? "border-slate-400/15 bg-raised"
     : "border-line bg-white";
-  const input = `mt-2 h-11 w-full rounded-[8px] border px-3 text-sm font-semibold outline-none focus:border-accent ${dark ? "border-slate-400/20 bg-slate-900" : "border-line bg-white"}`;
+  const input = `mt-2 h-11 w-full rounded-[8px] border px-3 text-sm font-semibold outline-none focus:border-accent ${dark ? "border-line bg-night" : "border-line bg-white"}`;
   const selectedIds = useMemo(
     () => new Set([...qualifying, ...rewards].map((p) => p.id)),
     [qualifying, rewards],
@@ -974,7 +974,7 @@ function Content({
                 {mode === "new" ? "Create Promotion" : "Edit Promotion"}
               </h1>
               {message && (
-                <p className="text-sm font-bold text-emerald-500">{message}</p>
+                <p className="text-sm font-bold text-accent">{message}</p>
               )}
             </div>
           </div>

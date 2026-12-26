@@ -26,7 +26,7 @@ export function SendToPosReviewPage({ href }: { href: string }) {
               </span>
             </div>
 
-            <div className={`mt-8 rounded-[8px] border p-5 ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background"}`}>
+            <div className="mt-5 border-t border-line pt-5">
               <p className={`text-sm font-semibold leading-6 ${isDark ? "text-slate-300" : "text-slate-600"}`}>
                 {item.placeholder}
               </p>

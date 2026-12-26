@@ -208,7 +208,7 @@ function ActivityLogsWorkspace({ theme, selectedStore }: BackOfficeShellContext)
                 key={event.id}
                 type="button"
                 onClick={() => void openDetail(event)}
-                className={`grid w-full grid-cols-[150px_160px_1fr_180px] gap-3 px-4 py-3 text-left text-sm transition ${selectedId === event.id ? (isDark ? "bg-white/[0.06]" : "bg-[#f3f0ff]") : isDark ? "hover:bg-white/[0.04]" : "hover:bg-background"}`}
+                className={`grid w-full grid-cols-[150px_160px_1fr_180px] gap-3 px-4 py-3 text-left text-sm transition ${selectedId === event.id ? "bg-tint" : isDark ? "hover:bg-white/[0.04]" : "hover:bg-background"}`}
               >
                 <span className="font-extrabold">{formatAuditLabel(event.action)}</span>
                 <span className={muted}>{formatAuditLabel(event.entityType)}</span>

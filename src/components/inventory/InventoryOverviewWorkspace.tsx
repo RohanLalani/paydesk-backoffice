@@ -141,8 +141,8 @@ function statusBadge(status: InventoryOverviewStatus) {
 }
 
 function statusClass(status: InventoryOverviewStatus) {
-  if (status === "NEGATIVE_STOCK") return "bg-rose-500/15 text-rose-500";
-  if (status === "OUT_OF_STOCK") return "bg-amber-500/15 text-amber-500";
+  if (status === "NEGATIVE_STOCK") return "bg-rose-500/15 text-danger";
+  if (status === "OUT_OF_STOCK") return "bg-amber-500/15 text-caution";
   return "bg-action/12 text-accent";
 }
 
@@ -284,7 +284,7 @@ function InventoryOverviewContent({ theme, selectedStore }: BackOfficeShellConte
       {error && !overview ? (
         <section className={`rounded-[8px] border p-6 ${styles.panel}`} aria-live="polite">
           <div className="flex items-start gap-3">
-            <AlertTriangle className="mt-0.5 size-5 shrink-0 text-rose-500" aria-hidden="true" />
+            <AlertTriangle className="mt-0.5 size-5 shrink-0 text-danger" aria-hidden="true" />
             <div>
               <h2 className="text-xl font-extrabold">Unable to load inventory overview</h2>
               <p className={`mt-2 text-sm font-semibold ${styles.muted}`}>
@@ -499,7 +499,7 @@ function CardShell({
           <h2 className="text-lg font-extrabold tracking-normal">{title}</h2>
         </div>
         {actionHref && actionLabel ? (
-          <Link href={actionHref} className="text-xs font-extrabold text-accent transition hover:text-[#3517c6]">
+          <Link href={actionHref} className="text-xs font-extrabold text-accent transition hover:underline">
             {actionLabel}
           </Link>
         ) : null}

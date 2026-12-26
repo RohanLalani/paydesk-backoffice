@@ -38,7 +38,7 @@ function Content({ storeId, dark }: { storeId: string; dark: boolean }) {
   const panel = dark
     ? "border-slate-400/15 bg-raised"
     : "border-line bg-white";
-  const input = `h-10 rounded-[8px] border px-3 text-sm font-semibold outline-none ${dark ? "border-slate-400/20 bg-slate-900" : "border-line bg-white"}`;
+  const input = `h-10 rounded-[8px] border px-3 text-sm font-semibold outline-none ${dark ? "border-line bg-night" : "border-line bg-white"}`;
   return (
     <section className={`rounded-[8px] border p-5 ${panel}`}>
       <div className="flex flex-wrap items-start justify-between gap-4">

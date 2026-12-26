@@ -40,8 +40,8 @@ function getThemeClasses(theme: "light" | "dark"): ThemeClasses {
     subtleText: isDark ? "text-slate-300" : "text-slate-700",
     border: isDark ? "border-slate-400/15" : "border-line",
     rowHover: isDark ? "hover:bg-white/[0.04]" : "hover:bg-background",
-    selectedRow: isDark ? "bg-action/15 text-white" : "bg-[#f3f0ff] text-slate-950",
-    selectedIndicator: isDark ? "before:bg-[#9b87ff]" : "before:bg-action",
+    selectedRow: "bg-tint text-foreground",
+    selectedIndicator: "before:bg-accent",
     control: isDark
       ? "border-slate-400/15 bg-white/[0.04] text-white"
       : "border-line bg-white text-slate-950",
@@ -235,7 +235,7 @@ function BulkActionBar({ classes, count, sending, onSend }: { classes: ThemeClas
           type="button"
           onClick={onSend}
           disabled={!count || sending}
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-[8px] bg-action px-5 text-sm font-extrabold text-white transition hover:bg-[#3f22d4] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-[8px] bg-action px-5 text-sm font-extrabold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30"
         >
           {sending ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Send className="size-4" aria-hidden="true" />}
           {sending ? "Sending to POS..." : "Send to POS"}
@@ -340,7 +340,7 @@ function MarginValue({ value }: { value: string | null }) {
   const isNegative = amount < 0;
 
   return (
-    <span className={isNegative ? "font-extrabold text-rose-500" : "font-semibold"}>
+    <span className={isNegative ? "font-extrabold text-danger" : "font-semibold"}>
       {amount.toFixed(2)}%{isNegative ? " - Warning: negative margin" : ""}
     </span>
   );
@@ -394,7 +394,7 @@ function DetailsPanel({
           <button
             type="button"
             onClick={onEdit}
-            className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-extrabold text-white transition hover:bg-[#3f22d4] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30"
+            className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-extrabold text-white transition hover:bg-action-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30"
           >
             <Pencil className="size-4" aria-hidden="true" />
             Edit Multi-Pack
@@ -456,7 +456,7 @@ function SendToPosDialog({
 
         <div className={`mt-5 rounded-[8px] border p-4 text-sm font-semibold ${classes.nested}`}>
           <p>Pending proposals: {count}</p>
-          <p className="mt-2 text-amber-500">This updates active multi-pack pricing.</p>
+          <p className="mt-2 text-caution">This updates active multi-pack pricing.</p>
         </div>
 
         <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
@@ -465,7 +465,7 @@ function SendToPosDialog({
             type="button"
             onClick={onConfirm}
             disabled={sending || !count}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-bold text-white transition hover:bg-[#3f22d4] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30"
           >
             {sending ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Send className="size-4" aria-hidden="true" />}
             {sending ? "Sending to POS..." : "Send to POS"}

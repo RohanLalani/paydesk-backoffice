@@ -450,7 +450,7 @@ export function MultiPackPricingWorkspace() {
                     </button>
                   </div>
                   <video ref={videoRef} className="mt-4 aspect-video w-full rounded-[8px] bg-black object-cover" muted playsInline />
-                  <p className={`mt-3 text-sm font-semibold ${cameraError ? "text-rose-500" : muted}`}>
+                  <p className={`mt-3 text-sm font-semibold ${cameraError ? "text-danger" : muted}`}>
                     {cameraError || (isScanning ? "Point the camera at a barcode." : "Preparing camera...")}
                   </p>
                 </div>

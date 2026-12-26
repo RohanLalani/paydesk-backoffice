@@ -125,7 +125,7 @@ export function VendorOrdersWorkspace({ selectedStore, theme }: VendorOrdersWork
       nested: isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background",
       input: isDark
         ? "border-slate-400/15 bg-white/[0.04] text-foreground placeholder:text-slate-500"
-        : "border-line bg-white text-slate-950 placeholder:text-slate-400",
+        : "border-line bg-white text-slate-950 placeholder:text-slate-500",
       muted: isDark ? "text-slate-400" : "text-slate-500",
       border: isDark ? "border-slate-400/15" : "border-line",
       tableHead: isDark ? "bg-white/[0.04] text-slate-300" : "bg-tint text-slate-600",
@@ -415,7 +415,7 @@ export function VendorOrdersWorkspace({ selectedStore, theme }: VendorOrdersWork
         })}
       </div>
 
-      {message ? <div className={`rounded-[8px] border p-3 text-sm font-bold text-emerald-500 ${styles.nested}`}>{message}</div> : null}
+      {message ? <div className={`rounded-[8px] border p-3 text-sm font-bold text-accent ${styles.nested}`}>{message}</div> : null}
       {error ? <div className={`rounded-[8px] border p-3 text-sm font-bold text-red-500 ${styles.nested}`}>{error}</div> : null}
 
       {tab === "orders" ? (
@@ -786,7 +786,7 @@ function VendorPricingPanel({
                     <td className="px-3 py-3 text-right font-semibold">{item.unitsPerCase}</td>
                     <td className="px-3 py-3 text-right font-semibold">{money(item.caseCost)}</td>
                     <td className="px-3 py-3 text-right font-semibold">{money(unitCost)}</td>
-                    <td className="px-3 py-3"><span className={`rounded-[6px] px-2 py-1 text-xs font-extrabold ${item.isActive ? "bg-emerald-500/15 text-emerald-500" : "bg-slate-500/15 text-slate-500"}`}>{item.isActive ? "Active" : "Inactive"}</span></td>
+                    <td className="px-3 py-3"><span className={`rounded-[6px] px-2 py-1 text-xs font-extrabold ${item.isActive ? "bg-emerald-500/15 text-accent" : "bg-slate-500/15 text-slate-500"}`}>{item.isActive ? "Active" : "Inactive"}</span></td>
                     <td className="px-3 py-3">
                       <div className="flex gap-2">
                         <button type="button" onClick={() => onEdit(item)} className={`h-9 rounded-[8px] border px-3 text-xs font-extrabold ${styles.input}`}>Edit</button>
@@ -822,9 +822,9 @@ function statusClass(status: VendorOrderStatus) {
     case "SENT":
       return "bg-sky-500/15 text-sky-500";
     case "PARTIALLY_RECEIVED":
-      return "bg-amber-500/15 text-amber-500";
+      return "bg-amber-500/15 text-caution";
     case "RECEIVED":
-      return "bg-emerald-500/15 text-emerald-500";
+      return "bg-emerald-500/15 text-accent";
     case "CANCELLED":
       return "bg-red-500/15 text-red-500";
     default:

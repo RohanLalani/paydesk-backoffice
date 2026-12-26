@@ -133,13 +133,13 @@ export function BackOfficeSidebar({
 
   return (
     <>
-      <aside className={`primary-nav hidden min-h-dvh w-[198px] shrink-0 px-3 py-4 lg:flex lg:h-dvh lg:min-h-0 lg:flex-col lg:overflow-y-auto lg:overscroll-contain`}>
+      <aside className="primary-nav hidden min-h-dvh w-[198px] shrink-0 px-3 py-4 lg:flex lg:h-dvh lg:min-h-0 lg:flex-col lg:overflow-y-auto lg:overscroll-contain">
         <div className="flex items-center gap-3">
           <span className="grid size-10 place-items-center rounded-[8px] bg-action text-white">
             <PanelsTopLeft className="size-5" aria-hidden="true" />
           </span>
           <div>
-            <p className={`text-lg font-bold leading-none tracking-tight text-white`}>PayDesk</p>
+            <p className="text-lg font-bold leading-none tracking-tight text-white">PayDesk</p>
             <p className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-300">
               Back Office
             </p>
@@ -192,7 +192,7 @@ export function BackOfficeSidebar({
         </nav>
       </aside>
 
-      <nav className={`fixed inset-x-0 bottom-0 z-30 grid grid-flow-col auto-cols-fr gap-1 border-t px-2 py-2 lg:hidden ${isDark ? "border-slate-400/15 bg-raised/95" : "border-line bg-white/95"}`} aria-label="Back office mobile">
+      <nav className={`fixed inset-x-0 bottom-0 z-30 grid h-16 grid-flow-col auto-cols-fr gap-1 border-t px-2 py-1.5 lg:hidden ${isDark ? "border-slate-400/15 bg-raised/95" : "border-line bg-white/95"}`} aria-label="Back office mobile">
         {mobileItems.map((item) => renderNavItem(item, true))}
       </nav>
     </>

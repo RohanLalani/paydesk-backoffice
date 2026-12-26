@@ -64,19 +64,19 @@ const themeStyles: Record<PayDeskTheme, LoginThemeStyles> = {
   dark: {
     screen:
       "bg-background",
-    card: "border border-indigo-200/10 bg-raised shadow-lg",
+    card: "border border-line bg-raised shadow-lg",
     logoShadow: "drop-shadow-[0_14px_30px_rgba(0,105,88,0.24)]",
     title: "text-foreground",
     subtitle: "text-slate-400",
     label: "text-slate-400",
     input:
-      "border-indigo-200/10 bg-night text-[#f3f1ff] placeholder:text-slate-400 focus:border-accent focus:ring-accent/20",
+      "border-line bg-night text-foreground placeholder:text-slate-500 focus:border-accent focus:ring-accent/20",
     icon: "text-slate-500",
     checkbox:
-      "border-indigo-200/20 bg-night",
+      "border-line bg-night",
     checkboxChecked:
       "border-accent bg-action shadow-[0_0_16px_rgba(0,105,88,0.28)]",
-    checkboxFocus: "peer-focus-visible:ring-[#9b8cff]/35",
+    checkboxFocus: "peer-focus-visible:ring-accent/35",
     helper: "text-slate-300",
     footer: "text-slate-400",
     footerLink: "text-slate-500 hover:text-accent",

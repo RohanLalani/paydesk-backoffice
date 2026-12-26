@@ -29,7 +29,6 @@ export function LoyaltySummaryWorkspace() {
 function LoyaltySummaryContent({ capabilities, selectedStore, theme }: BackOfficeShellContext) {
   const isDark = theme === "dark";
   const panel = isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white";
-  const nested = isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background";
   const muted = isDark ? "text-slate-400" : "text-slate-500";
   const border = isDark ? "border-slate-400/15" : "border-line";
   const hover = isDark ? "hover:bg-white/[0.04]" : "hover:bg-background";
@@ -67,7 +66,7 @@ function LoyaltySummaryContent({ capabilities, selectedStore, theme }: BackOffic
         <p className={`mt-2 max-w-[720px] text-sm font-semibold leading-6 ${muted}`}>
           Manage customer loyalty tools and rewards for this store.
         </p>
-        <div className={`mt-8 rounded-[8px] border p-5 ${nested}`}>
+        <div className="mt-5 border-t border-line pt-5">
           <h2 className="text-base font-bold tracking-normal">Feature unavailable</h2>
           <p className={`mt-2 text-sm font-semibold leading-6 ${muted}`}>
             Loyalty is a paid service and is not active for the selected store.

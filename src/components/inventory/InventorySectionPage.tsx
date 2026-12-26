@@ -26,7 +26,7 @@ export function InventorySectionPage({ href }: { href: string }) {
               </span>
             </div>
 
-            <div className={`mt-8 rounded-[8px] border p-5 ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background"}`}>
+            <div className="mt-5 border-t border-line pt-5">
               <h2 className="text-base font-bold tracking-normal">Coming soon</h2>
               <p className={`mt-2 text-sm font-semibold leading-6 ${isDark ? "text-slate-400" : "text-slate-500"}`}>
                 This workspace is ready for the {item.label.toLowerCase()} tools, but no backend business logic is wired up yet.

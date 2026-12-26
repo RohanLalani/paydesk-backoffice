@@ -28,7 +28,7 @@ export function RecentActivityCard({ activities, inventoryAlerts, topProducts, t
     >
       <div className="flex items-center justify-between">
         <h2 className={`text-sm font-bold ${isDark ? "text-foreground" : "text-slate-950"}`}>Recent Activity</h2>
-        <Link href="/reports" className={`text-xs font-extrabold transition ${isDark ? "text-accent hover:text-white" : "text-accent hover:text-[#3517c6]"}`}>
+        <Link href="/reports" className="text-xs font-extrabold transition text-accent hover:underline">
           View All
         </Link>
       </div>
@@ -39,7 +39,7 @@ export function RecentActivityCard({ activities, inventoryAlerts, topProducts, t
 
           return (
             <div key={activity.id} className="flex items-center gap-3">
-              <span className={`grid size-10 shrink-0 place-items-center rounded-[8px] ${isDark ? "bg-[#343653] text-accent" : "bg-[#edeaff] text-accent"}`}>
+              <span className="grid size-10 shrink-0 place-items-center rounded-[8px] bg-tint text-accent">
                 <Icon className="size-5" aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1">
@@ -56,13 +56,13 @@ export function RecentActivityCard({ activities, inventoryAlerts, topProducts, t
         )}
       </div>
 
-      <div className={`mt-6 rounded-[8px] border p-4 ${isDark ? "border-accent/35 bg-[#261b62]/50" : "border-[#c9c1ff] bg-tint"}`}>
-        <p className={`text-xs font-extrabold ${isDark ? "text-[#e7e2ff]" : "text-[#3517c6]"}`}>Inventory Alerts</p>
+      <div className="mt-6 rounded-[8px] border p-4 border-line bg-tint">
+        <p className="text-xs font-extrabold text-accent">Inventory Alerts</p>
         {inventoryAlerts.length ? (
           <div className="mt-3 space-y-3">
             {inventoryAlerts.map((alert) => (
               <div key={alert.id} className="flex items-center justify-between gap-3 text-sm font-semibold">
-                <span className={`min-w-0 truncate ${isDark ? "text-accent" : "text-[#473a8f]"}`}>{alert.name}</span>
+                <span className="min-w-0 truncate text-accent">{alert.name}</span>
                 <span className={isDark ? "text-red-200" : "text-red-600"}>
                   {alert.currentQuantity}/{alert.minInventory}
                 </span>
@@ -70,7 +70,7 @@ export function RecentActivityCard({ activities, inventoryAlerts, topProducts, t
             ))}
           </div>
         ) : (
-          <p className={`mt-2 text-sm font-semibold leading-6 ${isDark ? "text-accent" : "text-[#473a8f]"}`}>
+          <p className="mt-2 text-sm font-semibold leading-6 text-accent">
             No inventory alerts
           </p>
         )}
@@ -86,7 +86,7 @@ export function RecentActivityCard({ activities, inventoryAlerts, topProducts, t
                   <p className={`truncate text-sm font-bold ${isDark ? "text-foreground" : "text-slate-950"}`}>{product.name}</p>
                   <p className={`text-xs font-semibold ${isDark ? "text-slate-400" : "text-slate-500"}`}>{product.unitsSold} sold</p>
                 </div>
-                <strong className={`shrink-0 text-sm font-bold ${isDark ? "text-accent" : "text-accent"}`}>
+                <strong className="shrink-0 text-sm font-bold text-accent">
                   {formatDashboardCurrency(product.revenue)}
                 </strong>
               </div>

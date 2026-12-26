@@ -97,7 +97,7 @@ function StoreSettingsForm({ selectedStore, capabilities, theme }: BackOfficeShe
         </div>
       </div>
 
-      {message ? <p className="mt-4 text-sm font-bold text-emerald-500">{message}</p> : null}
+      {message ? <p className="mt-4 text-sm font-bold text-accent">{message}</p> : null}
       {error ? <p className="mt-4 text-sm font-bold text-red-500">{error}</p> : null}
 
       <button

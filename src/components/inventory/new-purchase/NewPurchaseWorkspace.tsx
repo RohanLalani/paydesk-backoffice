@@ -269,8 +269,8 @@ function classesFor(theme: "light" | "dark"): ThemeClasses {
     muted: isDark ? "text-slate-400" : "text-slate-500",
     input: isDark
       ? "border-slate-400/15 bg-white/[0.04] text-white placeholder:text-slate-500"
-      : "border-line bg-white text-slate-950 placeholder:text-slate-400",
-    subtle: isDark ? "bg-[#261b62]/35 text-[#d9d4ff]" : "bg-tint text-accent",
+      : "border-line bg-white text-slate-950 placeholder:text-slate-500",
+    subtle: "bg-tint text-accent",
   };
 }
 
@@ -522,7 +522,8 @@ function NewPurchaseContent(context: BackOfficeShellContext & { purchaseId?: str
 
   return (
     <section className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <h1 className="font-bold">{loadedPurchase ? "Purchase details" : "New purchase"}</h1>
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <Link href="/inventory/purchases" className={`inline-flex h-10 w-fit items-center gap-2 rounded-[8px] border px-3 text-sm font-extrabold transition ${styles.input}`}>
           <ArrowLeft className="size-4" aria-hidden="true" />
           Back to Purchases
@@ -536,7 +537,7 @@ function NewPurchaseContent(context: BackOfficeShellContext & { purchaseId?: str
         </div>
       ) : null}
       {isLockedPurchase ? (
-        <div className={`rounded-[8px] border border-amber-500/20 bg-amber-500/10 p-4 text-sm font-bold text-amber-600`}>
+        <div className="rounded-[8px] border border-amber-500/20 bg-amber-500/10 p-4 text-sm font-bold text-caution">
           This {loadedPurchase.status.toLowerCase()} purchase is read-only.
         </div>
       ) : null}
@@ -856,7 +857,7 @@ function DetailedPurchaseEntry({
         <p className={`mt-3 text-xs font-semibold leading-5 ${styles.muted}`}>
           Cost and retail changes from this purchase are kept in purchase form state here. Any Price Book effect must be enforced by the purchase API, including the purchase-date window rule.
         </p>
-        {message ? <p className="mt-2 text-xs font-extrabold text-emerald-500">{message}</p> : null}
+        {message ? <p className="mt-2 text-xs font-extrabold text-accent">{message}</p> : null}
       </div>
 
       <div className={`rounded-[8px] border p-3 ${styles.nested}`}>
@@ -871,9 +872,9 @@ function DetailedPurchaseEntry({
         <div className="max-h-[620px] overflow-auto">
           <table className="w-full min-w-[1320px] border-separate border-spacing-0 text-left text-sm">
             <thead className="sticky top-0 z-10">
-              <tr className={`${styles.isDark ? "bg-[#111b32]" : "bg-tint"} text-xs font-extrabold uppercase ${styles.muted}`}>
+              <tr className={`bg-background text-xs font-extrabold uppercase ${styles.muted}`}>
                 {visibleDataColumns.map((column) => (
-                  <th key={column.id} className={`border-b px-3 py-3 ${styles.border} ${column.align === "right" ? "text-right" : column.align === "center" ? "text-center" : ""} ${column.id === "expand" ? "sticky left-0 z-20 w-12" : ""} ${column.id === "select" ? "sticky left-12 z-20 w-12" : ""} ${column.id === "description" ? "sticky left-24 z-20 min-w-[260px]" : ""} ${styles.isDark ? "bg-[#111b32]" : "bg-tint"}`}>
+                  <th key={column.id} className={`border-b px-3 py-3 ${styles.border} ${column.align === "right" ? "text-right" : column.align === "center" ? "text-center" : ""} ${column.id === "expand" ? "sticky left-0 z-20 w-12" : ""} ${column.id === "select" ? "sticky left-12 z-20 w-12" : ""} ${column.id === "description" ? "sticky left-24 z-20 min-w-[260px]" : ""} bg-background`}>
                     {column.id === "select" ? <input ref={selectAllRef} type="checkbox" checked={lines.length > 0 && selectedIds.size === lines.length} onChange={(event) => setSelectedIds(event.target.checked ? new Set(lines.map((line) => line.id)) : new Set())} className="size-4 accent-accent" aria-label="Select all rows" /> : column.label}
                   </th>
                 ))}
@@ -961,7 +962,7 @@ function ReadOnlyCell({ column, line, selectedPayee, invoiceNumber, selected, ex
     productNumber: line.productNumber ?? EMPTY,
     barcode: line.barcode || EMPTY,
     quantity: calculated.quantity || 0,
-    description: <span className="inline-flex items-start gap-2">{warnings.length ? <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-500" aria-label="Row warnings" /> : null}{line.description || EMPTY}</span>,
+    description: <span className="inline-flex items-start gap-2">{warnings.length ? <AlertTriangle className="mt-0.5 size-4 shrink-0 text-caution" aria-label="Row warnings" /> : null}{line.description || EMPTY}</span>,
     priceGroup: line.priceGroupName || EMPTY,
     department: line.departmentName || EMPTY,
     category: line.categoryName || EMPTY,
@@ -1018,7 +1019,7 @@ function ExpandedLinePanel({ line, warnings, selectedPayee, invoiceNumber, style
         <SummaryField label="Extended retail" value={formatCurrency(calculated.extendedRetail)} />
         <SummaryField label="Margin after rebate" value={formatPercent(calculated.marginAfterRebate)} />
       </dl>
-      {warnings.length ? <ul className="mt-4 space-y-1 text-sm font-semibold text-amber-500">{warnings.map((warning) => <li key={warning}>{warning}</li>)}</ul> : null}
+      {warnings.length ? <ul className="mt-4 space-y-1 text-sm font-semibold text-caution">{warnings.map((warning) => <li key={warning}>{warning}</li>)}</ul> : null}
     </div>
   );
 }
@@ -1290,7 +1291,7 @@ function ScannerPurchaseEntry({ inputRef, storeId, departments, styles, onPendin
           <div className={`overflow-hidden rounded-[8px] border ${styles.panel}`}>
             <div className="max-h-[360px] overflow-auto">
               <table className="w-full min-w-[920px] text-left text-sm">
-                <thead className={`sticky top-0 z-10 ${styles.isDark ? "bg-[#111b32]" : "bg-tint"}`}>
+                <thead className="sticky top-0 z-10 bg-background">
                   <tr className={`border-b text-xs font-extrabold uppercase ${styles.border} ${styles.muted}`}>
                     {["Scan Code", "Description", "Qty", "Case Cost", "Department", "Entry Type", "Actions"].map((label) => <th key={label} className="px-3 py-3">{label}</th>)}
                   </tr>
@@ -1301,11 +1302,11 @@ function ScannerPurchaseEntry({ inputRef, storeId, departments, styles, onPendin
                     return (
                       <tr key={row.id} className={`border-b ${styles.border} ${warnings.length ? styles.isDark ? "bg-amber-500/10" : "bg-amber-50" : ""}`}>
                         <td className="px-3 py-3 font-semibold">{row.barcode}</td>
-                        <td className="px-3 py-3 font-semibold">{warnings.length ? <AlertTriangle className="mr-2 inline size-4 text-amber-500" /> : null}{row.description}</td>
+                        <td className="px-3 py-3 font-semibold">{warnings.length ? <AlertTriangle className="mr-2 inline size-4 text-caution" /> : null}{row.description}</td>
                         <td className="px-3 py-3 text-right font-semibold">{parseAmount(row.quantity)}</td>
                         <td className="px-3 py-3 text-right font-semibold">{row.caseCost ? formatCurrency(parseAmount(row.caseCost)) : EMPTY}</td>
                         <td className="px-3 py-3 font-semibold">{row.departmentName || EMPTY}</td>
-                        <td className="px-3 py-3"><span className={`rounded-[8px] px-2 py-1 text-xs font-extrabold ${row.scannerEntryType === "return" ? "bg-amber-500/15 text-amber-500" : styles.subtle}`}>{row.scannerEntryType === "return" ? "Return" : "Purchase"}</span></td>
+                        <td className="px-3 py-3"><span className={`rounded-[8px] px-2 py-1 text-xs font-extrabold ${row.scannerEntryType === "return" ? "bg-amber-500/15 text-caution" : styles.subtle}`}>{row.scannerEntryType === "return" ? "Return" : "Purchase"}</span></td>
                         <td className="px-3 py-3">
                           <div className="flex gap-2">
                             <button type="button" onClick={() => setEditingId(row.id)} disabled={savedReview} className={`grid size-9 place-items-center rounded-[8px] border disabled:cursor-not-allowed disabled:opacity-60 ${styles.input}`} aria-label={`Edit ${row.description}`}><Pencil className="size-4" /></button>
@@ -1330,7 +1331,7 @@ function ScannerPurchaseEntry({ inputRef, storeId, departments, styles, onPendin
         <span className="block">987654321098</span>
       </div>
 
-      {message ? <p className={`text-sm font-bold ${message.includes("Saved") ? "text-emerald-500" : "text-amber-500"}`}>{message}</p> : null}
+      {message ? <p className={`text-sm font-bold ${message.includes("Saved") ? "text-accent" : "text-caution"}`}>{message}</p> : null}
 
       {editingRow ? <ScannerEditPanel row={editingRow} departments={departments} styles={styles} onClose={() => setEditingId(null)} onUpdate={(patch) => updateReviewRow(editingRow.id, patch)} /> : null}
     </div>
@@ -1378,7 +1379,7 @@ function UnresolvedScanCodes({ items, styles, onRemove, onRetry }: { items: Unre
       <div className="mt-3 overflow-x-auto">
         <table className="w-full min-w-[720px] text-left text-sm">
           <thead><tr className={`border-b text-xs font-extrabold uppercase ${styles.border} ${styles.muted}`}>{["Scan Code", "Source", "Occurrences", "Reason", "Actions"].map((label) => <th key={label} className="px-3 py-2">{label}</th>)}</tr></thead>
-          <tbody>{items.map((item) => <tr key={item.id} className={`border-b ${styles.border}`}><td className="px-3 py-2 font-semibold">{item.scanCode}</td><td className="px-3 py-2 font-semibold">{item.entryType === "return" ? "Return" : "Purchase"}</td><td className="px-3 py-2 font-semibold">{item.occurrences}</td><td className="px-3 py-2 font-semibold text-amber-500">{item.reason}</td><td className="px-3 py-2"><button type="button" onClick={() => onRemove(item.id)} className={`h-9 rounded-[8px] border px-3 text-xs font-extrabold ${styles.input}`}>Remove</button></td></tr>)}</tbody>
+          <tbody>{items.map((item) => <tr key={item.id} className={`border-b ${styles.border}`}><td className="px-3 py-2 font-semibold">{item.scanCode}</td><td className="px-3 py-2 font-semibold">{item.entryType === "return" ? "Return" : "Purchase"}</td><td className="px-3 py-2 font-semibold">{item.occurrences}</td><td className="px-3 py-2 font-semibold text-caution">{item.reason}</td><td className="px-3 py-2"><button type="button" onClick={() => onRemove(item.id)} className={`h-9 rounded-[8px] border px-3 text-xs font-extrabold ${styles.input}`}>Remove</button></td></tr>)}</tbody>
         </table>
       </div>
     </section>
@@ -1446,7 +1447,7 @@ function PurchaseSummary({ header, selectedPayee, manual, summaryTable, warnings
         </dl>
         <div className={`rounded-[8px] border p-4 ${styles.nested}`}>
           <h3 className="font-extrabold">Validation warnings</h3>
-          {warnings.length ? <ul className="mt-3 space-y-2 text-sm font-semibold text-amber-500">{warnings.map((warning) => <li key={warning}>{warning}</li>)}</ul> : <p className={`mt-3 text-sm font-semibold ${styles.muted}`}>No warnings.</p>}
+          {warnings.length ? <ul className="mt-3 space-y-2 text-sm font-semibold text-caution">{warnings.map((warning) => <li key={warning}>{warning}</li>)}</ul> : <p className={`mt-3 text-sm font-semibold ${styles.muted}`}>No warnings.</p>}
         </div>
       </div>
       <DepartmentPurchaseSummaryTable summaryTable={summaryTable} styles={styles} />
@@ -1511,7 +1512,7 @@ function DepartmentPurchaseSummaryTable({ summaryTable, styles }: { summaryTable
 
 function SummaryTableRow({ label, totals, styles, tone, issue }: { label: string; totals: SummaryTotals; styles: ThemeClasses; tone?: "subtotal" | "grand"; issue?: boolean }) {
   const toneClass = tone === "grand" ? "bg-action text-white" : tone === "subtotal" ? styles.subtle : "";
-  const issueClass = issue ? "text-amber-500" : "";
+  const issueClass = issue ? "text-caution" : "";
   return (
     <tr className={`border-b ${styles.border} ${toneClass}`}>
       <td className={`px-4 py-3 font-extrabold ${issueClass}`}>{label}</td>

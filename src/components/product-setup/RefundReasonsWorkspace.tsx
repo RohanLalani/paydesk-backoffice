@@ -61,7 +61,7 @@ function RefundReasonsContent({
   const nestedClass = isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background";
   const inputClass = isDark
     ? "border-slate-400/15 bg-white/[0.04] text-foreground placeholder:text-slate-500 disabled:bg-white/[0.02] disabled:text-slate-500"
-    : "border-line bg-white text-slate-950 placeholder:text-slate-400 disabled:bg-slate-50 disabled:text-slate-500";
+    : "border-line bg-white text-slate-950 placeholder:text-slate-500 disabled:bg-slate-50 disabled:text-slate-500";
   const mutedClass = isDark ? "text-slate-400" : "text-slate-500";
 
   const refreshReasons = useCallback(async () => {
@@ -360,9 +360,9 @@ function Field({
 function Alert({ tone, title }: { tone: "success" | "warning" | "error"; title: string }) {
   const Icon = tone === "success" ? CheckCircle2 : AlertCircle;
   const toneClass = {
-    success: "border-emerald-500/20 bg-emerald-500/10 text-emerald-600",
+    success: "border-emerald-500/20 bg-emerald-500/10 text-accent",
     warning: "border-amber-500/20 bg-amber-500/10 text-amber-600",
-    error: "border-red-500/20 bg-red-500/10 text-red-600",
+    error: "border-red-500/20 bg-red-500/10 text-danger",
   }[tone];
 
   return (
@@ -379,7 +379,7 @@ function TableHeader({ children }: { children: string }) {
 
 function Badge({ tone, children }: { tone: "success" | "neutral"; children: string }) {
   const toneClass = {
-    success: "bg-emerald-500/15 text-emerald-500",
+    success: "bg-emerald-500/15 text-accent",
     neutral: "bg-slate-500/15 text-slate-500",
   }[tone];
 

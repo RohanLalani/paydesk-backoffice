@@ -84,7 +84,7 @@ function CategoriesWorkspaceContent({
   const nestedClass = isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background";
   const inputClass = isDark
     ? "border-slate-400/15 bg-white/[0.04] text-foreground placeholder:text-slate-500 disabled:bg-white/[0.02] disabled:text-slate-500"
-    : "border-line bg-white text-slate-950 placeholder:text-slate-400 disabled:bg-slate-50 disabled:text-slate-500";
+    : "border-line bg-white text-slate-950 placeholder:text-slate-500 disabled:bg-slate-50 disabled:text-slate-500";
   const mutedClass = isDark ? "text-slate-400" : "text-slate-500";
 
   if (detail) {
@@ -529,7 +529,7 @@ function TabButton({ active, onClick, children }: { active: boolean; onClick: ()
 }
 
 function Badge({ tone, children }: { tone: "success" | "neutral"; children: string }) {
-  return <span className={`inline-flex rounded-[6px] px-2 py-1 text-xs font-extrabold ${tone === "success" ? "bg-emerald-500/15 text-emerald-500" : "bg-slate-500/15 text-slate-500"}`}>{children}</span>;
+  return <span className={`inline-flex rounded-[6px] px-2 py-1 text-xs font-extrabold ${tone === "success" ? "bg-emerald-500/15 text-accent" : "bg-slate-500/15 text-slate-500"}`}>{children}</span>;
 }
 
 function Metric({ label, value, mutedClass }: { label: string; value: string | number; mutedClass: string }) {
@@ -552,7 +552,7 @@ function StatusMessages({ message, error }: { message: string; error: string }) 
 
 function Alert({ tone, title }: { tone: "success" | "error"; title: string }) {
   const Icon = tone === "success" ? CheckCircle2 : AlertCircle;
-  const toneClass = tone === "success" ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-600" : "border-red-500/20 bg-red-500/10 text-red-600";
+  const toneClass = tone === "success" ? "border-emerald-500/20 bg-emerald-500/10 text-accent" : "border-red-500/20 bg-red-500/10 text-danger";
   return <div className={`flex items-start gap-2 rounded-[8px] border p-3 text-sm font-bold ${toneClass}`} role={tone === "error" ? "alert" : "status"}><Icon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />{title}</div>;
 }
 

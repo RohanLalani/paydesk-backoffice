@@ -26,7 +26,7 @@ const themeStyles = {
   light: {
     screen:
       "bg-background text-slate-950",
-    frame: "border-line bg-surface shadow-lg",
+    frame: "border-line bg-surface",
     border: "border-line",
     title: "text-slate-950",
     subtitle: "text-slate-700",
@@ -38,14 +38,14 @@ const themeStyles = {
   dark: {
     screen:
       "bg-background text-foreground",
-    frame: "border-indigo-200/12 bg-raised shadow-lg",
-    border: "border-indigo-200/10",
-    title: "text-[#f3f1ff]",
+    frame: "border-line bg-raised",
+    border: "border-line",
+    title: "text-foreground",
     subtitle: "text-slate-300",
     logo: "text-accent",
-    input: "border-indigo-200/10 bg-night text-[#f3f1ff] placeholder:text-slate-500 focus:border-accent focus:ring-accent/20",
-    mutedButton: "border-indigo-200/10 bg-raised text-slate-300 hover:border-accent/60 hover:text-accent",
-    empty: "border-indigo-200/10 bg-raised/88 text-slate-300",
+    input: "border-line bg-night text-foreground placeholder:text-slate-500 focus:border-accent focus:ring-accent/20",
+    mutedButton: "border-line bg-raised text-slate-300 hover:border-accent/60 hover:text-accent",
+    empty: "border-line bg-raised text-slate-300",
   },
 } satisfies Record<PayDeskTheme, Record<string, string>>;
 
@@ -128,7 +128,7 @@ function SkeletonCard({ theme }: { theme: PayDeskTheme }) {
   return (
     <div
       className={`rounded-[8px] border p-4 ${
-        isDark ? "border-indigo-200/10 bg-raised/88" : "border-line bg-white"
+        isDark ? "border-line bg-raised" : "border-line bg-white"
       }`}
     >
       <div className="flex gap-4">
@@ -260,7 +260,7 @@ export function StoreSelector() {
               onClick={() => router.push("/settings/account")}
               className={`grid size-10 cursor-pointer place-items-center rounded-full border text-xs font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35 ${
                 theme === "dark"
-                  ? "border-indigo-200/20 bg-slate-800 text-foreground hover:border-accent/60 hover:bg-slate-700"
+                  ? "border-line bg-slate-800 text-foreground hover:border-accent/60 hover:bg-slate-700"
                   : "border-line bg-white text-slate-700 hover:border-accent/60 hover:text-accent"
               }`}
               aria-label="Account Settings"

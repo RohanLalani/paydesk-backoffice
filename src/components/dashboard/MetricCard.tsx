@@ -21,7 +21,7 @@ export function MetricCard({ metric, theme }: MetricCardProps) {
         </p>
         {Icon ? (
           <Icon
-            className={`size-4 ${isWarning ? "text-red-400" : isDark ? "text-accent" : "text-accent"}`}
+            className={`size-4 ${isWarning ? "text-danger" : "text-accent"}`}
             aria-hidden="true"
           />
         ) : null}
@@ -32,7 +32,7 @@ export function MetricCard({ metric, theme }: MetricCardProps) {
         </strong>
         <span
           className={`text-xs font-extrabold leading-5 ${
-            isWarning ? (isDark ? "text-red-300" : "text-red-700") : "text-accent"
+            isWarning ? "text-danger" : "text-accent"
           }`}
         >
           {metric.change}

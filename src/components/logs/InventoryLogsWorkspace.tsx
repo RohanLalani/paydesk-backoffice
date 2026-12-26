@@ -175,7 +175,7 @@ function InventoryLogsContent({ theme, selectedStore }: BackOfficeShellContext) 
                   <td className="px-4 py-3 font-semibold">{row.productBarcode ?? row.product?.barcode ?? "—"}</td>
                   <td className="px-4 py-3"><EventBadge actionType={row.actionType} /></td>
                   <td className="px-4 py-3 font-semibold">{row.quantityBefore}</td>
-                  <td className={`px-4 py-3 font-extrabold ${row.quantityChanged > 0 ? "text-emerald-500" : row.quantityChanged < 0 ? "text-red-500" : ""}`}>{formatChange(row.quantityChanged)}</td>
+                  <td className={`px-4 py-3 font-extrabold ${row.quantityChanged > 0 ? "text-accent" : row.quantityChanged < 0 ? "text-red-500" : ""}`}>{formatChange(row.quantityChanged)}</td>
                   <td className="px-4 py-3 font-semibold">{row.quantityAfter}</td>
                   <td className="max-w-[220px] px-4 py-3 font-semibold"><span className="block truncate">{reasonLabel(row)}</span></td>
                   <td className="max-w-[180px] px-4 py-3 font-semibold"><span className="block truncate">{referenceLabel(row)}</span></td>

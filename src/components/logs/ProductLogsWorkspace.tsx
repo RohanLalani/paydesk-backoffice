@@ -312,7 +312,7 @@ function ProductLogsWorkspace({ theme, selectedStore }: BackOfficeShellContext) 
               </thead>
               <tbody className="divide-y divide-slate-400/10">
                 {rows.map((row) => (
-                  <tr key={row.id} onClick={() => setSelectedRow(row)} className={`cursor-pointer transition ${selectedRow?.id === row.id ? (isDark ? "bg-white/[0.06]" : "bg-[#f3f0ff]") : isDark ? "hover:bg-white/[0.04]" : "hover:bg-background"}`}>
+                  <tr key={row.id} onClick={() => setSelectedRow(row)} className={`cursor-pointer transition ${selectedRow?.id === row.id ? "bg-tint" : isDark ? "hover:bg-white/[0.04]" : "hover:bg-background"}`}>
                     <td className="px-4 py-3 font-semibold">{formatTimestamp(row.timestamp)}</td>
                     <td className="px-4 py-3 font-bold">{row.productNumber ?? "-"}</td>
                     <td className="px-4 py-3 font-semibold">{row.barcode ?? "-"}</td>
