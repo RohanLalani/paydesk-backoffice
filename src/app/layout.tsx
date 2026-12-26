@@ -14,7 +14,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full bg-slate-950 text-white"><QueryProvider>{children}</QueryProvider></body>
+      <body className="min-h-full"><QueryProvider>{children}</QueryProvider></body>
     </html>
   );
 }

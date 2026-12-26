@@ -1,3 +1,13 @@
+import { BackOfficePlaceholderPage } from "@/src/components/layout/BackOfficePlaceholderPage";
+
 export default function ReportsPage() {
-  return <main className="p-6 text-slate-950">Reports</main>;
+  return (
+    <BackOfficePlaceholderPage
+      activeItem="analytics"
+      title="Reports"
+      description="Reports are not available yet."
+      actionHref="/dashboard"
+      actionLabel="Back to dashboard"
+    />
+  );
 }

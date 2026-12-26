@@ -36,9 +36,9 @@ function Content({ storeId, dark }: { storeId: string; dark: boolean }) {
       }),
   });
   const panel = dark
-    ? "border-slate-400/15 bg-[#0f172a]"
-    : "border-[#ded8f3] bg-white";
-  const input = `h-10 rounded-[8px] border px-3 text-sm font-semibold outline-none ${dark ? "border-slate-400/20 bg-slate-900" : "border-[#ded8f3] bg-white"}`;
+    ? "border-slate-400/15 bg-raised"
+    : "border-line bg-white";
+  const input = `h-10 rounded-[8px] border px-3 text-sm font-semibold outline-none ${dark ? "border-slate-400/20 bg-slate-900" : "border-line bg-white"}`;
   return (
     <section className={`rounded-[8px] border p-5 ${panel}`}>
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -52,7 +52,7 @@ function Content({ storeId, dark }: { storeId: string; dark: boolean }) {
         </div>
         <Link
           href="/products/promotions/new"
-          className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-extrabold text-white"
+          className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-action px-4 text-sm font-extrabold text-white"
         >
           <Plus className="size-4" />
           Add New Promotion
@@ -113,7 +113,7 @@ function Content({ storeId, dark }: { storeId: string; dark: boolean }) {
       <div className="mt-4 overflow-x-auto rounded-[8px] border border-slate-400/20">
         {query.isLoading ? (
           <div className="grid min-h-48 place-items-center">
-            <LoaderCircle className="size-6 animate-spin text-[#7c5cff]" />
+            <LoaderCircle className="size-6 animate-spin text-accent" />
           </div>
         ) : query.isError ? (
           <div className="p-8 text-center font-bold text-red-500">
@@ -121,14 +121,14 @@ function Content({ storeId, dark }: { storeId: string; dark: boolean }) {
           </div>
         ) : !query.data?.items.length ? (
           <div className="p-12 text-center">
-            <BadgePercent className="mx-auto size-10 text-[#7c5cff]" />
+            <BadgePercent className="mx-auto size-10 text-accent" />
             <h2 className="mt-3 font-extrabold">No promotions yet</h2>
             <p className="mt-2 text-sm text-slate-500">
               Create your first promotion to get started.
             </p>
             <Link
               href="/products/promotions/new"
-              className="mt-4 inline-flex rounded-[8px] bg-[#4f2df2] px-4 py-2 text-sm font-bold text-white"
+              className="mt-4 inline-flex rounded-[8px] bg-action px-4 py-2 text-sm font-bold text-white"
             >
               Add New Promotion
             </Link>
@@ -159,7 +159,7 @@ function Content({ storeId, dark }: { storeId: string; dark: boolean }) {
               {query.data.items.map((item) => (
                 <tr
                   key={item.id}
-                  className="cursor-pointer border-b border-slate-400/15 hover:bg-[#7c5cff]/10"
+                  className="cursor-pointer border-b border-slate-400/15 hover:bg-action/10"
                   onClick={() =>
                     (location.href = `/products/promotions/edit?id=${item.id}`)
                   }
@@ -174,7 +174,7 @@ function Content({ storeId, dark }: { storeId: string; dark: boolean }) {
                     {item.type.replaceAll("_", " ")}
                   </td>
                   <td className="px-3 py-3">
-                    <span className="rounded-full bg-[#7c5cff]/15 px-2 py-1 text-xs font-extrabold text-[#7c5cff]">
+                    <span className="rounded-full bg-action/15 px-2 py-1 text-xs font-extrabold text-accent">
                       {item.effectiveStatus}
                     </span>
                   </td>
@@ -188,7 +188,7 @@ function Content({ storeId, dark }: { storeId: string; dark: boolean }) {
                     <Link
                       href={`/products/promotions/edit?id=${item.id}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="font-bold text-[#7c5cff]"
+                      className="font-bold text-accent"
                     >
                       Edit
                     </Link>

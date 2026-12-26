@@ -76,14 +76,14 @@ function classesFor(theme: "light" | "dark"): ThemeClasses {
 
   return {
     isDark,
-    panel: isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white",
-    nested: isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]",
+    panel: isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white",
+    nested: isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background",
     input: isDark
-      ? "border-slate-400/15 bg-white/[0.04] text-[#f4f1ff] placeholder:text-slate-500 disabled:bg-white/[0.02] disabled:text-slate-500"
-      : "border-[#ded8f3] bg-white text-slate-950 placeholder:text-slate-400 disabled:bg-slate-50 disabled:text-slate-500",
+      ? "border-slate-400/15 bg-white/[0.04] text-foreground placeholder:text-slate-500 disabled:bg-white/[0.02] disabled:text-slate-500"
+      : "border-line bg-white text-slate-950 placeholder:text-slate-400 disabled:bg-slate-50 disabled:text-slate-500",
     muted: isDark ? "text-slate-400" : "text-slate-500",
-    border: isDark ? "border-slate-400/10" : "border-[#ded8f3]",
-    hover: isDark ? "hover:bg-white/[0.04]" : "hover:bg-[#fbfaff]",
+    border: isDark ? "border-slate-400/10" : "border-line",
+    hover: isDark ? "hover:bg-white/[0.04]" : "hover:bg-background",
   };
 }
 
@@ -248,7 +248,7 @@ function PayeesContent({ theme, selectedStore, canEdit }: BackOfficeShellContext
             type="button"
             onClick={openAddForm}
             disabled={!canEdit}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-extrabold text-white transition hover:bg-[#4322dd] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-extrabold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35"
           >
             <Plus className="size-4" aria-hidden="true" />
             Add Payee
@@ -274,7 +274,7 @@ function PayeesContent({ theme, selectedStore, canEdit }: BackOfficeShellContext
                 setPage(1);
               }}
               placeholder="Search payee, contact, phone, email, or address"
-              className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`}
+              className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 ${styles.input}`}
             />
           </label>
           <FormSelect
@@ -393,7 +393,7 @@ function PayeesContent({ theme, selectedStore, canEdit }: BackOfficeShellContext
                             type="button"
                             onClick={() => void setPayeeStatus(payee, true)}
                             disabled={!canEdit || statusChangingId === payee.id}
-                            className="inline-flex h-9 items-center gap-2 rounded-[8px] bg-[#4f2df2] px-3 text-xs font-bold text-white transition hover:bg-[#4322dd] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35"
+                            className="inline-flex h-9 items-center gap-2 rounded-[8px] bg-action px-3 text-xs font-bold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35"
                           >
                             {statusChangingId === payee.id ? <LoaderCircle className="size-3.5 animate-spin" aria-hidden="true" /> : <ToggleRight className="size-3.5" aria-hidden="true" />}
                             Activate
@@ -563,8 +563,8 @@ function PayeeFormDialog({
         aria-modal="true"
         aria-labelledby="payee-form-title"
         onKeyDown={trapFocus}
-        className={`max-h-[92dvh] w-full max-w-[760px] overflow-y-auto rounded-t-[18px] border p-5 shadow-[0_28px_90px_rgba(15,23,42,0.24)] sm:rounded-[14px] sm:p-6 ${
-          isDark ? "border-slate-400/15 bg-[#0b1224] text-[#f4f1ff]" : "border-[#ded8f3] bg-white text-slate-950"
+        className={`max-h-[92dvh] w-full max-w-[760px] overflow-y-auto rounded-t-[18px] border p-5 shadow-lg sm:rounded-[14px] sm:p-6 ${
+          isDark ? "border-slate-400/15 bg-raised text-foreground" : "border-line bg-white text-slate-950"
         }`}
       >
         <div className="flex items-start justify-between gap-4">
@@ -659,7 +659,7 @@ function PayeeFormDialog({
             <button type="button" onClick={onCancel} disabled={isSaving} className={`h-10 rounded-[8px] border px-4 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${styles.input}`}>
               Cancel
             </button>
-            <button type="submit" disabled={isSaving || !form.name.trim()} className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35">
+            <button type="submit" disabled={isSaving || !form.name.trim()} className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35">
               {isSaving ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : null}
               {isSaving ? "Saving..." : payee ? "Update Payee" : "Create Payee"}
             </button>
@@ -698,7 +698,7 @@ function ConfirmDialog({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/45 px-4 py-0 backdrop-blur-sm sm:items-center sm:py-6" role="presentation">
-      <div className={`w-full max-w-[520px] rounded-t-[18px] border p-5 shadow-[0_28px_90px_rgba(15,23,42,0.24)] sm:rounded-[14px] sm:p-6 ${styles.panel}`} role="dialog" aria-modal="true" aria-labelledby="confirm-payee-action-title">
+      <div className={`w-full max-w-[520px] rounded-t-[18px] border p-5 shadow-lg sm:rounded-[14px] sm:p-6 ${styles.panel}`} role="dialog" aria-modal="true" aria-labelledby="confirm-payee-action-title">
         <h2 id="confirm-payee-action-title" className="text-xl font-bold tracking-normal">{title}</h2>
         <p className={`mt-3 text-sm font-semibold leading-6 ${styles.muted}`}>{description}</p>
         <p className={`mt-4 rounded-[8px] border p-3 text-sm font-bold ${styles.nested}`}>{targetName}</p>
@@ -706,7 +706,7 @@ function ConfirmDialog({
           <button ref={cancelRef} type="button" onClick={onCancel} disabled={isProcessing} className={`h-10 rounded-[8px] border px-4 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${styles.input}`}>
             Cancel
           </button>
-          <button type="button" onClick={onConfirm} disabled={isProcessing} className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35">
+          <button type="button" onClick={onConfirm} disabled={isProcessing} className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35">
             {isProcessing ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : null}
             {isProcessing ? "Working..." : confirmLabel}
           </button>
@@ -796,7 +796,7 @@ function Pagination({
 }
 
 function inputClass(styles: ThemeClasses) {
-  return `h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 disabled:cursor-not-allowed ${styles.input}`;
+  return `h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 disabled:cursor-not-allowed ${styles.input}`;
 }
 
 function textOrNull(value: string) {

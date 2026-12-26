@@ -33,7 +33,7 @@ function JsonBlock({ label, value, isDark }: { label: string; value: unknown; is
   return (
     <div className="min-w-0">
       <h3 className="text-xs font-extrabold uppercase tracking-normal">{label}</h3>
-      <pre className={`mt-2 max-h-64 overflow-auto rounded-[8px] border p-3 text-xs leading-5 ${isDark ? "border-slate-400/15 bg-black/20 text-slate-200" : "border-[#ded8f3] bg-[#fbfaff] text-slate-700"}`}>
+      <pre className={`mt-2 max-h-64 overflow-auto rounded-[8px] border p-3 text-xs leading-5 ${isDark ? "border-slate-400/15 bg-black/20 text-slate-200" : "border-line bg-background text-slate-700"}`}>
         {JSON.stringify(value ?? null, null, 2)}
       </pre>
     </div>
@@ -107,12 +107,12 @@ function ActivityLogsWorkspace({ theme, selectedStore }: BackOfficeShellContext)
   };
 
   const isDark = theme === "dark";
-  const panel = isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white";
+  const panel = isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white";
   const muted = isDark ? "text-slate-400" : "text-slate-500";
-  const input = isDark ? "border-slate-400/15 bg-white/[0.04] text-white" : "border-[#ded8f3] bg-white text-slate-950";
+  const input = isDark ? "border-slate-400/15 bg-white/[0.04] text-white" : "border-line bg-white text-slate-950";
   const control = isDark
-    ? "border-slate-400/15 bg-white/[0.04] text-slate-200 hover:border-[#7c5cff]/60 disabled:text-slate-600"
-    : "border-[#ded8f3] bg-white text-slate-700 hover:border-[#7c5cff]/60 disabled:text-slate-300";
+    ? "border-slate-400/15 bg-white/[0.04] text-slate-200 hover:border-accent/60 disabled:text-slate-600"
+    : "border-line bg-white text-slate-700 hover:border-accent/60 disabled:text-slate-300";
 
   return (
     <section className="space-y-5">
@@ -196,7 +196,7 @@ function ActivityLogsWorkspace({ theme, selectedStore }: BackOfficeShellContext)
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_420px]">
         <div className={`overflow-hidden rounded-[8px] border ${panel}`}>
-          <div className={`grid grid-cols-[150px_160px_1fr_180px] gap-3 border-b px-4 py-3 text-xs font-extrabold uppercase ${isDark ? "border-slate-400/15 text-slate-400" : "border-[#ded8f3] text-slate-500"}`}>
+          <div className={`grid grid-cols-[150px_160px_1fr_180px] gap-3 border-b px-4 py-3 text-xs font-extrabold uppercase ${isDark ? "border-slate-400/15 text-slate-400" : "border-line text-slate-500"}`}>
             <span>Action</span>
             <span>Area</span>
             <span>Summary</span>
@@ -208,7 +208,7 @@ function ActivityLogsWorkspace({ theme, selectedStore }: BackOfficeShellContext)
                 key={event.id}
                 type="button"
                 onClick={() => void openDetail(event)}
-                className={`grid w-full grid-cols-[150px_160px_1fr_180px] gap-3 px-4 py-3 text-left text-sm transition ${selectedId === event.id ? (isDark ? "bg-white/[0.06]" : "bg-[#f3f0ff]") : isDark ? "hover:bg-white/[0.04]" : "hover:bg-[#fbfaff]"}`}
+                className={`grid w-full grid-cols-[150px_160px_1fr_180px] gap-3 px-4 py-3 text-left text-sm transition ${selectedId === event.id ? (isDark ? "bg-white/[0.06]" : "bg-[#f3f0ff]") : isDark ? "hover:bg-white/[0.04]" : "hover:bg-background"}`}
               >
                 <span className="font-extrabold">{formatAuditLabel(event.action)}</span>
                 <span className={muted}>{formatAuditLabel(event.entityType)}</span>
@@ -232,7 +232,7 @@ function ActivityLogsWorkspace({ theme, selectedStore }: BackOfficeShellContext)
               </div>
             ) : null}
           </div>
-          <div className={`flex items-center justify-between border-t px-4 py-3 text-sm font-bold ${isDark ? "border-slate-400/15" : "border-[#ded8f3]"}`}>
+          <div className={`flex items-center justify-between border-t px-4 py-3 text-sm font-bold ${isDark ? "border-slate-400/15" : "border-line"}`}>
             <span className={muted}>Page {page} of {totalPages}</span>
             <div className="flex gap-2">
               <button type="button" className={`h-10 rounded-[8px] border px-3 text-sm font-extrabold transition ${control}`} disabled={page <= 1} onClick={() => setPage((value) => Math.max(1, value - 1))}>
@@ -256,7 +256,7 @@ function ActivityLogsWorkspace({ theme, selectedStore }: BackOfficeShellContext)
                   {formatAuditLabel(selectedEvent.action)} / {formatAuditLabel(selectedEvent.entityType)}
                 </p>
               </div>
-              <div className={`grid gap-2 rounded-[8px] border p-3 text-sm font-semibold ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]"}`}>
+              <div className={`grid gap-2 rounded-[8px] border p-3 text-sm font-semibold ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background"}`}>
                 <span>Actor: {selectedEvent.actor?.name || selectedEvent.actor?.email || "System"}</span>
                 <span>Entity: {selectedEvent.entityName || selectedEvent.entityId || "Unavailable"}</span>
                 <span>When: {formatDate(selectedEvent.createdAt)}</span>

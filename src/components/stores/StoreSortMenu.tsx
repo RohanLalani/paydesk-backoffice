@@ -43,18 +43,18 @@ type StoreSortMenuProps = {
 const styles = {
   light: {
     button:
-      "border-[#d8d2ee] bg-white text-slate-700 hover:border-[#7c5cff]/50 hover:text-[#4f2df2]",
-    menu: "border-[#ddd6fe] bg-white text-slate-800 shadow-[0_18px_42px_rgba(15,23,42,0.14)]",
+      "border-line bg-white text-slate-700 hover:border-accent/50 hover:text-accent",
+    menu: "border-[#ddd6fe] bg-white text-slate-800 shadow-lg",
     item: "hover:bg-[#f1efff]",
-    selected: "bg-[#f1efff] text-[#4f2df2]",
+    selected: "bg-[#f1efff] text-accent",
     muted: "text-slate-500",
   },
   dark: {
     button:
-      "border-indigo-200/10 bg-[#0b1026] text-slate-300 hover:border-[#7c5cff]/60 hover:text-[#c8c1ff]",
-    menu: "border-indigo-200/10 bg-[#0b1026] text-slate-200 shadow-[0_22px_48px_rgba(0,0,0,0.36)]",
-    item: "hover:bg-[#4f2df2]/14",
-    selected: "bg-[#4f2df2]/18 text-[#c8c1ff]",
+      "border-indigo-200/10 bg-raised text-slate-300 hover:border-accent/60 hover:text-accent",
+    menu: "border-indigo-200/10 bg-raised text-slate-200 shadow-lg",
+    item: "hover:bg-action/14",
+    selected: "bg-action/18 text-accent",
     muted: "text-slate-400",
   },
 } satisfies Record<PayDeskTheme, Record<string, string>>;
@@ -100,7 +100,7 @@ export function StoreSortMenu({
     <div ref={rootRef} className="relative">
       <button
         type="button"
-        className={`grid size-12 shrink-0 place-items-center rounded-[8px] border transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35 ${themeStyles.button}`}
+        className={`grid size-12 shrink-0 place-items-center rounded-[8px] border transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35 ${themeStyles.button}`}
         aria-label="Sort stores"
         aria-expanded={isOpen}
         aria-haspopup="menu"
@@ -133,7 +133,7 @@ export function StoreSortMenu({
                   type="button"
                   role="menuitemradio"
                   aria-checked={selected}
-                  className={`flex w-full items-center justify-between gap-3 rounded-[6px] px-3 py-2.5 text-left text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7c5cff]/40 ${
+                  className={`flex w-full items-center justify-between gap-3 rounded-[6px] px-3 py-2.5 text-left text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 ${
                     selected ? themeStyles.selected : themeStyles.item
                   }`}
                   onClick={() => {

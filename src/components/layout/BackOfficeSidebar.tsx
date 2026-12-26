@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import {
   ChevronDown,
-  SlidersHorizontal,
+  PanelsTopLeft,
 } from "lucide-react";
 import type { AuthAccount } from "@/src/features/auth/types";
 import type { StoreCapabilities } from "@/src/features/stores/types";
@@ -98,13 +98,13 @@ export function BackOfficeSidebar({
   );
   const mobileItems = [dashboardItem, ...visibleItems].slice(0, 8);
 
-  const panelClass = isDark ? "border-slate-400/15 bg-[#0b1224]" : "border-[#ded8f3] bg-white";
+  const panelClass = isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white";
   const inactiveClass = isDark
     ? "text-slate-300 hover:bg-white/[0.05] hover:text-white"
-    : "text-slate-600 hover:bg-[#f0edff] hover:text-[#4f2df2]";
+    : "text-slate-600 hover:bg-tint hover:text-accent";
   const categoryControlClass = isDark
-    ? "border-slate-400/15 bg-white/[0.04] text-slate-200 hover:border-[#7c5cff]/60"
-    : "border-[#ded8f3] bg-[#fbfaff] text-slate-700 hover:border-[#7c5cff]/60 hover:text-[#4f2df2]";
+    ? "border-slate-400/15 bg-white/[0.04] text-slate-200 hover:border-accent/60"
+    : "border-line bg-background text-slate-700 hover:border-accent/60 hover:text-accent";
 
   function renderNavItem(item: PrimaryNavigationItem, compact = false) {
     const Icon = item.icon;
@@ -119,9 +119,9 @@ export function BackOfficeSidebar({
         title={item.label}
         className={
           compact
-            ? `grid h-12 place-items-center rounded-[8px] transition ${isActive ? "bg-[#4f2df2] text-white" : inactiveClass}`
-            : `group flex h-11 items-center gap-3 rounded-[8px] px-3 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35 ${
-                isActive ? "bg-[#4f2df2] text-white shadow-[0_14px_26px_rgba(79,45,242,0.28)]" : inactiveClass
+            ? `grid h-12 place-items-center rounded-[8px] transition ${isActive ? "bg-action text-white" : inactiveClass}`
+            : `group flex h-10 items-center gap-3 rounded-[8px] px-3 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35 ${
+                isActive ? "bg-action text-white" : inactiveClass
               }`
         }
       >
@@ -133,20 +133,20 @@ export function BackOfficeSidebar({
 
   return (
     <>
-      <aside className={`hidden min-h-dvh w-[232px] shrink-0 border-r px-5 py-5 md:flex md:h-dvh md:min-h-0 md:flex-col md:overflow-y-auto md:overscroll-contain ${panelClass}`}>
+      <aside className={`primary-nav hidden min-h-dvh w-[198px] shrink-0 px-3 py-4 lg:flex lg:h-dvh lg:min-h-0 lg:flex-col lg:overflow-y-auto lg:overscroll-contain`}>
         <div className="flex items-center gap-3">
-          <span className="grid size-10 place-items-center rounded-[8px] bg-[#4f2df2] text-white">
-            <SlidersHorizontal className="size-5" aria-hidden="true" />
+          <span className="grid size-10 place-items-center rounded-[8px] bg-action text-white">
+            <PanelsTopLeft className="size-5" aria-hidden="true" />
           </span>
           <div>
-            <p className={`text-lg font-extrabold leading-none ${isDark ? "text-[#f4f1ff]" : "text-slate-950"}`}>PayDesk</p>
-            <p className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.08em] text-slate-500">
+            <p className={`text-lg font-bold leading-none tracking-tight text-white`}>PayDesk</p>
+            <p className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-300">
               Back Office
             </p>
           </div>
         </div>
 
-        <nav className="mt-8 space-y-1" aria-label="Back office">
+        <nav className="mt-6 space-y-1" aria-label="Back office">
           {renderNavItem(dashboardItem)}
         </nav>
 
@@ -154,7 +154,7 @@ export function BackOfficeSidebar({
           <button
             type="button"
             onClick={() => setIsCategoryOpen((value) => !value)}
-            className={`flex h-10 w-full items-center justify-between gap-2 rounded-[8px] border px-3 text-sm font-extrabold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35 ${categoryControlClass}`}
+            className={`flex h-10 w-full items-center justify-between gap-2 rounded-[8px] border px-3 text-sm font-extrabold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35 ${categoryControlClass}`}
             aria-haspopup="menu"
             aria-expanded={isCategoryOpen}
           >
@@ -163,14 +163,14 @@ export function BackOfficeSidebar({
           </button>
 
           {isCategoryOpen ? (
-            <div className={`absolute left-0 right-0 z-40 mt-2 rounded-[8px] border p-1 shadow-[0_18px_40px_rgba(15,23,42,0.16)] ${panelClass}`} role="menu">
+            <div className={`absolute left-0 right-0 z-40 mt-2 rounded-[8px] border p-1 shadow-lg ${panelClass}`} role="menu">
               {sidebarCategories.map((category) => (
                 <button
                   key={category.key}
                   type="button"
                   onClick={() => handleSelectCategory(category.key)}
                   className={`flex h-9 w-full items-center rounded-[6px] px-3 text-left text-sm font-bold transition ${
-                    category.key === selectedCategory ? "bg-[#f0edff] text-[#4f2df2]" : inactiveClass
+                    category.key === selectedCategory ? "bg-tint text-accent" : inactiveClass
                   }`}
                   role="menuitem"
                 >
@@ -185,14 +185,14 @@ export function BackOfficeSidebar({
           {visibleItems.length ? (
             visibleItems.map((item) => renderNavItem(item))
           ) : (
-            <p className={`rounded-[8px] px-3 py-4 text-xs font-semibold leading-5 ${isDark ? "bg-white/[0.04] text-slate-400" : "bg-[#fbfaff] text-slate-500"}`}>
+            <p className={`rounded-[8px] px-3 py-4 text-xs font-semibold leading-5 ${isDark ? "bg-white/[0.04] text-slate-400" : "bg-background text-slate-500"}`}>
               {selectedCategoryMeta.empty}
             </p>
           )}
         </nav>
       </aside>
 
-      <nav className={`fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 gap-1 border-t px-2 py-2 md:hidden ${isDark ? "border-slate-400/15 bg-[#0b1224]/95" : "border-[#ded8f3] bg-white/95"}`} aria-label="Back office mobile">
+      <nav className={`fixed inset-x-0 bottom-0 z-30 grid grid-flow-col auto-cols-fr gap-1 border-t px-2 py-2 lg:hidden ${isDark ? "border-slate-400/15 bg-raised/95" : "border-line bg-white/95"}`} aria-label="Back office mobile">
         {mobileItems.map((item) => renderNavItem(item, true))}
       </nav>
     </>

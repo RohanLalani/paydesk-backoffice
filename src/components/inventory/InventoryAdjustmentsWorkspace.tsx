@@ -54,11 +54,11 @@ function InventoryAdjustmentsContent({
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
 
-  const cardClass = isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white";
-  const nestedClass = isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]";
+  const cardClass = isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white";
+  const nestedClass = isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background";
   const inputClass = isDark
-    ? "border-slate-400/15 bg-white/[0.04] text-[#f4f1ff] placeholder:text-slate-500 disabled:bg-white/[0.02] disabled:text-slate-500"
-    : "border-[#ded8f3] bg-white text-slate-950 placeholder:text-slate-400 disabled:bg-slate-50 disabled:text-slate-500";
+    ? "border-slate-400/15 bg-white/[0.04] text-foreground placeholder:text-slate-500 disabled:bg-white/[0.02] disabled:text-slate-500"
+    : "border-line bg-white text-slate-950 placeholder:text-slate-400 disabled:bg-slate-50 disabled:text-slate-500";
   const mutedClass = isDark ? "text-slate-400" : "text-slate-500";
 
   const refreshData = useCallback(async () => {
@@ -238,13 +238,13 @@ function InventoryAdjustmentsContent({
                 }}
                 disabled={!canEdit || isSaving || isLookingUp}
                 placeholder="Scan, type, or paste barcode"
-                className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 disabled:cursor-not-allowed ${inputClass}`}
+                className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 disabled:cursor-not-allowed ${inputClass}`}
               />
               <button
                 type="button"
                 onClick={() => void handleLookup()}
                 disabled={!canEdit || isSaving || isLookingUp}
-                className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35"
+                className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35"
               >
                 {isLookingUp ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <PackageSearch className="size-4" aria-hidden="true" />}
                 Lookup
@@ -262,7 +262,7 @@ function InventoryAdjustmentsContent({
               disabled={!canEdit || isSaving}
               inputMode="numeric"
               placeholder="-3"
-              className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 disabled:cursor-not-allowed ${inputClass}`}
+              className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 disabled:cursor-not-allowed ${inputClass}`}
             />
           </Field>
 
@@ -274,7 +274,7 @@ function InventoryAdjustmentsContent({
                 setFieldErrors((current) => ({ ...current, reasonId: undefined }));
               }}
               disabled={!canEdit || isSaving || !reasons.length}
-              className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 disabled:cursor-not-allowed ${inputClass}`}
+              className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 disabled:cursor-not-allowed ${inputClass}`}
             >
               <option value="">{reasons.length ? "Select reason" : "No active reasons"}</option>
               {reasons.map((reason) => (
@@ -300,7 +300,7 @@ function InventoryAdjustmentsContent({
           <button
             type="submit"
             disabled={!canEdit || isSaving || !product || !reasonId || !/^-?\d+$/.test(adjustment.trim()) || Number(adjustment) === 0}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35"
           >
             {isSaving ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Save className="size-4" aria-hidden="true" />}
             {isSaving ? "Applying..." : "Apply Adjustment"}
@@ -323,7 +323,7 @@ function InventoryAdjustmentsContent({
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search product, barcode, product #, or reason"
-            className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 ${inputClass}`}
+            className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 ${inputClass}`}
           />
         </label>
 
@@ -336,7 +336,7 @@ function InventoryAdjustmentsContent({
           ) : visibleLogs.length ? (
             <div className="overflow-x-auto">
               <table className="min-w-[1040px] text-left text-sm">
-                <thead className={isDark ? "bg-white/[0.04] text-slate-400" : "bg-[#f0edff] text-slate-600"}>
+                <thead className={isDark ? "bg-white/[0.04] text-slate-400" : "bg-tint text-slate-600"}>
                   <tr>
                     <TableHeader>Date</TableHeader>
                     <TableHeader>Product</TableHeader>
@@ -350,7 +350,7 @@ function InventoryAdjustmentsContent({
                 </thead>
                 <tbody>
                   {visibleLogs.map((log) => (
-                    <tr key={log.id} className={`border-t ${isDark ? "border-slate-400/10" : "border-[#ded8f3]"}`}>
+                    <tr key={log.id} className={`border-t ${isDark ? "border-slate-400/10" : "border-line"}`}>
                       <td className={`px-4 py-3 font-semibold ${mutedClass}`}>{formatDateTime(log.createdAt)}</td>
                       <td className="px-4 py-3 font-bold">
                         <div>{log.productName ?? log.product?.name ?? "Unknown product"}</div>

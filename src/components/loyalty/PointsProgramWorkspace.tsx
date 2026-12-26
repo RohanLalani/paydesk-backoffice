@@ -69,15 +69,15 @@ function classesFor(theme: "light" | "dark"): ThemeClasses {
 
   return {
     isDark,
-    panel: isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white",
-    nested: isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]",
+    panel: isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white",
+    nested: isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background",
     muted: isDark ? "text-slate-400" : "text-slate-500",
-    border: isDark ? "border-slate-400/15" : "border-[#ded8f3]",
+    border: isDark ? "border-slate-400/15" : "border-line",
     input: isDark
       ? "border-slate-400/15 bg-white/[0.04] text-white placeholder:text-slate-500"
-      : "border-[#ded8f3] bg-white text-slate-950 placeholder:text-slate-400",
-    hover: isDark ? "hover:bg-white/[0.04]" : "hover:bg-[#fbfaff]",
-    selected: isDark ? "border-[#7c5cff] bg-[#4f2df2]/18" : "border-[#7c5cff] bg-[#f0edff]",
+      : "border-line bg-white text-slate-950 placeholder:text-slate-400",
+    hover: isDark ? "hover:bg-white/[0.04]" : "hover:bg-background",
+    selected: isDark ? "border-accent bg-action/18" : "border-accent bg-tint",
   };
 }
 
@@ -327,7 +327,7 @@ function PointsProgramContent({ capabilities, selectedStore, theme }: BackOffice
           </p>
           <a
             href="/settings/store/services"
-            className="mt-4 inline-flex h-10 items-center rounded-[7px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35"
+            className="mt-4 inline-flex h-10 items-center rounded-[7px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35"
           >
             Manage services
           </a>
@@ -426,7 +426,7 @@ function PointsProgramContent({ capabilities, selectedStore, theme }: BackOffice
             type="button"
             onClick={isReviewing ? saveProgram : continueFlow}
             disabled={isSaving || !stepIsValid(step)}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-[7px] bg-[#4f2df2] px-5 text-sm font-extrabold text-white transition hover:bg-[#4322dd] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-[7px] bg-action px-5 text-sm font-extrabold text-white transition hover:bg-action-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSaving ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
             {isReviewing ? "Save Program" : stepIndex === steps.length - 1 ? "Review" : "Continue"}
@@ -458,9 +458,9 @@ function Stepper({
 }) {
   return (
     <div>
-      <div className={`h-2 overflow-hidden rounded-full ${styles.isDark ? "bg-white/[0.06]" : "bg-[#f0edff]"}`}>
+      <div className={`h-2 overflow-hidden rounded-full ${styles.isDark ? "bg-white/[0.06]" : "bg-tint"}`}>
         <div
-          className="h-full rounded-full bg-[#4f2df2] transition-all"
+          className="h-full rounded-full bg-action transition-all"
           style={{ width: `${((currentIndex + 1) / steps.length) * 100}%` }}
         />
       </div>
@@ -474,7 +474,7 @@ function Stepper({
               key={item.id}
               className={`flex items-center gap-3 rounded-[8px] border p-3 ${active ? styles.selected : styles.nested}`}
             >
-              <span className={`grid size-8 shrink-0 place-items-center rounded-full text-xs font-extrabold ${active ? "bg-[#4f2df2] text-white" : "bg-slate-500/15 text-slate-500"}`}>
+              <span className={`grid size-8 shrink-0 place-items-center rounded-full text-xs font-extrabold ${active ? "bg-action text-white" : "bg-slate-500/15 text-slate-500"}`}>
                 {state === "complete" ? <Check className="size-4" aria-hidden="true" /> : index + 1}
               </span>
               <span>
@@ -516,7 +516,7 @@ function ProgramDetailsStep({
           value={name}
           onChange={(event) => onNameChange(event.target.value)}
           placeholder="Sa Vapes Rewards"
-          className={`mt-2 h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`}
+          className={`mt-2 h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-accent/20 ${styles.input}`}
         />
       </label>
       {showError ? (
@@ -582,7 +582,7 @@ function RulesStep({
               step="1"
               value={pointsAmount}
               onChange={(event) => onPointsAmountChange(event.target.value)}
-              className={`mt-2 h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`}
+              className={`mt-2 h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-accent/20 ${styles.input}`}
             />
           </label>
           <label className="text-sm font-bold">
@@ -591,7 +591,7 @@ function RulesStep({
               inputMode="decimal"
               value={spendAmount}
               onChange={(event) => onSpendAmountChange(event.target.value)}
-              className={`mt-2 h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`}
+              className={`mt-2 h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-accent/20 ${styles.input}`}
             />
           </label>
         </div>
@@ -615,7 +615,7 @@ function RulesStep({
             inputMode="decimal"
             value={pointValue}
             onChange={(event) => onPointValueChange(event.target.value)}
-            className={`mt-2 h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`}
+            className={`mt-2 h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-accent/20 ${styles.input}`}
           />
         </label>
         {!pointValueCents ? (
@@ -638,11 +638,11 @@ function RulesStep({
                 key={option.mode}
                 type="button"
                 onClick={() => onRedemptionModeChange(option.mode)}
-                className={`rounded-[8px] border p-4 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/25 ${isSelected ? styles.selected : styles.panel}`}
+                className={`rounded-[8px] border p-4 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/25 ${isSelected ? styles.selected : styles.panel}`}
                 aria-pressed={isSelected}
               >
                 <span className="flex items-center gap-2 text-sm font-extrabold">
-                  <Star className="size-4 text-[#4f2df2]" aria-hidden="true" />
+                  <Star className="size-4 text-accent" aria-hidden="true" />
                   {option.label}
                 </span>
                 <span className={`mt-2 block text-xs font-semibold leading-5 ${styles.muted}`}>
@@ -723,7 +723,7 @@ function EligibleItemsStep({
             <input
               value={productSearch}
               onChange={(event) => onProductSearchChange(event.target.value)}
-              className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`}
+              className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-accent/20 ${styles.input}`}
               placeholder="Product #, barcode, name, department"
             />
           </span>
@@ -774,7 +774,7 @@ function EligibleItemsStep({
       {productsError ? (
         <div className={`rounded-[8px] border p-4 ${styles.nested}`}>
           <p className="text-sm font-bold text-red-500">Unable to load products.</p>
-          <button type="button" onClick={onRetry} className="mt-3 h-10 rounded-[7px] bg-[#4f2df2] px-4 text-sm font-bold text-white">
+          <button type="button" onClick={onRetry} className="mt-3 h-10 rounded-[7px] bg-action px-4 text-sm font-bold text-white">
             {productsLoading ? <Loader2 className="mr-2 inline size-4 animate-spin" aria-hidden="true" /> : null}
             Retry
           </button>
@@ -831,7 +831,7 @@ function ProductTransferTable({
                     type="checkbox"
                     checked={selectedSet.has(product.id)}
                     onChange={() => toggleProduct(product.id)}
-                    className="size-4 accent-[#4f2df2]"
+                    className="size-4 accent-accent"
                     aria-label={`Select ${product.name}`}
                   />
                 </td>

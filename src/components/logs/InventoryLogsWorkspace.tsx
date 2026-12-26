@@ -30,12 +30,12 @@ function InventoryLogsContent({ theme, selectedStore }: BackOfficeShellContext) 
   const [error, setError] = useState("");
 
   const isDark = theme === "dark";
-  const panel = isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white";
+  const panel = isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white";
   const muted = isDark ? "text-slate-400" : "text-slate-500";
-  const input = isDark ? "border-slate-400/15 bg-white/[0.04] text-white" : "border-[#ded8f3] bg-white text-slate-950";
+  const input = isDark ? "border-slate-400/15 bg-white/[0.04] text-white" : "border-line bg-white text-slate-950";
   const control = isDark
-    ? "border-slate-400/15 bg-white/[0.04] text-slate-200 hover:border-[#7c5cff]/60 disabled:text-slate-600"
-    : "border-[#ded8f3] bg-white text-slate-700 hover:border-[#7c5cff]/60 disabled:text-slate-300";
+    ? "border-slate-400/15 bg-white/[0.04] text-slate-200 hover:border-accent/60 disabled:text-slate-600"
+    : "border-line bg-white text-slate-700 hover:border-accent/60 disabled:text-slate-300";
 
   const dateWindow = useMemo(() => getDateWindow(dateRange, fromDate, toDate), [dateRange, fromDate, toDate]);
   const filtersActive = Boolean(search.trim() || actionType || dateRange !== "all" || fromDate || toDate);
@@ -151,7 +151,7 @@ function InventoryLogsContent({ theme, selectedStore }: BackOfficeShellContext) 
       <div className={`overflow-hidden rounded-[8px] border ${panel}`}>
         <div className="overflow-x-auto">
           <table className="min-w-[1320px] w-full text-left text-sm">
-            <thead className={`border-b text-xs uppercase ${isDark ? "border-slate-400/15 text-slate-400" : "border-[#ded8f3] bg-[#fbfaff] text-slate-500"}`}>
+            <thead className={`border-b text-xs uppercase ${isDark ? "border-slate-400/15 text-slate-400" : "border-line bg-background text-slate-500"}`}>
               <tr>
                 <TableHeader>Date</TableHeader>
                 <TableHeader>Product</TableHeader>
@@ -168,7 +168,7 @@ function InventoryLogsContent({ theme, selectedStore }: BackOfficeShellContext) 
             </thead>
             <tbody className="divide-y divide-slate-400/10">
               {rows.map((row) => (
-                <tr key={row.id} className={isDark ? "hover:bg-white/[0.04]" : "hover:bg-[#fbfaff]"}>
+                <tr key={row.id} className={isDark ? "hover:bg-white/[0.04]" : "hover:bg-background"}>
                   <td className="px-4 py-3 font-semibold">{formatTimestamp(row.createdAt)}</td>
                   <td className="max-w-[220px] px-4 py-3 font-bold"><span className="block truncate">{productName(row)}</span></td>
                   <td className="px-4 py-3 font-bold">{row.productNumber ?? row.product?.productNumber ?? "—"}</td>
@@ -191,7 +191,7 @@ function InventoryLogsContent({ theme, selectedStore }: BackOfficeShellContext) 
             </tbody>
           </table>
         </div>
-        <div className={`flex flex-col gap-3 border-t px-4 py-3 text-sm font-bold sm:flex-row sm:items-center sm:justify-between ${isDark ? "border-slate-400/15" : "border-[#ded8f3]"}`}>
+        <div className={`flex flex-col gap-3 border-t px-4 py-3 text-sm font-bold sm:flex-row sm:items-center sm:justify-between ${isDark ? "border-slate-400/15" : "border-line"}`}>
           <span className={muted}>Page {page} of {totalPages} / {total} rows</span>
           <div className="flex flex-wrap items-center gap-2">
             <select value={limit} onChange={(event) => { setLimit(Number(event.target.value) as (typeof PAGE_LIMITS)[number]); setPage(1); }} className={`h-10 rounded-[8px] border px-3 text-sm font-bold outline-none ${input}`} aria-label="Rows per page">
@@ -212,7 +212,7 @@ function TableHeader({ children }: { children: string }) {
 
 function EventBadge({ actionType }: { actionType: InventoryActionType }) {
   return (
-    <span className="inline-flex rounded-[8px] bg-[#4f2df2]/10 px-2 py-1 text-xs font-extrabold text-[#4f2df2]">
+    <span className="inline-flex rounded-[8px] bg-action/10 px-2 py-1 text-xs font-extrabold text-accent">
       {formatInventoryActionLabel(actionType)}
     </span>
   );

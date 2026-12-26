@@ -312,10 +312,10 @@ export function MultiPackPricingWorkspace() {
     <BackOfficeShell activeItem="products" requiredPermission="manage_multi_pack_pricing">
       {({ theme, selectedStore }) => {
         const isDark = theme === "dark";
-        const panel = isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white";
-        const nested = isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]";
+        const panel = isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white";
+        const nested = isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background";
         const muted = isDark ? "text-slate-400" : "text-slate-500";
-        const input = isDark ? "border-slate-400/15 bg-white/[0.04] text-white" : "border-[#ded8f3] bg-white text-slate-950";
+        const input = isDark ? "border-slate-400/15 bg-white/[0.04] text-white" : "border-line bg-white text-slate-950";
 
         return (
           <section className="space-y-5">
@@ -327,7 +327,7 @@ export function MultiPackPricingWorkspace() {
                     Create alternate pack sizes and quantity-based pricing for products.
                   </p>
                 </div>
-                <span className="grid size-11 shrink-0 place-items-center rounded-[8px] bg-[#4f2df2] text-white">
+                <span className="grid size-11 shrink-0 place-items-center rounded-[8px] bg-action text-white">
                   <PackagePlus className="size-5" aria-hidden="true" />
                 </span>
               </div>
@@ -352,7 +352,7 @@ export function MultiPackPricingWorkspace() {
                   placeholder="Scan, type, or paste barcode"
                   className={`h-11 min-w-0 flex-1 rounded-[8px] border px-3 text-sm font-bold outline-none ${input}`}
                 />
-                <button type="button" onClick={() => void handleLookup(selectedStore.id)} className="inline-flex h-11 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-extrabold text-white">
+                <button type="button" onClick={() => void handleLookup(selectedStore.id)} className="inline-flex h-11 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-extrabold text-white">
                   <Search className="size-4" aria-hidden="true" />
                   Look Up
                 </button>
@@ -392,7 +392,7 @@ export function MultiPackPricingWorkspace() {
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <h2 className="text-base font-extrabold">Multi-pack configuration</h2>
                     {editingProposalId ? (
-                      <span className="rounded-[4px] bg-[#4f2df2]/15 px-2 py-1 text-xs font-extrabold text-[#7c5cff]">
+                      <span className="rounded-[4px] bg-action/15 px-2 py-1 text-xs font-extrabold text-accent">
                         Editing pending review request
                       </span>
                     ) : null}
@@ -429,7 +429,7 @@ export function MultiPackPricingWorkspace() {
                       {isNegativeMargin ? <p className="mt-2 text-sm font-bold text-red-300">This price produces a negative margin.</p> : null}
                     </div>
                   </div>
-                  <button type="button" disabled={submitting} onClick={() => void handleSubmit(selectedStore.id)} className="mt-5 h-11 rounded-[8px] bg-[#4f2df2] px-5 text-sm font-extrabold text-white disabled:opacity-50">
+                  <button type="button" disabled={submitting} onClick={() => void handleSubmit(selectedStore.id)} className="mt-5 h-11 rounded-[8px] bg-action px-5 text-sm font-extrabold text-white disabled:opacity-50">
                     {editingProposalId ? "Update Review Request" : "Submit for Review"}
                   </button>
                   {editingProposalId ? (

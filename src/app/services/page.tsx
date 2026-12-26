@@ -117,8 +117,8 @@ function LoyaltyConfirmationDialog({
         aria-labelledby="add-loyalty-title"
         aria-describedby="add-loyalty-description"
         onKeyDown={handleFocusTrap}
-        className={`w-full max-w-[560px] rounded-t-[18px] border p-5 shadow-[0_28px_90px_rgba(15,23,42,0.24)] sm:rounded-[14px] sm:p-6 ${
-          isDark ? "border-slate-400/15 bg-[#0b1224] text-[#f4f1ff]" : "border-[#ded8f3] bg-white text-slate-950"
+        className={`w-full max-w-[560px] rounded-t-[18px] border p-5 shadow-lg sm:rounded-[14px] sm:p-6 ${
+          isDark ? "border-slate-400/15 bg-raised text-foreground" : "border-line bg-white text-slate-950"
         }`}
       >
         <h2 id="add-loyalty-title" className="text-2xl font-bold tracking-normal">
@@ -128,7 +128,7 @@ function LoyaltyConfirmationDialog({
           {description}
         </p>
 
-        <dl className={`mt-5 grid gap-3 rounded-[8px] border p-4 ${isDark ? "border-slate-400/15 bg-white/[0.04]" : "border-[#ded8f3] bg-[#fbfaff]"}`}>
+        <dl className={`mt-5 grid gap-3 rounded-[8px] border p-4 ${isDark ? "border-slate-400/15 bg-white/[0.04]" : "border-line bg-background"}`}>
           <div className="flex items-center justify-between gap-4">
             <dt className="text-xs font-bold uppercase text-slate-500">Store</dt>
             <dd className="text-sm font-bold">{storeName}</dd>
@@ -139,7 +139,7 @@ function LoyaltyConfirmationDialog({
           </div>
           <div className="flex items-center justify-between gap-4">
             <dt className="text-xs font-bold uppercase text-slate-500">Loyalty price</dt>
-            <dd className="text-sm font-bold text-[#4f2df2]">$49/month</dd>
+            <dd className="text-sm font-bold text-accent">$49/month</dd>
           </div>
         </dl>
 
@@ -168,8 +168,8 @@ function LoyaltyConfirmationDialog({
             type="button"
             onClick={onCancel}
             disabled={isProcessing}
-            className={`h-11 rounded-[7px] border px-5 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35 disabled:cursor-not-allowed disabled:opacity-60 ${
-              isDark ? "border-slate-400/15 bg-transparent text-slate-200 hover:border-[#7c5cff]/60" : "border-[#ded8f3] bg-white text-slate-700 hover:border-[#7c5cff]/60 hover:text-[#4f2df2]"
+            className={`h-11 rounded-[7px] border px-5 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35 disabled:cursor-not-allowed disabled:opacity-60 ${
+              isDark ? "border-slate-400/15 bg-transparent text-slate-200 hover:border-accent/60" : "border-line bg-white text-slate-700 hover:border-accent/60 hover:text-accent"
             }`}
           >
             Cancel
@@ -178,7 +178,7 @@ function LoyaltyConfirmationDialog({
             type="button"
             onClick={onConfirm}
             disabled={isProcessing}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-[7px] bg-[#4f2df2] px-5 text-sm font-bold text-white transition hover:bg-[#4322dd] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-[7px] bg-action px-5 text-sm font-bold text-white transition hover:bg-action-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isProcessing ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
             {isProcessing ? (mode === "add" ? "Adding..." : "Removing...") : mode === "add" ? "Confirm and Add" : "Confirm and Remove"}
@@ -323,7 +323,7 @@ function ServicesContent({ selectedStore, capabilities, theme }: BackOfficeShell
   }
 
   return (
-    <section className={`rounded-[8px] border p-6 ${isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white"}`}>
+    <section className={`rounded-[8px] border p-6 ${isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white"}`}>
       <h1 className="text-2xl font-bold tracking-normal">Services</h1>
       <p className={`mt-2 max-w-[720px] text-sm font-semibold leading-6 ${isDark ? "text-slate-400" : "text-slate-500"}`}>
         Manage included store features and optional paid services.
@@ -333,7 +333,7 @@ function ServicesContent({ selectedStore, capabilities, theme }: BackOfficeShell
       {error ? <p className="mt-5 rounded-[8px] border border-red-500/25 bg-red-500/10 p-3 text-sm font-bold text-red-500">{error}</p> : null}
 
       <div className="mt-7 grid gap-5">
-        <section className={`rounded-[8px] border p-5 ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]"}`}>
+        <section className={`rounded-[8px] border p-5 ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background"}`}>
           <h2 className="text-base font-bold">Included store features</h2>
           <div className="mt-4 grid gap-3">
             <PayDeskSwitch
@@ -361,21 +361,21 @@ function ServicesContent({ selectedStore, capabilities, theme }: BackOfficeShell
           </div>
         </section>
 
-        <section className={`rounded-[8px] border p-5 ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]"}`}>
+        <section className={`rounded-[8px] border p-5 ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background"}`}>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <h2 className="text-base font-bold">Loyalty</h2>
               <p className={`mt-2 text-sm font-semibold leading-6 ${isDark ? "text-slate-400" : "text-slate-500"}`}>
                 Customer loyalty tools and rewards for this store.
               </p>
-              <p className="mt-3 text-sm font-extrabold text-[#4f2df2]">$49 / store / month</p>
+              <p className="mt-3 text-sm font-extrabold text-accent">$49 / store / month</p>
               <p className={`mt-1 text-xs font-bold uppercase ${isDark ? "text-slate-400" : "text-slate-500"}`}>
                 Status: {isLoading ? "Loading" : statusLabel(loyalty?.status)}
               </p>
             </div>
 
             {isLoading ? (
-              <Loader2 className="size-5 animate-spin text-[#4f2df2]" aria-hidden="true" />
+              <Loader2 className="size-5 animate-spin text-accent" aria-hidden="true" />
             ) : loyalty?.active ? (
               <button
                 type="button"
@@ -398,7 +398,7 @@ function ServicesContent({ selectedStore, capabilities, theme }: BackOfficeShell
                   setShowAddDialog(true);
                 }}
                 disabled={isSavingService}
-                className="inline-flex h-10 items-center gap-2 rounded-[7px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd] disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex h-10 items-center gap-2 rounded-[7px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSavingService ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Plus className="size-4" aria-hidden="true" />}
                 Add service

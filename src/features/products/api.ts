@@ -470,7 +470,7 @@ export function lookupProductByProductNumber(storeId: string, productNumber: num
   return apiClient<ProductRecord>(`/stores/${storeId}/products/product-number/${productNumber}`);
 }
 
-export function listPriceBookProducts(storeId: string, query: PriceBookProductQuery = {}) {
+export function listPriceBookProducts(storeId: string, query: PriceBookProductQuery = {}, signal?: AbortSignal) {
   const params = new URLSearchParams({
     page: String(query.page ?? 1),
     limit: String(query.limit ?? 50),
@@ -486,11 +486,11 @@ export function listPriceBookProducts(storeId: string, query: PriceBookProductQu
   if (query.trackInventory !== undefined) params.set("trackInventory", String(query.trackInventory));
   if (query.marginStatus) params.set("marginStatus", query.marginStatus);
 
-  return apiClient<PriceBookProductCollection>(`/stores/${storeId}/products?${params.toString()}`);
+  return apiClient<PriceBookProductCollection>(`/stores/${storeId}/products?${params.toString()}`, { signal });
 }
 
-export function getInventoryOverview(storeId: string, range: InventoryOverviewRange = "30d") {
-  return apiClient<InventoryOverviewResponse>(`/stores/${storeId}/inventory/overview?range=${range}`);
+export function getInventoryOverview(storeId: string, range: InventoryOverviewRange = "30d", signal?: AbortSignal) {
+  return apiClient<InventoryOverviewResponse>(`/stores/${storeId}/inventory/overview?range=${range}`, { signal });
 }
 
 export function applyInventoryAdjustment(payload: InventoryAdjustmentPayload) {

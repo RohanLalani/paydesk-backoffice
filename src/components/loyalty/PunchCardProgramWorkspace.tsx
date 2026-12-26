@@ -61,15 +61,15 @@ function classesFor(theme: "light" | "dark"): ThemeClasses {
 
   return {
     isDark,
-    panel: isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white",
-    nested: isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]",
+    panel: isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white",
+    nested: isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background",
     muted: isDark ? "text-slate-400" : "text-slate-500",
-    border: isDark ? "border-slate-400/15" : "border-[#ded8f3]",
+    border: isDark ? "border-slate-400/15" : "border-line",
     input: isDark
       ? "border-slate-400/15 bg-white/[0.04] text-white placeholder:text-slate-500"
-      : "border-[#ded8f3] bg-white text-slate-950 placeholder:text-slate-400",
-    hover: isDark ? "hover:bg-white/[0.04]" : "hover:bg-[#fbfaff]",
-    selected: isDark ? "border-[#7c5cff] bg-[#4f2df2]/18" : "border-[#7c5cff] bg-[#f0edff]",
+      : "border-line bg-white text-slate-950 placeholder:text-slate-400",
+    hover: isDark ? "hover:bg-white/[0.04]" : "hover:bg-background",
+    selected: isDark ? "border-accent bg-action/18" : "border-accent bg-tint",
   };
 }
 
@@ -326,7 +326,7 @@ function PunchCardProgramContent({ capabilities, selectedStore, theme }: BackOff
           </p>
           <a
             href="/settings/store/services"
-            className="mt-4 inline-flex h-10 items-center rounded-[7px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35"
+            className="mt-4 inline-flex h-10 items-center rounded-[7px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35"
           >
             Manage services
           </a>
@@ -418,7 +418,7 @@ function PunchCardProgramContent({ capabilities, selectedStore, theme }: BackOff
             type="button"
             onClick={isReviewing ? saveProgram : continueFlow}
             disabled={isSaving || !stepIsValid(step)}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-[7px] bg-[#4f2df2] px-5 text-sm font-extrabold text-white transition hover:bg-[#4322dd] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-[7px] bg-action px-5 text-sm font-extrabold text-white transition hover:bg-action-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSaving ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
             {isReviewing ? "Save Program" : stepIndex === steps.length - 1 ? "Review" : "Continue"}
@@ -433,8 +433,8 @@ function PunchCardProgramContent({ capabilities, selectedStore, theme }: BackOff
 function Stepper({ currentIndex, styles }: { currentIndex: number; styles: ThemeClasses }) {
   return (
     <div>
-      <div className={`h-2 overflow-hidden rounded-full ${styles.isDark ? "bg-white/[0.06]" : "bg-[#f0edff]"}`}>
-        <div className="h-full rounded-full bg-[#4f2df2] transition-all" style={{ width: `${((currentIndex + 1) / steps.length) * 100}%` }} />
+      <div className={`h-2 overflow-hidden rounded-full ${styles.isDark ? "bg-white/[0.06]" : "bg-tint"}`}>
+        <div className="h-full rounded-full bg-action transition-all" style={{ width: `${((currentIndex + 1) / steps.length) * 100}%` }} />
       </div>
       <ol className="mt-4 grid gap-3 md:grid-cols-3">
         {steps.map((item, index) => {
@@ -443,7 +443,7 @@ function Stepper({ currentIndex, styles }: { currentIndex: number; styles: Theme
 
           return (
             <li key={item.id} className={`flex items-center gap-3 rounded-[8px] border p-3 ${active ? styles.selected : styles.nested}`}>
-              <span className={`grid size-8 shrink-0 place-items-center rounded-full text-xs font-extrabold ${active ? "bg-[#4f2df2] text-white" : "bg-slate-500/15 text-slate-500"}`}>
+              <span className={`grid size-8 shrink-0 place-items-center rounded-full text-xs font-extrabold ${active ? "bg-action text-white" : "bg-slate-500/15 text-slate-500"}`}>
                 {state === "complete" ? <Check className="size-4" aria-hidden="true" /> : index + 1}
               </span>
               <span>
@@ -467,7 +467,7 @@ function ProgramDetailsStep({ name, styles, onNameChange }: { name: string; styl
       </div>
       <label className="max-w-xl text-sm font-bold">
         Program Name
-        <input value={name} onChange={(event) => onNameChange(event.target.value)} placeholder="Coffee Punch Card" className={`mt-2 h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`} />
+        <input value={name} onChange={(event) => onNameChange(event.target.value)} placeholder="Coffee Punch Card" className={`mt-2 h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-accent/20 ${styles.input}`} />
       </label>
       {!name.trim() ? <p className="text-sm font-bold text-red-500">Program name is required.</p> : null}
     </div>
@@ -517,8 +517,8 @@ function RewardStep({
           const Icon = option.type === "PERCENTAGE_DISCOUNT" ? Percent : Gift;
 
           return (
-            <button key={option.type} type="button" onClick={() => onRewardTypeChange(option.type)} className={`rounded-[8px] border p-4 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/25 ${selected ? styles.selected : styles.panel}`} aria-pressed={selected}>
-              <span className="flex items-center gap-2 text-sm font-extrabold"><Icon className="size-4 text-[#4f2df2]" aria-hidden="true" />{option.label}</span>
+            <button key={option.type} type="button" onClick={() => onRewardTypeChange(option.type)} className={`rounded-[8px] border p-4 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/25 ${selected ? styles.selected : styles.panel}`} aria-pressed={selected}>
+              <span className="flex items-center gap-2 text-sm font-extrabold"><Icon className="size-4 text-accent" aria-hidden="true" />{option.label}</span>
               <span className={`mt-2 block text-xs font-semibold leading-5 ${styles.muted}`}>{option.description}</span>
             </button>
           );
@@ -531,7 +531,7 @@ function RewardStep({
           <label className="mt-4 block max-w-sm text-sm font-bold">
             Discount Percentage
             <span className="mt-2 flex items-center gap-2">
-              <input value={discountPercentageInput} onChange={(event) => onDiscountPercentageChange(event.target.value)} inputMode="decimal" className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`} />
+              <input value={discountPercentageInput} onChange={(event) => onDiscountPercentageChange(event.target.value)} inputMode="decimal" className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-accent/20 ${styles.input}`} />
               <span className="text-sm font-extrabold">%</span>
             </span>
           </label>
@@ -544,7 +544,7 @@ function RewardStep({
             Search by barcode or product #
             <span className="relative mt-2 block">
               <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
-              <input value={freeProductSearch} onChange={(event) => onFreeProductSearchChange(event.target.value)} className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`} placeholder="Barcode, product #, or name" />
+              <input value={freeProductSearch} onChange={(event) => onFreeProductSearchChange(event.target.value)} className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-accent/20 ${styles.input}`} placeholder="Barcode, product #, or name" />
             </span>
           </label>
 
@@ -569,7 +569,7 @@ function RewardStep({
             {productsError ? (
               <div className="p-4">
                 <p className="text-sm font-bold text-red-500">Unable to load products.</p>
-                <button type="button" onClick={onRetry} className="mt-3 h-10 rounded-[7px] bg-[#4f2df2] px-4 text-sm font-bold text-white">Retry</button>
+                <button type="button" onClick={onRetry} className="mt-3 h-10 rounded-[7px] bg-action px-4 text-sm font-bold text-white">Retry</button>
               </div>
             ) : null}
             {!productsLoading && !productsError && filteredProductResults.length === 0 ? <p className={`p-4 text-sm font-semibold ${styles.muted}`}>No products match this search.</p> : null}
@@ -579,7 +579,7 @@ function RewardStep({
                   <span className="block font-extrabold">{product.name}</span>
                   <span className={`block font-semibold ${styles.muted}`}>Item #{product.productNumber} • {product.barcode}</span>
                 </span>
-                <span className="shrink-0 text-xs font-extrabold text-[#4f2df2]">Select</span>
+                <span className="shrink-0 text-xs font-extrabold text-accent">Select</span>
               </button>
             ))}
           </div>
@@ -634,7 +634,7 @@ function QualificationRulesStep({
         <h3 className="text-base font-extrabold">Required Transactions</h3>
         <label className="mt-4 block max-w-sm text-sm font-bold">
           Number of qualifying transactions required
-          <input type="number" min="1" step="1" value={requiredTransactionsInput} onChange={(event) => onRequiredTransactionsChange(event.target.value)} className={`mt-2 h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`} />
+          <input type="number" min="1" step="1" value={requiredTransactionsInput} onChange={(event) => onRequiredTransactionsChange(event.target.value)} className={`mt-2 h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-accent/20 ${styles.input}`} />
         </label>
         {requiredTransactions ? <p className={`mt-3 text-sm font-semibold ${styles.muted}`}>Customers will receive this reward after {requiredTransactions} qualifying transactions.</p> : <p className="mt-3 text-sm font-bold text-red-500">Enter a positive whole number.</p>}
       </section>
@@ -644,7 +644,7 @@ function QualificationRulesStep({
           Minimum qualifying transaction amount
           <span className="mt-2 flex items-center gap-2">
             <span className="text-sm font-extrabold">$</span>
-            <input inputMode="decimal" value={minimumAmountInput} onChange={(event) => onMinimumAmountChange(event.target.value)} className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`} />
+            <input inputMode="decimal" value={minimumAmountInput} onChange={(event) => onMinimumAmountChange(event.target.value)} className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-accent/20 ${styles.input}`} />
           </span>
         </label>
         {minimumTransactionCents === null ? <p className="mt-3 text-sm font-bold text-red-500">Enter a valid dollar amount.</p> : <p className={`mt-3 text-sm font-semibold ${styles.muted}`}>{minimumTransactionCents === 0 ? "There is no minimum dollar requirement." : `A transaction must meet or exceed ${formatCurrency(minimumTransactionCents)} to count as one punch.`}</p>}
@@ -652,21 +652,21 @@ function QualificationRulesStep({
       <section className={`rounded-[8px] border p-5 ${styles.nested}`}>
         <h3 className="text-base font-extrabold">Eligible Departments</h3>
         <label className={`mt-4 flex items-center gap-3 rounded-[8px] border p-3 text-sm font-bold ${styles.panel}`}>
-          <input type="checkbox" checked={storeWide || allDepartmentsSelected} onChange={(event) => onStoreWideChange(event.target.checked)} className="size-4 accent-[#4f2df2]" />
+          <input type="checkbox" checked={storeWide || allDepartmentsSelected} onChange={(event) => onStoreWideChange(event.target.checked)} className="size-4 accent-accent" />
           Select All / Store Wide
         </label>
         {departmentsLoading ? <p className="mt-4 text-sm font-bold"><Loader2 className="mr-2 inline size-4 animate-spin" aria-hidden="true" />Loading departments...</p> : null}
         {departmentsError ? (
           <div className="mt-4">
             <p className="text-sm font-bold text-red-500">Unable to load departments.</p>
-            <button type="button" onClick={onRetryDepartments} className="mt-3 h-10 rounded-[7px] bg-[#4f2df2] px-4 text-sm font-bold text-white">Retry</button>
+            <button type="button" onClick={onRetryDepartments} className="mt-3 h-10 rounded-[7px] bg-action px-4 text-sm font-bold text-white">Retry</button>
           </div>
         ) : null}
         {!departmentsLoading && !departmentsError ? (
           <div className="mt-4 grid max-h-[320px] gap-2 overflow-auto md:grid-cols-2 xl:grid-cols-3">
             {departments.map((department) => (
               <label key={department.id} className={`flex items-center gap-3 rounded-[8px] border p-3 text-sm font-bold ${styles.panel}`}>
-                <input type="checkbox" checked={eligibleDepartmentIds.includes(department.id)} onChange={() => onToggleDepartment(department.id)} className="size-4 accent-[#4f2df2]" />
+                <input type="checkbox" checked={eligibleDepartmentIds.includes(department.id)} onChange={() => onToggleDepartment(department.id)} className="size-4 accent-accent" />
                 <span>{department.posDepartmentNumber} - {department.name}</span>
               </label>
             ))}

@@ -1,4 +1,4 @@
-import type { SelectHTMLAttributes } from "react";
+import { useId, type SelectHTMLAttributes } from "react";
 
 type FormSelectProps = SelectHTMLAttributes<HTMLSelectElement> & {
   label?: string;
@@ -16,12 +16,14 @@ export function FormSelect({
   className = "",
   selectClassName = "",
   children,
-  id,
+  id: suppliedId,
   ...props
 }: FormSelectProps) {
+  const generatedId = useId();
+  const id = suppliedId ?? generatedId;
   const describedBy = [
-    helperText && id ? `${id}-helper` : null,
-    error && id ? `${id}-error` : null,
+    helperText ? `${id}-helper` : null,
+    error ? `${id}-error` : null,
   ]
     .filter(Boolean)
     .join(" ");
@@ -29,9 +31,10 @@ export function FormSelect({
   const select = (
     <select
       id={id}
+      aria-required={required}
       aria-invalid={error ? true : undefined}
       aria-describedby={describedBy || undefined}
-      className={`paydesk-select h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 disabled:cursor-not-allowed disabled:opacity-70 ${selectClassName}`}
+      className={`paydesk-select h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 disabled:cursor-not-allowed disabled:opacity-70 ${selectClassName}`}
       {...props}
     >
       {children}
@@ -50,12 +53,12 @@ export function FormSelect({
       </span>
       <span className="mt-2 block">{select}</span>
       {helperText ? (
-        <span id={id ? `${id}-helper` : undefined} className="mt-2 block text-xs font-semibold leading-5 text-slate-500">
+        <span id={`${id}-helper`} className="mt-2 block text-xs font-semibold leading-5 text-slate-500">
           {helperText}
         </span>
       ) : null}
       {error ? (
-        <span id={id ? `${id}-error` : undefined} className="mt-2 block text-xs font-bold text-red-500">
+        <span id={`${id}-error`} className="mt-2 block text-xs font-bold text-red-500">
           {error}
         </span>
       ) : null}

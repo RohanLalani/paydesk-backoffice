@@ -596,10 +596,10 @@ function ItemsWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
     setCameraError("");
   }
 
-  const cardClass = isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white";
+  const cardClass = isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white";
   const inputClass = isDark
-    ? "border-slate-400/15 bg-white/[0.04] text-[#f4f1ff] placeholder:text-slate-500 disabled:bg-white/[0.02] disabled:text-slate-500"
-    : "border-[#ded8f3] bg-white text-slate-950 placeholder:text-slate-400 disabled:bg-slate-50 disabled:text-slate-500";
+    ? "border-slate-400/15 bg-white/[0.04] text-foreground placeholder:text-slate-500 disabled:bg-white/[0.02] disabled:text-slate-500"
+    : "border-line bg-white text-slate-950 placeholder:text-slate-400 disabled:bg-slate-50 disabled:text-slate-500";
   const mutedClass = isDark ? "text-slate-400" : "text-slate-500";
   const selectedDepartment = departments.find((item) => item.id === form.departmentId);
   const visibleCategories = categories.filter(
@@ -611,7 +611,7 @@ function ItemsWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
   const inheritedTax = selectedDepartment?.defaultTax ?? taxes.find((item) => item.id === selectedDepartment?.defaultTaxId);
   const canSave = canEdit && !referenceLoading && departments.length > 0 && Boolean(selectedDepartment?.defaultTaxId || form.taxId);
   const validationCount = Object.values(fieldErrors).filter(Boolean).length;
-  const modeTone = mode === "edit" ? "bg-emerald-500/15 text-emerald-500" : mode === "create" ? "bg-sky-500/15 text-sky-500" : "bg-[#f0edff] text-[#4f2df2]";
+  const modeTone = mode === "edit" ? "bg-emerald-500/15 text-emerald-500" : mode === "create" ? "bg-sky-500/15 text-sky-500" : "bg-tint text-accent";
 
   return (
     <form onSubmit={handleSave} className="mx-auto w-full max-w-[1320px] space-y-6">
@@ -719,7 +719,7 @@ function ItemsWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
             <TextField label="Case rebate" value={form.caseRebate} onChange={(value) => updateField("caseRebate", value)} error={fieldErrors.caseRebate} inputClass={inputClass} />
             <TextField label="Default margin" value={form.defaultMargin} onChange={(value) => updateField("defaultMargin", value)} error={fieldErrors.defaultMargin} inputClass={inputClass} />
           </div>
-          <div className={`mt-5 rounded-[8px] border p-4 ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]"}`}>
+          <div className={`mt-5 rounded-[8px] border p-4 ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background"}`}>
             <p className="text-sm font-extrabold tracking-normal">Calculated values</p>
             <MetricGrid values={calculations} className="mt-3" />
           </div>
@@ -870,7 +870,7 @@ function TextField({
         readOnly={readOnly}
         disabled={disabled}
         placeholder={placeholder}
-        className={`h-11 w-full rounded-[8px] border px-3 text-sm font-semibold outline-none transition focus:ring-4 focus:ring-[#7c5cff]/25 ${inputClass}`}
+        className={`h-11 w-full rounded-[8px] border px-3 text-sm font-semibold outline-none transition focus:ring-4 focus:ring-accent/25 ${inputClass}`}
       />
     </FormField>
   );
@@ -879,7 +879,7 @@ function TextField({
 function SelectField({ label, value, onChange, options, placeholder, error, inputClass, required }: { label: string; value: string; onChange: (value: string) => void; options: Array<[string, string]>; placeholder?: string; error?: string; inputClass: string; required?: boolean }) {
   return (
     <FormField label={label} error={error} required={required}>
-      <FormSelect value={value} onChange={(event) => onChange(event.target.value)} selectClassName={`font-semibold focus:ring-[#7c5cff]/25 ${inputClass}`}>
+      <FormSelect value={value} onChange={(event) => onChange(event.target.value)} selectClassName={`font-semibold focus:ring-accent/25 ${inputClass}`}>
         <option value="">{placeholder ?? "Select"}</option>
         {options.map(([optionValue, labelText]) => (
           <option key={optionValue} value={optionValue}>{labelText}</option>
@@ -897,7 +897,7 @@ function ToggleRow({ label, helper, checked, onChange, compact = false, classNam
       checked={checked}
       onChange={onChange}
       compact={compact}
-      className={`min-h-[72px] flex-row-reverse items-center justify-between rounded-[8px] border border-[#ded8f3] px-4 py-3 ${className}`}
+      className={`min-h-[72px] flex-row-reverse items-center justify-between rounded-[8px] border border-line px-4 py-3 ${className}`}
     />
   );
 }
@@ -909,7 +909,7 @@ function CheckboxRow({ label, helper, checked, onChange }: { label: string; help
         type="checkbox"
         checked={checked}
         onChange={(event) => onChange(event.target.checked)}
-        className="mt-1 size-4 rounded border-[#ded8f3] accent-[#4f2df2]"
+        className="mt-1 size-4 rounded border-line accent-accent"
       />
       <span>
         <span className="block text-sm font-extrabold tracking-normal">{label}</span>
@@ -943,7 +943,7 @@ function MetricGrid({ values, className = "" }: { values: { discountPerUnit: num
   return (
     <div className={`grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 ${className}`}>
       {metrics.map(([label, value]) => (
-        <div key={label} className="min-w-0 rounded-[8px] border border-[#ded8f3] p-4">
+        <div key={label} className="min-w-0 rounded-[8px] border border-line p-4">
           <p className="text-xs font-bold text-slate-500">{label}</p>
           <p className="mt-2 truncate text-lg font-extrabold tracking-normal">{value}</p>
         </div>
@@ -954,7 +954,7 @@ function MetricGrid({ values, className = "" }: { values: { discountPerUnit: num
 
 function InlineAlert({ tone, title, body, actionHref, actionLabel }: { tone: "info" | "success" | "warning" | "error"; title: string; body?: string; actionHref?: string; actionLabel?: string }) {
   const toneClass = {
-    info: "border-[#ded8f3] bg-[#f0edff] text-[#4f2df2]",
+    info: "border-line bg-tint text-accent",
     success: "border-emerald-500/20 bg-emerald-500/10 text-emerald-600",
     warning: "border-amber-500/25 bg-amber-500/10 text-amber-700",
     error: "border-rose-500/25 bg-rose-500/10 text-rose-600",
@@ -983,7 +983,7 @@ function PrimaryButton({ children, ...props }: ButtonHTMLAttributes<HTMLButtonEl
   return (
     <button
       {...props}
-      className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35 disabled:cursor-not-allowed disabled:opacity-60 lg:w-auto"
+      className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35 disabled:cursor-not-allowed disabled:opacity-60 lg:w-auto"
     >
       {children}
     </button>
@@ -994,7 +994,7 @@ function SecondaryButton({ children, inputClass, ...props }: ButtonHTMLAttribute
   return (
     <button
       {...props}
-      className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-[8px] border px-4 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/25 lg:w-auto ${inputClass}`}
+      className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-[8px] border px-4 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/25 lg:w-auto ${inputClass}`}
     >
       {children}
     </button>
@@ -1003,7 +1003,7 @@ function SecondaryButton({ children, inputClass, ...props }: ButtonHTMLAttribute
 
 function ActionBar({ isDark, mutedClass, updatedAt, mode, isSaving, canSave, inputClass, onReset }: { isDark: boolean; mutedClass: string; updatedAt: string | null; mode: FormMode; isSaving: boolean; canSave: boolean; inputClass: string; onReset: () => void }) {
   return (
-    <div className={`sticky bottom-0 z-10 rounded-[8px] border p-4 backdrop-blur sm:flex sm:items-center sm:justify-between ${isDark ? "border-slate-400/15 bg-[#020617]/90" : "border-[#ded8f3] bg-[#f8fafc]/90"}`}>
+    <div className={`sticky bottom-0 z-10 rounded-[8px] border p-4 backdrop-blur sm:flex sm:items-center sm:justify-between ${isDark ? "border-slate-400/15 bg-night/90" : "border-line bg-background/90"}`}>
       <p className={`text-xs font-semibold ${mutedClass}`}>
         {updatedAt ? `Last updated ${new Date(updatedAt).toLocaleString()}` : "Scan or enter a barcode before saving."}
       </p>
@@ -1012,7 +1012,7 @@ function ActionBar({ isDark, mutedClass, updatedAt, mode, isSaving, canSave, inp
           <RotateCcw className="size-4" aria-hidden="true" />
           Reset
         </button>
-        <button type="submit" disabled={!canSave || isSaving} className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd] disabled:cursor-not-allowed disabled:opacity-60">
+        <button type="submit" disabled={!canSave || isSaving} className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60">
           {isSaving ? <PackageCheck className="size-4" aria-hidden="true" /> : <Save className="size-4" aria-hidden="true" />}
           {isSaving ? "Saving..." : mode === "edit" ? "Update Item" : "Save Item"}
         </button>

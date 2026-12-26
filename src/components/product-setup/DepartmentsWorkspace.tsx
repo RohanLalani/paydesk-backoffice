@@ -171,11 +171,11 @@ function DepartmentsWorkspaceContent({
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
 
-  const cardClass = isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white";
-  const nestedClass = isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]";
+  const cardClass = isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white";
+  const nestedClass = isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background";
   const inputClass = isDark
-    ? "border-slate-400/15 bg-white/[0.04] text-[#f4f1ff] placeholder:text-slate-500 disabled:bg-white/[0.02] disabled:text-slate-500"
-    : "border-[#ded8f3] bg-white text-slate-950 placeholder:text-slate-400 disabled:bg-slate-50 disabled:text-slate-500";
+    ? "border-slate-400/15 bg-white/[0.04] text-foreground placeholder:text-slate-500 disabled:bg-white/[0.02] disabled:text-slate-500"
+    : "border-line bg-white text-slate-950 placeholder:text-slate-400 disabled:bg-slate-50 disabled:text-slate-500";
   const mutedClass = isDark ? "text-slate-400" : "text-slate-500";
 
   const refreshDepartments = useCallback(async () => {
@@ -354,10 +354,10 @@ function DepartmentsWorkspaceContent({
         >
           <div className="grid gap-4 md:grid-cols-2">
             <Field label="Department name" error={fieldErrors.name} helper="Used to group products in the catalog and POS.">
-              <input ref={nameInputRef} value={form.name} onChange={(event) => updateForm("name", event.target.value)} disabled={!canEdit || isSaving} placeholder="e.g. Beverages" className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 disabled:cursor-not-allowed ${inputClass}`} />
+              <input ref={nameInputRef} value={form.name} onChange={(event) => updateForm("name", event.target.value)} disabled={!canEdit || isSaving} placeholder="e.g. Beverages" className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 disabled:cursor-not-allowed ${inputClass}`} />
             </Field>
             <Field label="POS department number" error={fieldErrors.posDepartmentNumber} helper="Controls POS card order and report line number.">
-              <input value={form.posDepartmentNumber} onChange={(event) => updateForm("posDepartmentNumber", event.target.value)} disabled={!canEdit || isSaving} inputMode="numeric" placeholder="1" className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 disabled:cursor-not-allowed ${inputClass}`} />
+              <input value={form.posDepartmentNumber} onChange={(event) => updateForm("posDepartmentNumber", event.target.value)} disabled={!canEdit || isSaving} inputMode="numeric" placeholder="1" className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 disabled:cursor-not-allowed ${inputClass}`} />
             </Field>
             <Field label="Department type" error={fieldErrors.type}>
               <FormSelect value={form.type} onChange={(event) => updateForm("type", event.target.value as DepartmentFormState["type"])} disabled={!canEdit || isSaving} selectClassName={inputClass}>
@@ -374,7 +374,7 @@ function DepartmentsWorkspaceContent({
                 ))}
               </FormSelect>
               {!taxes.length ? (
-                <a href="/product-setup/taxes" className="mt-2 inline-flex text-xs font-extrabold text-[#4f2df2] hover:underline">
+                <a href="/product-setup/taxes" className="mt-2 inline-flex text-xs font-extrabold text-accent hover:underline">
                   Open Tax Setup
                 </a>
               ) : null}
@@ -395,13 +395,13 @@ function DepartmentsWorkspaceContent({
         >
           <div className="grid gap-4 md:grid-cols-3">
             <Field label="Default retail margin" error={fieldErrors.defaultRetailMargin} helper="Optional percentage used as a product default.">
-              <input value={form.defaultRetailMargin} onChange={(event) => updateForm("defaultRetailMargin", event.target.value)} disabled={!canEdit || isSaving} inputMode="decimal" placeholder="30.00" className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 disabled:cursor-not-allowed ${inputClass}`} />
+              <input value={form.defaultRetailMargin} onChange={(event) => updateForm("defaultRetailMargin", event.target.value)} disabled={!canEdit || isSaving} inputMode="decimal" placeholder="30.00" className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 disabled:cursor-not-allowed ${inputClass}`} />
             </Field>
             <Field label="Minimum ring-up amount" error={fieldErrors.minimumRingUpAmount}>
-              <input value={form.minimumRingUpAmount} onChange={(event) => updateForm("minimumRingUpAmount", event.target.value)} disabled={!canEdit || isSaving} inputMode="decimal" placeholder="0.00" className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 disabled:cursor-not-allowed ${inputClass}`} />
+              <input value={form.minimumRingUpAmount} onChange={(event) => updateForm("minimumRingUpAmount", event.target.value)} disabled={!canEdit || isSaving} inputMode="decimal" placeholder="0.00" className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 disabled:cursor-not-allowed ${inputClass}`} />
             </Field>
             <Field label="Maximum ring-up amount" error={fieldErrors.maximumRingUpAmount}>
-              <input value={form.maximumRingUpAmount} onChange={(event) => updateForm("maximumRingUpAmount", event.target.value)} disabled={!canEdit || isSaving} inputMode="decimal" placeholder="999.99" className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 disabled:cursor-not-allowed ${inputClass}`} />
+              <input value={form.maximumRingUpAmount} onChange={(event) => updateForm("maximumRingUpAmount", event.target.value)} disabled={!canEdit || isSaving} inputMode="decimal" placeholder="999.99" className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 disabled:cursor-not-allowed ${inputClass}`} />
             </Field>
           </div>
         </DepartmentFormSection>
@@ -446,7 +446,7 @@ function DepartmentsWorkspaceContent({
           <button
             type="submit"
             disabled={!canEdit || isSaving || !taxes.length}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35"
           >
             {isSaving ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Save className="size-4" aria-hidden="true" />}
             {isSaving ? "Saving..." : editingDepartment ? "Update Department" : "Save Department"}
@@ -481,7 +481,7 @@ function DepartmentsWorkspaceContent({
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search departments"
-                className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 ${inputClass}`}
+                className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 ${inputClass}`}
               />
             </label>
             <label>
@@ -507,7 +507,7 @@ function DepartmentsWorkspaceContent({
             ) : visibleDepartments.length ? (
               <div className="overflow-x-auto">
                 <table className="min-w-[1120px] text-left text-sm">
-                  <thead className={isDark ? "bg-white/[0.04] text-slate-400" : "bg-[#f0edff] text-slate-600"}>
+                  <thead className={isDark ? "bg-white/[0.04] text-slate-400" : "bg-tint text-slate-600"}>
                     <tr>
                       <TableHeader>POS #</TableHeader>
                       <TableHeader>Department</TableHeader>
@@ -523,7 +523,7 @@ function DepartmentsWorkspaceContent({
                   </thead>
                   <tbody>
                     {visibleDepartments.map((department) => (
-                      <tr key={department.id} className={`border-t ${isDark ? "border-slate-400/10" : "border-[#ded8f3]"}`}>
+                      <tr key={department.id} className={`border-t ${isDark ? "border-slate-400/10" : "border-line"}`}>
                         <td className={`px-4 py-3 font-extrabold ${mutedClass}`}>{department.posDepartmentNumber}</td>
                         <td className="px-4 py-3 font-bold">
                           <div>{department.name}</div>
@@ -572,7 +572,7 @@ function DepartmentsWorkspaceContent({
                                 type="button"
                                 onClick={() => void setDepartmentStatus(department, true)}
                                 disabled={!canEdit || statusChangingId === department.id}
-                                className="inline-flex h-9 items-center gap-2 rounded-[8px] bg-[#4f2df2] px-3 text-xs font-bold text-white transition hover:bg-[#4322dd] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35"
+                                className="inline-flex h-9 items-center gap-2 rounded-[8px] bg-action px-3 text-xs font-bold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35"
                               >
                                 {statusChangingId === department.id ? <LoaderCircle className="size-3.5 animate-spin" aria-hidden="true" /> : <ToggleRight className="size-3.5" aria-hidden="true" />}
                                 Activate
@@ -796,8 +796,8 @@ function DeactivateDialog({
         aria-labelledby="deactivate-department-title"
         aria-describedby="deactivate-department-description"
         onKeyDown={trapFocus}
-        className={`w-full max-w-[520px] rounded-t-[18px] border p-5 shadow-[0_28px_90px_rgba(15,23,42,0.24)] sm:rounded-[14px] sm:p-6 ${
-          isDark ? "border-slate-400/15 bg-[#0b1224] text-[#f4f1ff]" : "border-[#ded8f3] bg-white text-slate-950"
+        className={`w-full max-w-[520px] rounded-t-[18px] border p-5 shadow-lg sm:rounded-[14px] sm:p-6 ${
+          isDark ? "border-slate-400/15 bg-raised text-foreground" : "border-line bg-white text-slate-950"
         }`}
       >
         <div className="flex items-start justify-between gap-4">
@@ -813,14 +813,14 @@ function DeactivateDialog({
             type="button"
             onClick={onCancel}
             disabled={isProcessing}
-            className={`grid size-9 shrink-0 place-items-center rounded-[8px] border transition disabled:cursor-not-allowed disabled:opacity-60 ${isDark ? "border-slate-400/15 text-slate-300" : "border-[#ded8f3] text-slate-600"}`}
+            className={`grid size-9 shrink-0 place-items-center rounded-[8px] border transition disabled:cursor-not-allowed disabled:opacity-60 ${isDark ? "border-slate-400/15 text-slate-300" : "border-line text-slate-600"}`}
             aria-label="Close deactivate department dialog"
           >
             <X className="size-4" aria-hidden="true" />
           </button>
         </div>
 
-        <p className={`mt-4 rounded-[8px] border p-3 text-sm font-bold ${isDark ? "border-slate-400/15 bg-white/[0.04]" : "border-[#ded8f3] bg-[#fbfaff]"}`}>
+        <p className={`mt-4 rounded-[8px] border p-3 text-sm font-bold ${isDark ? "border-slate-400/15 bg-white/[0.04]" : "border-line bg-background"}`}>
           {departmentName}
         </p>
 
@@ -830,7 +830,7 @@ function DeactivateDialog({
             type="button"
             onClick={onCancel}
             disabled={isProcessing}
-            className={`inline-flex h-10 items-center justify-center rounded-[8px] border px-4 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${isDark ? "border-slate-400/15 bg-white/[0.04] text-slate-300" : "border-[#ded8f3] bg-white text-slate-700"}`}
+            className={`inline-flex h-10 items-center justify-center rounded-[8px] border px-4 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${isDark ? "border-slate-400/15 bg-white/[0.04] text-slate-300" : "border-line bg-white text-slate-700"}`}
           >
             Cancel
           </button>
@@ -838,7 +838,7 @@ function DeactivateDialog({
             type="button"
             onClick={onConfirm}
             disabled={isProcessing}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35"
           >
             {isProcessing ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : null}
             {isProcessing ? "Deactivating..." : "Deactivate"}

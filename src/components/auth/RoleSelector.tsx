@@ -21,8 +21,8 @@ const themeStyles = {
     container: "border-indigo-100 bg-slate-100/80 shadow-inner shadow-indigo-950/[0.03]",
     hover: "hover:bg-white/70",
     activeIndicator:
-      "bg-[#4f2df2] shadow-[0_9px_20px_rgba(79,45,242,0.34)]",
-    focus: "focus-visible:ring-[#7c5cff]/35",
+      "bg-action",
+    focus: "focus-visible:ring-accent/35",
     text: "#334155",
     hoverText: "#0f172a",
   },
@@ -31,7 +31,7 @@ const themeStyles = {
       "border-indigo-200/10 bg-slate-950/70 shadow-inner shadow-black/20",
     hover: "hover:bg-white/[0.045]",
     activeIndicator:
-      "bg-[#4f2df2] shadow-[0_0_22px_rgba(124,92,255,0.3)]",
+      "bg-action shadow-[0_0_22px_rgba(0,105,88,0.3)]",
     focus: "focus-visible:ring-[#9b8cff]/35",
     text: "#cbd5e1",
     hoverText: "#ffffff",

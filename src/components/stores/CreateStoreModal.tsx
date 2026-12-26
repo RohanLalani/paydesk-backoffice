@@ -31,36 +31,36 @@ type CreateStoreModalProps = {
 const modalStyles = {
   light: {
     overlay: "bg-[rgba(15,23,42,0.20)] backdrop-blur-sm",
-    panel: "border-[#DDD6FE] bg-white text-[#0F172A] shadow-[0_26px_80px_rgba(15,23,42,0.18)]",
-    inner: "border-[#E2E8F0] bg-[#F8FAFC]",
+    panel: "border-[#DDD6FE] bg-white text-[#0F172A] shadow-lg",
+    inner: "border-[#E2E8F0] bg-background",
     title: "text-[#0F172A]",
     body: "text-[#475569]",
     label: "text-[#334155]",
     helper: "text-[#64748B]",
     input:
-      "border-[#CBD5E1] bg-white text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#4F22F2] focus:ring-[#4F22F2]/20",
+      "border-[#CBD5E1] bg-white text-[#0F172A] placeholder:text-[#94A3B8] focus:border-accent focus:ring-accent/20",
     select:
-      "border-[#CBD5E1] bg-white text-[#0F172A] focus:border-[#4F22F2] focus:ring-[#4F22F2]/20",
+      "border-[#CBD5E1] bg-white text-[#0F172A] focus:border-accent focus:ring-accent/20",
     icon: "text-[#64748B]",
-    close: "border-[#DDD6FE] bg-white text-slate-600 hover:border-[#4F22F2]/50 hover:text-[#4F22F2]",
-    cancel: "border-[#DDD6FE] bg-white text-slate-700 hover:border-[#4F22F2]/50 hover:text-[#4F22F2]",
+    close: "border-[#DDD6FE] bg-white text-slate-600 hover:border-accent/50 hover:text-accent",
+    cancel: "border-[#DDD6FE] bg-white text-slate-700 hover:border-accent/50 hover:text-accent",
     error: "border-red-200 bg-red-50 text-red-700",
   },
   dark: {
     overlay: "bg-[rgba(0,0,0,0.55)] backdrop-blur-sm",
-    panel: "border-[rgba(148,163,184,0.18)] bg-[#020617] text-[#F8FAFC] shadow-[0_26px_90px_rgba(0,0,0,0.48)]",
+    panel: "border-[rgba(148,163,184,0.18)] bg-night text-background shadow-lg",
     inner: "border-[rgba(148,163,184,0.18)] bg-[#0B1020]",
-    title: "text-[#F8FAFC]",
+    title: "text-background",
     body: "text-[#CBD5E1]",
     label: "text-[#E2E8F0]",
     helper: "text-[#94A3B8]",
     input:
-      "border-[#1E293B] bg-[#111827] text-[#F8FAFC] placeholder:text-[#64748B] focus:border-[#7C5CFF] focus:ring-[#7C5CFF]/20",
+      "border-[#1E293B] bg-[#111827] text-background placeholder:text-[#64748B] focus:border-accent focus:ring-accent/20",
     select:
-      "border-[#1E293B] bg-[#111827] text-[#F8FAFC] focus:border-[#7C5CFF] focus:ring-[#7C5CFF]/20",
+      "border-[#1E293B] bg-[#111827] text-background focus:border-accent focus:ring-accent/20",
     icon: "text-[#94A3B8]",
-    close: "border-[rgba(148,163,184,0.18)] bg-transparent text-slate-300 hover:border-[#7C5CFF]/60 hover:text-white",
-    cancel: "border-[rgba(148,163,184,0.18)] bg-transparent text-slate-200 hover:border-[#7C5CFF]/60 hover:text-white",
+    close: "border-[rgba(148,163,184,0.18)] bg-transparent text-slate-300 hover:border-accent/60 hover:text-white",
+    cancel: "border-[rgba(148,163,184,0.18)] bg-transparent text-slate-200 hover:border-accent/60 hover:text-white",
     error: "border-red-400/20 bg-red-950/30 text-red-200",
   },
 } satisfies Record<PayDeskTheme, Record<string, string>>;
@@ -244,7 +244,7 @@ export function CreateStoreModal({
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-sm font-bold text-[#4F22F2]">Create Store</p>
+            <p className="text-sm font-bold text-accent">Create Store</p>
             <h2
               id="create-store-modal-title"
               className={`mt-2 text-2xl font-bold leading-tight tracking-normal ${styles.title}`}
@@ -264,7 +264,7 @@ export function CreateStoreModal({
             type="button"
             onClick={requestClose}
             disabled={isSubmitting}
-            className={`grid size-10 shrink-0 place-items-center rounded-[8px] border transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#4F22F2]/30 disabled:cursor-not-allowed disabled:opacity-60 ${styles.close}`}
+            className={`grid size-10 shrink-0 place-items-center rounded-[8px] border transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30 disabled:cursor-not-allowed disabled:opacity-60 ${styles.close}`}
             aria-label="Close create store modal"
           >
             <X className="size-4" aria-hidden="true" />
@@ -392,7 +392,7 @@ export function CreateStoreModal({
                   disabled={isSubmitting}
                   className={`rounded-[8px] border p-3 text-sm transition ${
                     feature.checked
-                      ? "border-[#4F22F2] bg-[#4F22F2]/10"
+                      ? "border-accent bg-action/10"
                       : theme === "dark"
                         ? "border-[rgba(148,163,184,0.18)] bg-[#111827]"
                         : "border-[#CBD5E1] bg-white"
@@ -414,7 +414,7 @@ export function CreateStoreModal({
                 whileTap={{ scale: 0.98 }}
                 onClick={requestClose}
                 disabled={isSubmitting}
-                className={`h-11 rounded-[7px] border px-5 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#4F22F2]/30 disabled:cursor-not-allowed disabled:opacity-60 ${styles.cancel}`}
+                className={`h-11 rounded-[7px] border px-5 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30 disabled:cursor-not-allowed disabled:opacity-60 ${styles.cancel}`}
               >
                 Cancel
               </motion.button>
@@ -422,7 +422,7 @@ export function CreateStoreModal({
                 type="submit"
                 whileTap={{ scale: 0.98 }}
                 disabled={isSubmitting || !name.trim() || !businessType}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-[7px] bg-[#4F22F2] px-5 text-sm font-bold text-white shadow-[0_14px_28px_rgba(79,34,242,0.28)] transition hover:bg-[#4320d4] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#4F22F2]/35 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-[7px] bg-action px-5 text-sm font-bold text-white transition hover:bg-[#4320d4] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSubmitting ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
                 {isSubmitting ? "Creating..." : "Create Store"}

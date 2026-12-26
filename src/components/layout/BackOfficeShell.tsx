@@ -100,14 +100,17 @@ function MobileNavigationDrawer({
   useEffect(() => {
     if (!open) return;
 
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    desktop.addEventListener("change", onClose);
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.setTimeout(() => closeButtonRef.current?.focus(), 0);
 
     return () => {
+      desktop.removeEventListener("change", onClose);
       document.body.style.overflow = previousOverflow;
     };
-  }, [open]);
+  }, [open, onClose]);
 
   useEffect(() => {
     if (!open) return;
@@ -131,11 +134,11 @@ function MobileNavigationDrawer({
     });
   }, [activePrimaryItem, open]);
 
-  const panelClass = isDark ? "border-slate-400/15 bg-[#0b1224] text-[#f4f1ff]" : "border-[#ded8f3] bg-white text-slate-950";
+  const panelClass = isDark ? "border-slate-400/15 bg-raised text-foreground" : "border-line bg-white text-slate-950";
   const mutedClass = isDark ? "text-slate-400" : "text-slate-500";
   const inactiveClass = isDark
     ? "text-slate-300 hover:bg-white/[0.05] hover:text-white"
-    : "text-slate-700 hover:bg-[#f0edff] hover:text-[#4f2df2]";
+    : "text-slate-700 hover:bg-tint hover:text-accent";
   const visibleDashboardItem = items.find((item) => item.key === dashboardItem.key);
 
   const renderSecondaryLink = (item: SecondaryNavigationItem) => {
@@ -148,9 +151,9 @@ function MobileNavigationDrawer({
         href={item.href}
         onClick={onClose}
         aria-current={isActive ? "page" : undefined}
-        className={`flex min-h-11 items-center gap-3 rounded-[8px] px-3 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35 ${
+        className={`flex min-h-11 items-center gap-3 rounded-[8px] px-3 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35 ${
           isActive
-            ? "bg-[#f0edff] text-[#4f2df2] shadow-[inset_3px_0_0_#4f2df2]"
+            ? "bg-tint text-accent"
             : inactiveClass
         }`}
       >
@@ -176,8 +179,8 @@ function MobileNavigationDrawer({
           <button
             type="button"
             onClick={() => setExpandedPrimaryKey((current) => (current === item.key ? null : item.key))}
-            className={`flex min-h-11 w-full items-center gap-3 rounded-[8px] px-3 text-left text-sm font-extrabold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35 ${
-              isActive ? "bg-[#4f2df2] text-white shadow-[inset_3px_0_0_#c8c1ff]" : inactiveClass
+            className={`flex min-h-11 w-full items-center gap-3 rounded-[8px] px-3 text-left text-sm font-extrabold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35 ${
+              isActive ? "bg-action text-white shadow-[inset_3px_0_0_#c8c1ff]" : inactiveClass
             }`}
             aria-expanded={isExpanded}
           >
@@ -186,13 +189,13 @@ function MobileNavigationDrawer({
             <ChevronDown className={`size-4 shrink-0 transition ${isExpanded ? "rotate-180" : ""}`} aria-hidden="true" />
           </button>
           {isExpanded ? (
-            <div className={`ml-4 space-y-1 border-l pl-3 ${isDark ? "border-slate-400/15" : "border-[#ded8f3]"}`}>
+            <div className={`ml-4 space-y-1 border-l pl-3 ${isDark ? "border-slate-400/15" : "border-line"}`}>
               <Link
                 href={item.href}
                 onClick={onClose}
                 className={`flex min-h-11 items-center gap-2 rounded-[8px] px-3 text-sm font-bold transition ${
                   isRouteActive(pathname, item.href, item.exact)
-                    ? "bg-[#4f2df2]/12 text-[#4f2df2] shadow-[inset_3px_0_0_#4f2df2]"
+                    ? "bg-action/12 text-accent"
                     : inactiveClass
                 }`}
               >
@@ -212,8 +215,8 @@ function MobileNavigationDrawer({
         href={item.href}
         onClick={onClose}
         aria-current={isActive ? "page" : undefined}
-        className={`flex min-h-11 items-center gap-3 rounded-[8px] px-3 text-sm font-extrabold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35 ${
-          isActive ? "bg-[#4f2df2] text-white shadow-[inset_3px_0_0_#c8c1ff]" : inactiveClass
+        className={`flex min-h-11 items-center gap-3 rounded-[8px] px-3 text-sm font-extrabold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35 ${
+          isActive ? "bg-action text-white shadow-[inset_3px_0_0_#c8c1ff]" : inactiveClass
         }`}
       >
         <Icon className="size-4 shrink-0" aria-hidden="true" />
@@ -224,24 +227,24 @@ function MobileNavigationDrawer({
   };
 
   return (
-    <div className={`fixed inset-0 z-[70] md:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
+    <div className={`fixed inset-0 z-[70] lg:hidden ${open ? "" : "pointer-events-none"}`} inert={!open} aria-hidden={!open}>
       <button
         type="button"
         className={`absolute inset-0 bg-slate-950/55 transition-opacity ${open ? "opacity-100" : "opacity-0"}`}
         onClick={onClose}
         aria-label="Close navigation drawer backdrop"
-        tabIndex={open ? 0 : -1}
+        tabIndex={-1}
       />
       <aside
         id="mobile-navigation-drawer"
-        className={`absolute inset-y-0 left-0 flex w-[85vw] max-w-[320px] flex-col border-r shadow-[0_28px_70px_rgba(15,23,42,0.32)] transition-transform duration-200 ${panelClass} ${
+        className={`absolute inset-y-0 left-0 flex w-[85vw] max-w-[320px] flex-col border-r shadow-lg transition-transform duration-200 ${panelClass} ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
         role="dialog"
         aria-modal="true"
         aria-label="Mobile navigation"
       >
-        <div className={`flex min-h-14 items-center justify-between border-b px-4 ${isDark ? "border-slate-400/15" : "border-[#ded8f3]"}`}>
+        <div className={`flex min-h-14 items-center justify-between border-b px-4 ${isDark ? "border-slate-400/15" : "border-line"}`}>
           <div>
             <p className="text-base font-extrabold">PayDesk</p>
             <p className={`text-[10px] font-extrabold uppercase tracking-[0.08em] ${mutedClass}`}>Navigation</p>
@@ -250,7 +253,7 @@ function MobileNavigationDrawer({
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            className={`grid size-10 place-items-center rounded-[8px] border transition ${isDark ? "border-slate-400/15 hover:bg-white/[0.06]" : "border-[#ded8f3] hover:bg-[#f0edff]"}`}
+            className={`grid size-10 place-items-center rounded-[8px] border transition ${isDark ? "border-slate-400/15 hover:bg-white/[0.06]" : "border-line hover:bg-tint"}`}
             aria-label="Close navigation menu"
           >
             <X className="size-5" aria-hidden="true" />
@@ -270,7 +273,7 @@ function MobileNavigationDrawer({
                   type="button"
                   onClick={() => setExpandedCategory((current) => (current === category.key ? null : category.key))}
                   className={`flex min-h-11 w-full items-center justify-between rounded-[8px] px-3 text-left text-xs font-extrabold uppercase tracking-[0.08em] transition ${
-                    hasActiveItem ? "bg-[#4f2df2]/10 text-[#4f2df2]" : mutedClass
+                    hasActiveItem ? "bg-action/10 text-accent" : mutedClass
                   }`}
                   aria-expanded={isExpanded}
                 >
@@ -282,7 +285,7 @@ function MobileNavigationDrawer({
                     {categoryItems.length ? (
                       categoryItems.map((item) => renderPrimaryLink(item))
                     ) : (
-                      <p className={`rounded-[8px] px-3 py-3 text-xs font-semibold leading-5 ${isDark ? "bg-white/[0.04] text-slate-400" : "bg-[#fbfaff] text-slate-500"}`}>
+                      <p className={`rounded-[8px] px-3 py-3 text-xs font-semibold leading-5 ${isDark ? "bg-white/[0.04] text-slate-400" : "bg-background text-slate-500"}`}>
                         {category.empty}
                       </p>
                     )}
@@ -358,14 +361,14 @@ export function BackOfficeShell({
     return {
       isDark,
       screen: isDark
-        ? "bg-[#020617] text-[#f4f1ff]"
-        : "bg-[linear-gradient(180deg,#f8f7ff_0%,#f8fafc_100%)] text-slate-950",
-      main: isDark ? "bg-[#020617]" : "bg-[#f8fafc]",
-      header: isDark ? "border-slate-400/15 bg-[#0b1224]" : "border-[#ded8f3] bg-white",
+        ? "bg-night text-foreground"
+        : "bg-background text-slate-950",
+      main: isDark ? "bg-night" : "bg-background",
+      header: isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white",
       muted: isDark ? "text-slate-400" : "text-slate-500",
       control: isDark
-        ? "border-slate-400/15 bg-white/[0.04] text-slate-300 hover:border-[#7c5cff]/60"
-        : "border-[#ded8f3] bg-white text-slate-600 hover:border-[#7c5cff]/60 hover:text-[#4f2df2]",
+        ? "border-slate-400/15 bg-white/[0.04] text-slate-300 hover:border-accent/60"
+        : "border-line bg-white text-slate-600 hover:border-accent/60 hover:text-accent",
     };
   }, [theme]);
 
@@ -422,7 +425,7 @@ export function BackOfficeShell({
   }
 
   return (
-    <div data-paydesk-theme={theme} className={`min-h-dvh md:h-dvh md:overflow-hidden ${shellStyles.screen}`}>
+    <div data-paydesk-theme={theme} className={`min-h-dvh lg:h-dvh lg:overflow-hidden ${shellStyles.screen}`}>
       <MobileNavigationDrawer
         open={isMobileNavOpen}
         onClose={closeMobileNavigation}
@@ -434,17 +437,17 @@ export function BackOfficeShell({
         activePrimaryItem={activePrimaryItem}
       />
 
-      <div className="flex min-h-dvh md:h-dvh md:min-h-0 md:overflow-hidden">
+      <div inert={isMobileNavOpen} className="flex min-h-dvh lg:h-dvh lg:min-h-0 lg:overflow-hidden">
         <BackOfficeSidebar activeItem={activeItem} account={account} theme={theme} capabilities={capabilities} />
 
-        <section className={`min-w-0 flex-1 pb-24 md:flex md:min-h-0 md:flex-col md:overflow-hidden md:pb-0 ${shellStyles.main}`}>
-          <header className={`sticky top-0 z-20 flex min-h-16 flex-none items-center justify-between gap-2 border-b px-3 py-2 sm:px-4 md:min-h-20 md:gap-4 md:px-6 md:py-3 ${shellStyles.header}`}>
+        <section className={`min-w-0 flex-1 pb-0 lg:flex lg:min-h-0 lg:flex-col lg:overflow-hidden ${shellStyles.main}`}>
+          <header className={`sticky top-0 z-20 flex min-h-16 flex-none items-center justify-between gap-2 border-b px-3 py-2 sm:px-4 lg:min-h-16 lg:gap-4 lg:px-6 lg:py-2 ${shellStyles.header}`}>
             <div className="flex min-w-0 items-center gap-2 sm:gap-3">
               <button
                 ref={mobileMenuButtonRef}
                 type="button"
                 onClick={() => setIsMobileNavOpen(true)}
-                className={`grid size-10 shrink-0 place-items-center rounded-[8px] border transition md:hidden ${shellStyles.control}`}
+                className={`grid size-10 shrink-0 place-items-center rounded-[8px] border transition lg:hidden ${shellStyles.control}`}
                 aria-label="Open navigation menu"
                 aria-expanded={isMobileNavOpen}
                 aria-controls="mobile-navigation-drawer"
@@ -463,19 +466,19 @@ export function BackOfficeShell({
                 <ArrowLeftRight className="size-5" aria-hidden="true" />
               </button>
 
-              <span className="hidden size-10 shrink-0 place-items-center rounded-[8px] bg-[#4f2df2] text-white sm:grid">
+              <span className="hidden size-10 shrink-0 place-items-center rounded-[8px] bg-action text-white sm:grid">
                 <StoreIcon className="size-5" aria-hidden="true" />
               </span>
 
               <div className="min-w-0">
                 <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
-                  <h1 className="min-w-0 truncate text-sm font-extrabold leading-none tracking-normal sm:text-lg md:text-xl">
+                  <h1 className="min-w-0 truncate text-sm font-extrabold leading-none tracking-normal sm:text-lg lg:text-base">
                     {selectedStore.name}
                   </h1>
-                  <span className={`hidden rounded-[4px] px-2 py-1 text-[10px] font-extrabold uppercase leading-none sm:inline-flex ${shellStyles.isDark ? "bg-white/8 text-slate-300" : "bg-[#f0edff] text-[#4f2df2]"}`}>
+                  <span className={`hidden rounded-[4px] px-2 py-1 text-[10px] font-extrabold uppercase leading-none sm:inline-flex ${shellStyles.isDark ? "bg-white/8 text-slate-300" : "bg-tint text-accent"}`}>
                     {typeConfig.label}
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-[4px] bg-emerald-500/15 px-2 py-1 text-[10px] font-extrabold uppercase leading-none text-emerald-400">
+                  <span className="inline-flex items-center gap-1 rounded-[4px] bg-tint px-2 py-1 text-[11px] font-semibold leading-none text-accent">
                     <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
                     {status}
                   </span>
@@ -490,15 +493,15 @@ export function BackOfficeShell({
               <button
                 type="button"
                 className={`grid size-9 place-items-center rounded-[8px] border transition sm:size-10 ${shellStyles.control}`}
-                aria-label="Notifications"
-                title="Notifications"
+                disabled aria-label="Notifications unavailable"
+                title="Notifications unavailable"
               >
                 <Bell className="size-4 sm:size-5" aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={() => router.push("/settings/account")}
-                className="grid size-9 place-items-center rounded-full border border-[#7c5cff]/50 bg-[#101827] text-[11px] font-extrabold text-[#c8c1ff] shadow-[0_0_0_3px_rgba(124,92,255,0.12)] transition hover:border-[#c8c1ff] sm:size-10 sm:text-xs"
+                className="grid size-9 place-items-center rounded-full border border-accent/50 bg-rail text-[11px] font-bold text-white transition hover:border-accent sm:size-10 sm:text-xs"
                 aria-label="Account settings"
                 title={account?.name || account?.email || "Account settings"}
               >
@@ -507,11 +510,11 @@ export function BackOfficeShell({
             </div>
           </header>
 
-          <div className="flex min-w-0 flex-1 flex-col md:min-h-0 md:overflow-hidden md:flex-row">
+          <div className="flex min-w-0 flex-1 flex-col lg:min-h-0 lg:overflow-hidden lg:flex-row">
             {renderedSectionSidebar}
 
             <div
-              className={`mx-auto w-full px-4 pb-28 pt-5 sm:px-6 md:h-full md:min-h-0 md:flex-1 md:overflow-y-auto md:overscroll-contain md:px-8 md:py-7 ${layoutMode === "workspace" ? "max-w-none" : "max-w-[1280px]"}`}
+              className={`mx-auto w-full px-4 pb-28 pt-5 sm:px-6 lg:h-full lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:px-5 lg:py-5 xl:px-6 ${layoutMode === "workspace" ? "max-w-none" : "max-w-[1280px]"}`}
               role="main"
               tabIndex={-1}
             >

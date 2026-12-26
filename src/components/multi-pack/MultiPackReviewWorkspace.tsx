@@ -34,17 +34,17 @@ function getThemeClasses(theme: "light" | "dark"): ThemeClasses {
   const isDark = theme === "dark";
   return {
     isDark,
-    panel: isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white",
-    nested: isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]",
+    panel: isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white",
+    nested: isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background",
     muted: isDark ? "text-slate-400" : "text-slate-500",
     subtleText: isDark ? "text-slate-300" : "text-slate-700",
-    border: isDark ? "border-slate-400/15" : "border-[#ded8f3]",
-    rowHover: isDark ? "hover:bg-white/[0.04]" : "hover:bg-[#fbfaff]",
-    selectedRow: isDark ? "bg-[#4f2df2]/15 text-white" : "bg-[#f3f0ff] text-slate-950",
-    selectedIndicator: isDark ? "before:bg-[#9b87ff]" : "before:bg-[#4f2df2]",
+    border: isDark ? "border-slate-400/15" : "border-line",
+    rowHover: isDark ? "hover:bg-white/[0.04]" : "hover:bg-background",
+    selectedRow: isDark ? "bg-action/15 text-white" : "bg-[#f3f0ff] text-slate-950",
+    selectedIndicator: isDark ? "before:bg-[#9b87ff]" : "before:bg-action",
     control: isDark
       ? "border-slate-400/15 bg-white/[0.04] text-white"
-      : "border-[#ded8f3] bg-white text-slate-950",
+      : "border-line bg-white text-slate-950",
   };
 }
 
@@ -235,7 +235,7 @@ function BulkActionBar({ classes, count, sending, onSend }: { classes: ThemeClas
           type="button"
           onClick={onSend}
           disabled={!count || sending}
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-5 text-sm font-extrabold text-white transition hover:bg-[#3f22d4] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/30"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-[8px] bg-action px-5 text-sm font-extrabold text-white transition hover:bg-[#3f22d4] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30"
         >
           {sending ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Send className="size-4" aria-hidden="true" />}
           {sending ? "Sending to POS..." : "Send to POS"}
@@ -322,9 +322,9 @@ function ProposalRow({
       aria-selected={selected}
       onClick={() => onSelect(proposal)}
       onKeyDown={onKeyDown}
-      className={`cursor-pointer border-t transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#7c5cff]/25 ${classes.border} ${selected ? classes.selectedRow : classes.rowHover}`}
+      className={`cursor-pointer border-t transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-accent/25 ${classes.border} ${selected ? classes.selectedRow : classes.rowHover}`}
     >
-      <td className={`border-l-4 px-4 py-4 font-semibold ${selected ? "border-[#4f2df2]" : "border-transparent"}`}>{proposal.product.name}</td>
+      <td className={`border-l-4 px-4 py-4 font-semibold ${selected ? "border-accent" : "border-transparent"}`}>{proposal.product.name}</td>
       <td className="px-4 py-4 font-semibold">{money(proposal.unitCostSnapshot)}</td>
       <td className="px-4 py-4 font-semibold">{money(proposal.product.unitRetail)}</td>
       <td className="px-4 py-4 font-semibold">{money(proposal.aggregateCostSnapshot)}</td>
@@ -394,7 +394,7 @@ function DetailsPanel({
           <button
             type="button"
             onClick={onEdit}
-            className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-extrabold text-white transition hover:bg-[#3f22d4] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/30"
+            className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-extrabold text-white transition hover:bg-[#3f22d4] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30"
           >
             <Pencil className="size-4" aria-hidden="true" />
             Edit Multi-Pack
@@ -440,7 +440,7 @@ function SendToPosDialog({
         aria-modal="true"
         aria-labelledby="send-pos-dialog-title"
         aria-describedby="send-pos-dialog-body"
-        className={`w-full max-w-[520px] rounded-t-[18px] border p-5 shadow-[0_28px_90px_rgba(15,23,42,0.24)] sm:rounded-[14px] sm:p-6 ${classes.isDark ? "border-slate-400/15 bg-[#0b1224] text-[#f4f1ff]" : "border-[#ded8f3] bg-white text-slate-950"}`}
+        className={`w-full max-w-[520px] rounded-t-[18px] border p-5 shadow-lg sm:rounded-[14px] sm:p-6 ${classes.isDark ? "border-slate-400/15 bg-raised text-foreground" : "border-line bg-white text-slate-950"}`}
       >
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -465,7 +465,7 @@ function SendToPosDialog({
             type="button"
             onClick={onConfirm}
             disabled={sending || !count}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#3f22d4] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/30"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-bold text-white transition hover:bg-[#3f22d4] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30"
           >
             {sending ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Send className="size-4" aria-hidden="true" />}
             {sending ? "Sending to POS..." : "Send to POS"}

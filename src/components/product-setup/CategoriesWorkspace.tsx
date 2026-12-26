@@ -80,11 +80,11 @@ function CategoriesWorkspaceContent({
   canEdit: boolean;
 }) {
   const isDark = theme === "dark";
-  const cardClass = isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white";
-  const nestedClass = isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]";
+  const cardClass = isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white";
+  const nestedClass = isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background";
   const inputClass = isDark
-    ? "border-slate-400/15 bg-white/[0.04] text-[#f4f1ff] placeholder:text-slate-500 disabled:bg-white/[0.02] disabled:text-slate-500"
-    : "border-[#ded8f3] bg-white text-slate-950 placeholder:text-slate-400 disabled:bg-slate-50 disabled:text-slate-500";
+    ? "border-slate-400/15 bg-white/[0.04] text-foreground placeholder:text-slate-500 disabled:bg-white/[0.02] disabled:text-slate-500"
+    : "border-line bg-white text-slate-950 placeholder:text-slate-400 disabled:bg-slate-50 disabled:text-slate-500";
   const mutedClass = isDark ? "text-slate-400" : "text-slate-500";
 
   if (detail) {
@@ -217,7 +217,7 @@ function CategoryList({
         <h2 className="text-lg font-bold tracking-normal">Create Category</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <Field label="Category Name" error={fieldErrors.name}>
-            <input value={form.name} onChange={(event) => updateForm("name", event.target.value)} disabled={!canEdit || isSaving} placeholder="e.g. Disposable Vapes" className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 ${inputClass}`} />
+            <input value={form.name} onChange={(event) => updateForm("name", event.target.value)} disabled={!canEdit || isSaving} placeholder="e.g. Disposable Vapes" className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 ${inputClass}`} />
           </Field>
           <Field label="Department" error={fieldErrors.departmentId}>
             <FormSelect value={form.departmentId} onChange={(event) => updateForm("departmentId", event.target.value)} disabled={!canEdit || isSaving || !departments.length} selectClassName={inputClass}>
@@ -228,10 +228,10 @@ function CategoryList({
             </FormSelect>
           </Field>
           <Field label="Brand" error={fieldErrors.brand}>
-            <input value={form.brand} onChange={(event) => updateForm("brand", event.target.value)} disabled={!canEdit || isSaving} placeholder="Optional" className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 ${inputClass}`} />
+            <input value={form.brand} onChange={(event) => updateForm("brand", event.target.value)} disabled={!canEdit || isSaving} placeholder="Optional" className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 ${inputClass}`} />
           </Field>
           <Field label="Description" error={fieldErrors.description}>
-            <input value={form.description} onChange={(event) => updateForm("description", event.target.value)} disabled={!canEdit || isSaving} placeholder="Optional" className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 ${inputClass}`} />
+            <input value={form.description} onChange={(event) => updateForm("description", event.target.value)} disabled={!canEdit || isSaving} placeholder="Optional" className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 ${inputClass}`} />
           </Field>
           <ToggleRow label="Active Category" checked={form.isActive} disabled={!canEdit || isSaving} onChange={(checked) => updateForm("isActive", checked)} />
         </div>
@@ -240,7 +240,7 @@ function CategoryList({
             <RotateCcw className="size-4" aria-hidden="true" />
             Reset
           </button>
-          <button type="submit" disabled={!canEdit || isSaving} className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd] disabled:cursor-not-allowed disabled:opacity-60">
+          <button type="submit" disabled={!canEdit || isSaving} className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60">
             {isSaving ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Save className="size-4" aria-hidden="true" />}
             Save Category
           </button>
@@ -261,7 +261,7 @@ function CategoryList({
         <div className="mt-5 grid gap-3 lg:grid-cols-[minmax(0,1fr)_220px_180px]">
           <label className="relative block">
             <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedClass}`} aria-hidden="true" />
-            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search categories" className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 ${inputClass}`} />
+            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search categories" className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 ${inputClass}`} />
           </label>
           <FormSelect value={departmentFilter} onChange={(event) => setDepartmentFilter(event.target.value)} selectClassName={inputClass}>
             <option value="all">All departments</option>
@@ -284,7 +284,7 @@ function CategoryList({
         ) : visibleCategories.length ? (
           <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {visibleCategories.map((category) => (
-              <a key={category.id} href={`/product-setup/categories/details?id=${encodeURIComponent(category.id)}`} className={`group flex min-h-40 flex-col rounded-[8px] border p-4 outline-none transition hover:-translate-y-0.5 hover:border-[#7c5cff] focus-visible:ring-4 focus-visible:ring-[#7c5cff]/25 ${cardClass}`}>
+              <a key={category.id} href={`/product-setup/categories/details?id=${encodeURIComponent(category.id)}`} className={`group flex min-h-40 flex-col rounded-[8px] border p-4 outline-none transition hover:-translate-y-0.5 hover:border-accent focus-visible:ring-4 focus-visible:ring-accent/25 ${cardClass}`}>
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h3 className="text-base font-extrabold tracking-normal">{category.name}</h3>
@@ -388,7 +388,7 @@ function CategoryDetail({ storeId, canEdit, cardClass, nestedClass, inputClass, 
     return (
       <section className={`mx-auto w-full max-w-[720px] rounded-[8px] border p-6 ${cardClass}`}>
         <h1 className="text-xl font-bold tracking-normal">Category not selected</h1>
-        <a href="/product-setup/categories" className="mt-5 inline-flex h-10 items-center justify-center rounded-[8px] bg-[#4f2df2] px-4 text-sm font-bold text-white">Back to Categories</a>
+        <a href="/product-setup/categories" className="mt-5 inline-flex h-10 items-center justify-center rounded-[8px] bg-action px-4 text-sm font-bold text-white">Back to Categories</a>
       </section>
     );
   }
@@ -428,7 +428,7 @@ function CategoryDetail({ storeId, canEdit, cardClass, nestedClass, inputClass, 
           <h2 className="flex items-center gap-2 text-lg font-bold tracking-normal"><Edit3 className="size-4" aria-hidden="true" />Edit Category</h2>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             <Field label="Category Name">
-              <input value={editForm.name} onChange={(event) => setEditForm((current) => ({ ...current, name: event.target.value }))} disabled={!canEdit || isSaving} className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 ${inputClass}`} />
+              <input value={editForm.name} onChange={(event) => setEditForm((current) => ({ ...current, name: event.target.value }))} disabled={!canEdit || isSaving} className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 ${inputClass}`} />
             </Field>
             <Field label="Department">
               <FormSelect value={editForm.departmentId} onChange={(event) => setEditForm((current) => ({ ...current, departmentId: event.target.value }))} disabled={!canEdit || isSaving} selectClassName={inputClass}>
@@ -439,15 +439,15 @@ function CategoryDetail({ storeId, canEdit, cardClass, nestedClass, inputClass, 
               </FormSelect>
             </Field>
             <Field label="Brand">
-              <input value={editForm.brand} onChange={(event) => setEditForm((current) => ({ ...current, brand: event.target.value }))} disabled={!canEdit || isSaving} className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 ${inputClass}`} />
+              <input value={editForm.brand} onChange={(event) => setEditForm((current) => ({ ...current, brand: event.target.value }))} disabled={!canEdit || isSaving} className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 ${inputClass}`} />
             </Field>
             <Field label="Description">
-              <input value={editForm.description} onChange={(event) => setEditForm((current) => ({ ...current, description: event.target.value }))} disabled={!canEdit || isSaving} className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 ${inputClass}`} />
+              <input value={editForm.description} onChange={(event) => setEditForm((current) => ({ ...current, description: event.target.value }))} disabled={!canEdit || isSaving} className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 ${inputClass}`} />
             </Field>
             <ToggleRow label="Active Category" checked={editForm.isActive} disabled={!canEdit || isSaving} onChange={(checked) => setEditForm((current) => ({ ...current, isActive: checked }))} />
           </div>
           <div className="mt-5 flex justify-end">
-            <button type="submit" disabled={!canEdit || isSaving} className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd] disabled:cursor-not-allowed disabled:opacity-60">
+            <button type="submit" disabled={!canEdit || isSaving} className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60">
               {isSaving ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Save className="size-4" aria-hidden="true" />}
               Update Category
             </button>
@@ -464,7 +464,7 @@ function CategoryDetail({ storeId, canEdit, cardClass, nestedClass, inputClass, 
           <div className="pt-5">
             <label className="relative block">
               <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedClass}`} aria-hidden="true" />
-              <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search product number, barcode, or name" className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 ${inputClass}`} />
+              <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search product number, barcode, or name" className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 ${inputClass}`} />
             </label>
             <div className={`mt-5 overflow-hidden rounded-[8px] border ${nestedClass}`}>
               {isLoading ? (
@@ -524,7 +524,7 @@ function ToggleRow({ label, checked, disabled, onChange }: { label: string; chec
 
 function TabButton({ active, onClick, children }: { active: boolean; onClick: () => void; children: string }) {
   return (
-    <button type="button" role="tab" aria-selected={active} onClick={onClick} className={`-mb-px h-11 border-b-2 px-4 text-sm font-extrabold outline-none transition focus-visible:ring-4 focus-visible:ring-[#7c5cff]/25 ${active ? "border-[#4f2df2] text-[#4f2df2]" : "border-transparent text-slate-500 hover:text-[#4f2df2]"}`}>{children}</button>
+    <button type="button" role="tab" aria-selected={active} onClick={onClick} className={`-mb-px h-11 border-b-2 px-4 text-sm font-extrabold outline-none transition focus-visible:ring-4 focus-visible:ring-accent/25 ${active ? "border-accent text-accent" : "border-transparent text-slate-500 hover:text-accent"}`}>{children}</button>
   );
 }
 

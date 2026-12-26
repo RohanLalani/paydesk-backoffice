@@ -1,18 +1,11 @@
-"use client";
-
-import { BackOfficeShell } from "@/src/components/layout/BackOfficeShell";
+import { BackOfficePlaceholderPage } from "@/src/components/layout/BackOfficePlaceholderPage";
 
 export default function CustomersPage() {
   return (
-    <BackOfficeShell activeItem="customers">
-      {({ theme }) => (
-        <section className={`rounded-[8px] border p-6 ${theme === "dark" ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white"}`}>
-          <h1 className="text-2xl font-bold tracking-normal">Customers</h1>
-          <p className={`mt-2 text-sm font-semibold ${theme === "dark" ? "text-slate-400" : "text-slate-500"}`}>
-            Customer profiles and loyalty tools will be available here soon.
-          </p>
-        </section>
-      )}
-    </BackOfficeShell>
+    <BackOfficePlaceholderPage
+      activeItem="customers"
+      title="Customers"
+      description="Customer profiles and loyalty tools will be available here soon."
+    />
   );
 }

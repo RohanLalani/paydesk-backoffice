@@ -263,14 +263,14 @@ function classesFor(theme: "light" | "dark"): ThemeClasses {
   const isDark = theme === "dark";
   return {
     isDark,
-    panel: isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white",
-    nested: isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]",
-    border: isDark ? "border-slate-400/15" : "border-[#ded8f3]",
+    panel: isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white",
+    nested: isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background",
+    border: isDark ? "border-slate-400/15" : "border-line",
     muted: isDark ? "text-slate-400" : "text-slate-500",
     input: isDark
       ? "border-slate-400/15 bg-white/[0.04] text-white placeholder:text-slate-500"
-      : "border-[#ded8f3] bg-white text-slate-950 placeholder:text-slate-400",
-    subtle: isDark ? "bg-[#261b62]/35 text-[#d9d4ff]" : "bg-[#f0edff] text-[#4f2df2]",
+      : "border-line bg-white text-slate-950 placeholder:text-slate-400",
+    subtle: isDark ? "bg-[#261b62]/35 text-[#d9d4ff]" : "bg-tint text-accent",
   };
 }
 
@@ -837,14 +837,14 @@ function DetailedPurchaseEntry({
               </FormSelect>
             </label>
             <BulkValueControl field={editableField} value={bulkValue} departments={departments} priceGroups={priceGroups} categories={categories} styles={styles} onChange={setBulkValue} />
-            <button type="button" onClick={applyBulkUpdate} disabled={!canBulkUpdate} className="h-11 self-end rounded-[8px] bg-[#4f2df2] px-4 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-60">Update</button>
+            <button type="button" onClick={applyBulkUpdate} disabled={!canBulkUpdate} className="h-11 self-end rounded-[8px] bg-action px-4 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-60">Update</button>
           </div>
 
           <div className="flex flex-wrap items-end justify-start gap-2 2xl:justify-end">
             <span className={`inline-flex h-11 items-center rounded-[8px] px-3 text-xs font-extrabold ${styles.subtle}`}>{selectedCount} selected</span>
             {selectedCount ? <button type="button" onClick={() => setSelectedIds(new Set())} className={`h-11 rounded-[8px] border px-3 text-xs font-extrabold ${styles.input}`}>Clear Selection</button> : null}
             {undoLines ? <button type="button" onClick={undoBulkUpdate} className={`inline-flex h-11 items-center gap-2 rounded-[8px] border px-3 text-xs font-extrabold ${styles.input}`}><RotateCcw className="size-4" />Undo</button> : null}
-            <button type="button" onClick={onSaveChanges} disabled={saving} className="inline-flex h-11 items-center gap-2 rounded-[8px] bg-[#4f2df2] px-3 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-60">{saving ? <LoaderCircle className="size-4 animate-spin" /> : <Save className="size-4" />}Save Changes</button>
+            <button type="button" onClick={onSaveChanges} disabled={saving} className="inline-flex h-11 items-center gap-2 rounded-[8px] bg-action px-3 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-60">{saving ? <LoaderCircle className="size-4 animate-spin" /> : <Save className="size-4" />}Save Changes</button>
             <button type="button" onClick={() => fileInputRef.current?.click()} className={`inline-flex h-11 items-center gap-2 rounded-[8px] border px-3 text-sm font-extrabold ${styles.input}`}><Upload className="size-4" />Import Invoice</button>
             <input ref={fileInputRef} type="file" className="hidden" onChange={(event) => { if (event.target.files?.length) onMessage("Invoice import parsing is not implemented yet. No rows were changed."); event.target.value = ""; }} />
             <div className="relative">
@@ -863,7 +863,7 @@ function DetailedPurchaseEntry({
         <div className="grid gap-3 md:grid-cols-[220px_1fr_auto]">
           <input value={searchBarcode} onChange={(event) => setSearchBarcode(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") submitSearch(); }} placeholder="Barcode / product search" className={inputClass(styles)} />
           <input value={searchDescription} onChange={(event) => setSearchDescription(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") submitSearch(); }} placeholder="Product description search" className={inputClass(styles)} />
-          <button type="button" onClick={submitSearch} disabled={!searchBarcode.trim() && !searchDescription.trim()} className="inline-flex h-11 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-3 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-60"><Search className="size-4" />Find Product</button>
+          <button type="button" onClick={submitSearch} disabled={!searchBarcode.trim() && !searchDescription.trim()} className="inline-flex h-11 items-center justify-center gap-2 rounded-[8px] bg-action px-3 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-60"><Search className="size-4" />Find Product</button>
         </div>
       </div>
 
@@ -871,10 +871,10 @@ function DetailedPurchaseEntry({
         <div className="max-h-[620px] overflow-auto">
           <table className="w-full min-w-[1320px] border-separate border-spacing-0 text-left text-sm">
             <thead className="sticky top-0 z-10">
-              <tr className={`${styles.isDark ? "bg-[#111b32]" : "bg-[#f0edff]"} text-xs font-extrabold uppercase ${styles.muted}`}>
+              <tr className={`${styles.isDark ? "bg-[#111b32]" : "bg-tint"} text-xs font-extrabold uppercase ${styles.muted}`}>
                 {visibleDataColumns.map((column) => (
-                  <th key={column.id} className={`border-b px-3 py-3 ${styles.border} ${column.align === "right" ? "text-right" : column.align === "center" ? "text-center" : ""} ${column.id === "expand" ? "sticky left-0 z-20 w-12" : ""} ${column.id === "select" ? "sticky left-12 z-20 w-12" : ""} ${column.id === "description" ? "sticky left-24 z-20 min-w-[260px]" : ""} ${styles.isDark ? "bg-[#111b32]" : "bg-[#f0edff]"}`}>
-                    {column.id === "select" ? <input ref={selectAllRef} type="checkbox" checked={lines.length > 0 && selectedIds.size === lines.length} onChange={(event) => setSelectedIds(event.target.checked ? new Set(lines.map((line) => line.id)) : new Set())} className="size-4 accent-[#4f2df2]" aria-label="Select all rows" /> : column.label}
+                  <th key={column.id} className={`border-b px-3 py-3 ${styles.border} ${column.align === "right" ? "text-right" : column.align === "center" ? "text-center" : ""} ${column.id === "expand" ? "sticky left-0 z-20 w-12" : ""} ${column.id === "select" ? "sticky left-12 z-20 w-12" : ""} ${column.id === "description" ? "sticky left-24 z-20 min-w-[260px]" : ""} ${styles.isDark ? "bg-[#111b32]" : "bg-tint"}`}>
+                    {column.id === "select" ? <input ref={selectAllRef} type="checkbox" checked={lines.length > 0 && selectedIds.size === lines.length} onChange={(event) => setSelectedIds(event.target.checked ? new Set(lines.map((line) => line.id)) : new Set())} className="size-4 accent-accent" aria-label="Select all rows" /> : column.label}
                   </th>
                 ))}
               </tr>
@@ -948,13 +948,13 @@ function ReadOnlyCell({ column, line, selectedPayee, invoiceNumber, selected, ex
 }) {
   const calculated = calculateLine(line);
   const commonClass = `border-b px-3 py-3 align-top ${styles.border} ${column.align === "right" ? "text-right" : column.align === "center" ? "text-center" : ""}`;
-  const stickyClass = column.id === "expand" ? `sticky left-0 z-[5] ${styles.isDark ? "bg-[#0f172a]" : "bg-white"}` : column.id === "select" ? `sticky left-12 z-[5] ${styles.isDark ? "bg-[#0f172a]" : "bg-white"}` : column.id === "description" ? `sticky left-24 z-[4] min-w-[260px] ${styles.isDark ? "bg-[#0f172a]" : "bg-white"}` : "";
+  const stickyClass = column.id === "expand" ? `sticky left-0 z-[5] ${styles.isDark ? "bg-raised" : "bg-white"}` : column.id === "select" ? `sticky left-12 z-[5] ${styles.isDark ? "bg-raised" : "bg-white"}` : column.id === "description" ? `sticky left-24 z-[4] min-w-[260px] ${styles.isDark ? "bg-raised" : "bg-white"}` : "";
 
   if (column.id === "expand") {
     return <td className={`${commonClass} ${stickyClass}`}><button type="button" onClick={() => onToggleExpanded(line.id)} className={`grid size-8 place-items-center rounded-[8px] border ${styles.input}`} aria-label={expanded ? "Collapse row" : "Expand row"}>{expanded ? <ChevronDown className="size-4" /> : <ChevronRight className="size-4" />}</button></td>;
   }
   if (column.id === "select") {
-    return <td className={`${commonClass} ${stickyClass}`}><input type="checkbox" checked={selected} onChange={(event) => onToggleSelected(line.id, event.target.checked)} className="size-4 accent-[#4f2df2]" aria-label={`Select ${line.description || line.barcode || "purchase line"}`} /></td>;
+    return <td className={`${commonClass} ${stickyClass}`}><input type="checkbox" checked={selected} onChange={(event) => onToggleSelected(line.id, event.target.checked)} className="size-4 accent-accent" aria-label={`Select ${line.description || line.barcode || "purchase line"}`} /></td>;
   }
 
   const valueByColumn: Record<Exclude<ColumnId, "expand" | "select">, ReactNode> = {
@@ -1041,7 +1041,7 @@ function ColumnMenu({ visibleColumns, styles, onToggle, onShowAll, onHideNonesse
       <div className="mt-3 max-h-[360px] space-y-2 overflow-auto">
         {detailedColumns.map((column) => (
           <label key={column.id} className="flex items-center gap-2 text-sm font-bold">
-            <input type="checkbox" checked={column.essential || visibleColumns.has(column.id)} disabled={column.essential} onChange={(event) => onToggle(column.id, event.target.checked)} className="size-4 accent-[#4f2df2]" />
+            <input type="checkbox" checked={column.essential || visibleColumns.has(column.id)} disabled={column.essential} onChange={(event) => onToggle(column.id, event.target.checked)} className="size-4 accent-accent" />
             {column.label || (column.id === "expand" ? "Row expansion" : "Row selection")}
           </label>
         ))}
@@ -1266,7 +1266,7 @@ function ScannerPurchaseEntry({ inputRef, storeId, departments, styles, onPendin
             </label>
           </div>
           <div className="flex justify-end">
-            <button type="button" onClick={() => void reviewScanCodes()} disabled={scannerState === "reviewing"} className="inline-flex h-11 min-w-28 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-60">
+            <button type="button" onClick={() => void reviewScanCodes()} disabled={scannerState === "reviewing"} className="inline-flex h-11 min-w-28 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-60">
               {scannerState === "reviewing" ? <LoaderCircle className="size-4 animate-spin" /> : null}
               Review
             </button>
@@ -1280,7 +1280,7 @@ function ScannerPurchaseEntry({ inputRef, storeId, departments, styles, onPendin
             <h3 ref={reviewHeadingRef} tabIndex={-1} className="text-base font-extrabold outline-none">Scanner Review Results</h3>
             <div className="flex gap-2">
               <button type="button" onClick={() => setScannerState("input")} disabled={scannerState === "saving"} className={`h-10 rounded-[8px] border px-4 text-sm font-extrabold ${styles.input}`}>Back</button>
-              <button type="button" onClick={saveReviewedRows} disabled={scannerState === "saving" || savedReview || !reviewRows.length || Boolean(unresolved.length)} className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-60">
+              <button type="button" onClick={saveReviewedRows} disabled={scannerState === "saving" || savedReview || !reviewRows.length || Boolean(unresolved.length)} className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-action px-4 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-60">
                 {scannerState === "saving" ? <LoaderCircle className="size-4 animate-spin" /> : <Save className="size-4" />}
                 Save
               </button>
@@ -1290,7 +1290,7 @@ function ScannerPurchaseEntry({ inputRef, storeId, departments, styles, onPendin
           <div className={`overflow-hidden rounded-[8px] border ${styles.panel}`}>
             <div className="max-h-[360px] overflow-auto">
               <table className="w-full min-w-[920px] text-left text-sm">
-                <thead className={`sticky top-0 z-10 ${styles.isDark ? "bg-[#111b32]" : "bg-[#f0edff]"}`}>
+                <thead className={`sticky top-0 z-10 ${styles.isDark ? "bg-[#111b32]" : "bg-tint"}`}>
                   <tr className={`border-b text-xs font-extrabold uppercase ${styles.border} ${styles.muted}`}>
                     {["Scan Code", "Description", "Qty", "Case Cost", "Department", "Entry Type", "Actions"].map((label) => <th key={label} className="px-3 py-3">{label}</th>)}
                   </tr>
@@ -1415,7 +1415,7 @@ function PurchaseExpenses({ expenses, styles, onAdd, onRemove, onUpdate }: {
           <button type="button" onClick={() => onRemove(expense.id)} className={`grid size-11 place-items-center rounded-[8px] border ${styles.input}`} aria-label="Remove expense"><Trash2 className="size-4" /></button>
         </div>
       ))}
-      <button type="button" onClick={onAdd} className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#4f2df2] px-3 text-sm font-extrabold text-white"><Plus className="size-4" />Add expense</button>
+      <button type="button" onClick={onAdd} className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-action px-3 text-sm font-extrabold text-white"><Plus className="size-4" />Add expense</button>
     </div>
   );
 }
@@ -1510,7 +1510,7 @@ function DepartmentPurchaseSummaryTable({ summaryTable, styles }: { summaryTable
 }
 
 function SummaryTableRow({ label, totals, styles, tone, issue }: { label: string; totals: SummaryTotals; styles: ThemeClasses; tone?: "subtotal" | "grand"; issue?: boolean }) {
-  const toneClass = tone === "grand" ? "bg-[#4f2df2] text-white" : tone === "subtotal" ? styles.subtle : "";
+  const toneClass = tone === "grand" ? "bg-action text-white" : tone === "subtotal" ? styles.subtle : "";
   const issueClass = issue ? "text-amber-500" : "";
   return (
     <tr className={`border-b ${styles.border} ${toneClass}`}>
@@ -1538,7 +1538,7 @@ function TabList({ activeTab, styles, onChange }: { activeTab: PurchaseTabId; st
   }
   return (
     <div role="tablist" aria-label="Purchase entry sections" onKeyDown={handleKeyDown} className={`flex gap-1 overflow-x-auto border-b p-2 ${styles.border}`}>
-      {tabs.map((tab) => <button key={tab.id} id={`tab-${tab.id}`} role="tab" aria-selected={activeTab === tab.id} aria-controls={`panel-${tab.id}`} tabIndex={activeTab === tab.id ? 0 : -1} onClick={() => onChange(tab.id)} className={`h-10 whitespace-nowrap rounded-[8px] px-3 text-sm font-extrabold transition ${activeTab === tab.id ? "bg-[#4f2df2] text-white" : `${styles.muted} hover:bg-[#7c5cff]/10`}`}>{tab.label}</button>)}
+      {tabs.map((tab) => <button key={tab.id} id={`tab-${tab.id}`} role="tab" aria-selected={activeTab === tab.id} aria-controls={`panel-${tab.id}`} tabIndex={activeTab === tab.id ? 0 : -1} onClick={() => onChange(tab.id)} className={`h-10 whitespace-nowrap rounded-[8px] px-3 text-sm font-extrabold transition ${activeTab === tab.id ? "bg-action text-white" : `${styles.muted} hover:bg-action/10`}`}>{tab.label}</button>)}
     </div>
   );
 }
@@ -1546,8 +1546,8 @@ function TabList({ activeTab, styles, onChange }: { activeTab: PurchaseTabId; st
 function ActionBar({ saving, canSubmit, isEditing, onCancel, onSaveDraft, onCreate }: { saving: PurchaseStatus | null; canSubmit: boolean; isEditing: boolean; onCancel: () => void; onSaveDraft: () => void; onCreate: () => void }) {
   return (
     <div className="flex flex-wrap gap-2">
-      <button type="button" onClick={onSaveDraft} disabled={!canSubmit} className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#7c5cff]/35 px-3 text-sm font-extrabold text-[#7c5cff] disabled:cursor-not-allowed disabled:opacity-60">{saving === "DRAFT" ? <LoaderCircle className="size-4 animate-spin" /> : <Save className="size-4" />}Save Draft</button>
-      <button type="button" onClick={onCreate} disabled={!canSubmit} className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#4f2df2] px-3 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-60">{saving === "OPEN" ? <LoaderCircle className="size-4 animate-spin" /> : <FilePlus2 className="size-4" />}{isEditing ? "Save Changes" : "Save / Create Purchase"}</button>
+      <button type="button" onClick={onSaveDraft} disabled={!canSubmit} className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-accent/35 px-3 text-sm font-extrabold text-accent disabled:cursor-not-allowed disabled:opacity-60">{saving === "DRAFT" ? <LoaderCircle className="size-4 animate-spin" /> : <Save className="size-4" />}Save Draft</button>
+      <button type="button" onClick={onCreate} disabled={!canSubmit} className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-action px-3 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-60">{saving === "OPEN" ? <LoaderCircle className="size-4 animate-spin" /> : <FilePlus2 className="size-4" />}{isEditing ? "Save Changes" : "Save / Create Purchase"}</button>
       <button type="button" onClick={onCancel} disabled={Boolean(saving)} className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-slate-400/30 px-3 text-sm font-extrabold disabled:cursor-not-allowed disabled:opacity-60"><X className="size-4" />Cancel</button>
     </div>
   );
@@ -1563,7 +1563,7 @@ function DepartmentSelect({ value, departments, styles, compact, onChange }: { v
 }
 
 function Checkbox({ label, checked, styles, onChange }: { label: string; checked: boolean; styles: ThemeClasses; onChange: (checked: boolean) => void }) {
-  return <label className={`inline-flex items-center gap-2 rounded-[8px] border px-3 py-2 text-sm font-bold ${styles.nested}`}><input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="size-4 accent-[#4f2df2]" />{label}</label>;
+  return <label className={`inline-flex items-center gap-2 rounded-[8px] border px-3 py-2 text-sm font-bold ${styles.nested}`}><input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="size-4 accent-accent" />{label}</label>;
 }
 
 function Field({ label, children, styles, required, helper, error }: { label: string; children: ReactNode; styles: ThemeClasses; required?: boolean; helper?: string; error?: string }) {
@@ -1579,7 +1579,7 @@ function Alert({ message, styles }: { message: string; styles: ThemeClasses }) {
 }
 
 function inputClass(styles: ThemeClasses, extra = "h-11") {
-  return `${extra} w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 disabled:cursor-not-allowed disabled:opacity-70 ${styles.input}`;
+  return `${extra} w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 disabled:cursor-not-allowed disabled:opacity-70 ${styles.input}`;
 }
 
 function payeeHelper(state: "loading" | "ready" | "empty" | "error", count: number, selectedPayee: Payee | null) {

@@ -2,7 +2,8 @@
 import { formatUSD } from "@/src/lib/currency";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useMemo, useState, type ReactNode } from "react";
 import { AlertTriangle, ArrowUpRight, Boxes, RefreshCcw } from "lucide-react";
 import { BackOfficeShell, type BackOfficeShellContext } from "@/src/components/layout/BackOfficeShell";
 import {
@@ -52,14 +53,14 @@ function classesFor(theme: "light" | "dark"): ThemeClasses {
   const isDark = theme === "dark";
   return {
     isDark,
-    panel: isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white",
-    nested: isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]",
-    border: isDark ? "border-slate-400/15" : "border-[#ded8f3]",
+    panel: isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white",
+    nested: isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background",
+    border: isDark ? "border-slate-400/15" : "border-line",
     muted: isDark ? "text-slate-400" : "text-slate-500",
     input: isDark
       ? "border-slate-400/15 bg-white/[0.04] text-white"
-      : "border-[#ded8f3] bg-white text-slate-950",
-    row: isDark ? "hover:bg-white/[0.03]" : "hover:bg-[#fbfaff]",
+      : "border-line bg-white text-slate-950",
+    row: isDark ? "hover:bg-white/[0.03]" : "hover:bg-background",
   };
 }
 
@@ -68,8 +69,10 @@ function formatCurrency(value: string | number) {
   return formatUSD(Number.isFinite(amount) ? amount : 0);
 }
 
+const numberFormatter = new Intl.NumberFormat();
+
 function formatNumber(value: number) {
-  return new Intl.NumberFormat().format(value);
+  return Number.isFinite(value) ? numberFormatter.format(value) : "—";
 }
 
 function formatLastUpdated(value: string | null) {
@@ -140,7 +143,7 @@ function statusBadge(status: InventoryOverviewStatus) {
 function statusClass(status: InventoryOverviewStatus) {
   if (status === "NEGATIVE_STOCK") return "bg-rose-500/15 text-rose-500";
   if (status === "OUT_OF_STOCK") return "bg-amber-500/15 text-amber-500";
-  return "bg-[#4f2df2]/12 text-[#4f2df2]";
+  return "bg-action/12 text-accent";
 }
 
 function groupInventoryAlerts(alerts: InventoryOverviewResponse["alerts"]) {
@@ -196,39 +199,19 @@ export function InventoryOverviewWorkspace() {
 function InventoryOverviewContent({ theme, selectedStore }: BackOfficeShellContext) {
   const styles = classesFor(theme);
   const [range, setRange] = useState<InventoryOverviewRange>("30d");
-  const [overview, setOverview] = useState<InventoryOverviewResponse | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
-  const [error, setError] = useState(false);
-
-  const loadOverview = useCallback(
-    async (mode: "initial" | "refresh" = "initial") => {
-      if (mode === "initial") {
-        setLoading(true);
-      } else {
-        setRefreshing(true);
-      }
-
-      setError(false);
-      try {
-        const response = await getInventoryOverview(selectedStore.id, range);
-        setOverview(response);
-      } catch {
-        setError(true);
-        if (mode === "initial") {
-          setOverview(null);
-        }
-      } finally {
-        setLoading(false);
-        setRefreshing(false);
-      }
-    },
-    [range, selectedStore.id],
-  );
-
-  useEffect(() => {
-    queueMicrotask(() => void loadOverview("initial"));
-  }, [loadOverview]);
+  const {
+    data: overview,
+    isPending: loading,
+    isRefetching: refreshing,
+    isError: error,
+    refetch,
+  } = useQuery({
+    queryKey: ["inventory-overview", selectedStore.id, range],
+    queryFn: ({ signal }) => getInventoryOverview(selectedStore.id, range, signal),
+    gcTime: 0,
+    retry: false,
+    refetchOnWindowFocus: false,
+  });
 
   const summaryCards = useMemo(() => {
     if (!overview) return [];
@@ -272,7 +255,7 @@ function InventoryOverviewContent({ theme, selectedStore }: BackOfficeShellConte
                 aria-label="Sales performance date range"
                 value={range}
                 onChange={(event) => setRange(event.target.value as InventoryOverviewRange)}
-                className={`h-11 min-w-[160px] rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`}
+                className={`h-11 min-w-[160px] rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-accent/20 ${styles.input}`}
               >
                 {RANGE_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -283,9 +266,9 @@ function InventoryOverviewContent({ theme, selectedStore }: BackOfficeShellConte
             </label>
             <button
               type="button"
-              onClick={() => void loadOverview("refresh")}
-              disabled={refreshing}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35 disabled:cursor-not-allowed disabled:opacity-60"
+              onClick={() => void refetch()}
+              disabled={loading || refreshing}
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <RefreshCcw className={`size-4 ${refreshing ? "animate-spin" : ""}`} aria-hidden="true" />
               Refresh
@@ -293,6 +276,10 @@ function InventoryOverviewContent({ theme, selectedStore }: BackOfficeShellConte
           </div>
         </div>
       </section>
+
+      {error && overview ? (
+        <p role="alert" className="text-sm font-semibold">Refresh failed. Showing the last available inventory.</p>
+      ) : null}
 
       {error && !overview ? (
         <section className={`rounded-[8px] border p-6 ${styles.panel}`} aria-live="polite">
@@ -305,8 +292,8 @@ function InventoryOverviewContent({ theme, selectedStore }: BackOfficeShellConte
               </p>
               <button
                 type="button"
-                onClick={() => void loadOverview("initial")}
-                className="mt-5 inline-flex h-11 items-center justify-center rounded-[8px] bg-[#4f2df2] px-5 text-sm font-bold text-white"
+                onClick={() => void refetch()}
+                className="mt-5 inline-flex h-11 items-center justify-center rounded-[8px] bg-action px-5 text-sm font-bold text-white"
               >
                 Retry
               </button>
@@ -512,7 +499,7 @@ function CardShell({
           <h2 className="text-lg font-extrabold tracking-normal">{title}</h2>
         </div>
         {actionHref && actionLabel ? (
-          <Link href={actionHref} className="text-xs font-extrabold text-[#4f2df2] transition hover:text-[#3517c6]">
+          <Link href={actionHref} className="text-xs font-extrabold text-accent transition hover:text-[#3517c6]">
             {actionLabel}
           </Link>
         ) : null}

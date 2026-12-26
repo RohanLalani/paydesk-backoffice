@@ -13,7 +13,7 @@ export function SendToPosReviewPage({ href }: { href: string }) {
         const isDark = theme === "dark";
 
         return (
-          <section className={`rounded-[8px] border p-6 ${isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white"}`}>
+          <section className={`rounded-[8px] border p-6 ${isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white"}`}>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <h1 className="text-2xl font-bold tracking-normal">{item.label}</h1>
@@ -21,12 +21,12 @@ export function SendToPosReviewPage({ href }: { href: string }) {
                   {item.description}
                 </p>
               </div>
-              <span className="grid size-11 shrink-0 place-items-center rounded-[8px] bg-[#4f2df2] text-white shadow-[0_12px_24px_rgba(79,45,242,0.22)]">
+              <span className="grid size-11 shrink-0 place-items-center rounded-[8px] bg-action text-white">
                 <Icon className="size-5" aria-hidden="true" />
               </span>
             </div>
 
-            <div className={`mt-8 rounded-[8px] border p-5 ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]"}`}>
+            <div className={`mt-8 rounded-[8px] border p-5 ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background"}`}>
               <p className={`text-sm font-semibold leading-6 ${isDark ? "text-slate-300" : "text-slate-600"}`}>
                 {item.placeholder}
               </p>
