@@ -1,4 +1,5 @@
 "use client";
+import { formatUSD } from "@/src/lib/currency";
 
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowUp, RotateCcw, Search } from "lucide-react";
@@ -78,7 +79,7 @@ function money(value: string | null | undefined) {
   if (!value) return EMPTY;
   const amount = Number(value);
   return Number.isFinite(amount)
-    ? new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" }).format(amount)
+    ? formatUSD(amount)
     : EMPTY;
 }
 

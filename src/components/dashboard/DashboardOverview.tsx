@@ -1,13 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import type { AuthAccount } from "@/src/features/auth/types";
 import {
   buildDashboardMetrics,
   fetchDashboardOverview,
   mapRecentActivity,
 } from "@/src/features/dashboard/api";
-import type { DashboardRange, DashboardSummary } from "@/src/features/dashboard/types";
+import type { DashboardRange } from "@/src/features/dashboard/types";
 import type { PayDeskTheme } from "@/src/lib/theme";
 import { MetricCard } from "@/src/components/dashboard/MetricCard";
 import { QuickActions } from "@/src/components/dashboard/QuickActions";
@@ -22,26 +23,14 @@ type DashboardOverviewProps = {
 
 export function DashboardOverview({ account, storeId, theme }: DashboardOverviewProps) {
   const [range, setRange] = useState<DashboardRange>("today");
-  const [summary, setSummary] = useState<DashboardSummary | null>(null);
-  const [loadState, setLoadState] = useState<"loading" | "ready" | "error">("loading");
   const isDark = theme === "dark";
-
-  const loadDashboard = useCallback((nextRange: DashboardRange) => {
-    setLoadState("loading");
-
-    void fetchDashboardOverview(storeId, nextRange)
-      .then((overview) => {
-        setSummary(overview);
-        setLoadState("ready");
-      })
-      .catch(() => {
-        setLoadState("error");
-      });
-  }, [storeId]);
-
-  useEffect(() => {
-    queueMicrotask(() => loadDashboard(range));
-  }, [loadDashboard, range]);
+  const { data: summary, status, refetch } = useQuery({
+    queryKey: ["dashboard", storeId, range],
+    queryFn: ({ signal }) => fetchDashboardOverview(storeId, range, signal),
+    gcTime: 0,
+    retry: false,
+    refetchOnWindowFocus: false,
+  });
 
   const metrics = summary ? buildDashboardMetrics(summary) : [];
 
@@ -56,7 +45,7 @@ export function DashboardOverview({ account, storeId, theme }: DashboardOverview
       </div>
 
       <section className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-6">
-        {loadState === "loading"
+        {status === "pending"
           ? Array.from({ length: 6 }, (_, index) => (
               <div
                 key={index}
@@ -67,19 +56,19 @@ export function DashboardOverview({ account, storeId, theme }: DashboardOverview
             ))
           : null}
 
-        {loadState === "ready" ? metrics.map((metric, index) => (
+        {status === "success" ? metrics.map((metric, index) => (
           <div key={metric.id} className={index < 4 ? "xl:col-span-1" : "xl:col-span-1"}>
             <MetricCard metric={metric} theme={theme} index={index} />
           </div>
         )) : null}
       </section>
 
-      {loadState === "error" ? (
+      {status === "error" ? (
         <div className={`mt-7 rounded-[8px] border p-5 ${isDark ? "border-red-400/20 bg-red-950/20 text-red-100" : "border-red-200 bg-red-50 text-red-700"}`}>
           <p className="text-sm font-bold">Could not load dashboard analytics</p>
           <button
             type="button"
-            onClick={() => loadDashboard(range)}
+            onClick={() => void refetch()}
             className="mt-4 h-10 rounded-[7px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd]"
           >
             Retry
@@ -87,7 +76,7 @@ export function DashboardOverview({ account, storeId, theme }: DashboardOverview
         </div>
       ) : null}
 
-      {loadState === "ready" && summary ? (
+      {status === "success" && summary ? (
         <section className="mt-7 grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
           <SalesTrendCard
             data={summary.salesTrend}

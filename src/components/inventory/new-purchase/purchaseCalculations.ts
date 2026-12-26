@@ -1,3 +1,4 @@
+import { formatUSD } from "@/src/lib/currency";
 import type { DetailedPurchaseLine, ManualPurchaseEntryState, PurchaseExpense } from "./purchaseFormTypes";
 
 export type EntryTotals = {
@@ -140,7 +141,7 @@ export function getLineWarnings(line: DetailedPurchaseLine, duplicateProductIds:
 }
 
 export function formatCurrency(value: number) {
-  return new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" }).format(value);
+  return formatUSD(value);
 }
 
 export function formatPercent(value: number | null) {

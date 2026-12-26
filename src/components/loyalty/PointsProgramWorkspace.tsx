@@ -1,4 +1,5 @@
 "use client";
+import { formatUSD } from "@/src/lib/currency";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Loader2, Search, Star } from "lucide-react";
@@ -81,7 +82,7 @@ function classesFor(theme: "light" | "dark"): ThemeClasses {
 }
 
 function formatCurrency(cents: number) {
-  return new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" }).format(cents / 100);
+  return formatUSD(cents / 100);
 }
 
 function parsePositiveInteger(value: string) {

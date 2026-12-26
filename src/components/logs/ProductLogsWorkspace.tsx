@@ -1,4 +1,5 @@
 "use client";
+import { formatUSD } from "@/src/lib/currency";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ChevronDown, ChevronUp, RefreshCcw, Search, X } from "lucide-react";
@@ -48,7 +49,7 @@ function formatValue(value: unknown, fieldKey?: string) {
   if (fieldKey && ["unitRetail", "caseCost", "unitCost", "unitCostAfterDiscountAndRebate", "onlineRetailPrice"].includes(fieldKey)) {
     const amount = Number(value);
     return Number.isFinite(amount)
-      ? new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" }).format(amount)
+      ? formatUSD(amount)
       : String(value);
   }
   if (fieldKey && ["margin", "defaultMargin"].includes(fieldKey)) {

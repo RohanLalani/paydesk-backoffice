@@ -1,4 +1,5 @@
 "use client";
+import { formatUSD } from "@/src/lib/currency";
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
@@ -64,7 +65,7 @@ function classesFor(theme: "light" | "dark"): ThemeClasses {
 
 function formatCurrency(value: string | number) {
   const amount = typeof value === "number" ? value : Number(value);
-  return new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" }).format(Number.isFinite(amount) ? amount : 0);
+  return formatUSD(Number.isFinite(amount) ? amount : 0);
 }
 
 function formatNumber(value: number) {

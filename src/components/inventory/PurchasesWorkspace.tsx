@@ -1,4 +1,5 @@
 "use client";
+import { formatUSD } from "@/src/lib/currency";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -118,7 +119,7 @@ function formatCurrency(value: string | null | undefined) {
   if (!value) return EMPTY;
   const amount = Number(value);
   if (!Number.isFinite(amount)) return EMPTY;
-  return new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" }).format(amount);
+  return formatUSD(amount);
 }
 
 function formatPercent(value: string | null | undefined) {

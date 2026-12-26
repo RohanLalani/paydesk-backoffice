@@ -1,4 +1,5 @@
 "use client";
+import { formatUSD } from "@/src/lib/currency";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -560,7 +561,7 @@ function readNumber(configuration: Record<string, number | boolean>, key: string
 }
 
 function money(value: number) {
-  return new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" }).format(value);
+  return formatUSD(value);
 }
 
 function validateConfiguration(

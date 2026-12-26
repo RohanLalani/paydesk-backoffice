@@ -1,4 +1,5 @@
 "use client";
+import { formatUSD } from "@/src/lib/currency";
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
@@ -51,7 +52,7 @@ function money(value: number | string | null | undefined) {
   if (value === null || value === undefined || value === "") return EMPTY_VALUE;
   const amount = typeof value === "number" ? value : Number(value);
   return Number.isFinite(amount)
-    ? new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" }).format(amount)
+    ? formatUSD(amount)
     : EMPTY_VALUE;
 }
 
