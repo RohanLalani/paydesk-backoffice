@@ -1,6 +1,8 @@
 "use client";
+import { formatUSD } from "@/src/lib/currency";
 
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowUp, RotateCcw, Search } from "lucide-react";
 import { BackOfficeShell, type BackOfficeShellContext } from "@/src/components/layout/BackOfficeShell";
 import {
@@ -11,6 +13,7 @@ import {
   type Department,
   type MarginStatus,
   type PriceBookProduct,
+  type PriceBookProductQuery,
   type PriceBookSortField,
   type PriceGroup,
   type ProductCategory,
@@ -62,15 +65,15 @@ function classesFor(theme: "light" | "dark"): ThemeClasses {
   const isDark = theme === "dark";
   return {
     isDark,
-    panel: isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white",
-    nested: isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]",
+    panel: "border-line bg-surface",
+    nested: "border-line bg-background",
     muted: isDark ? "text-slate-400" : "text-slate-500",
-    border: isDark ? "border-slate-400/15" : "border-[#ded8f3]",
+    border: isDark ? "border-slate-400/15" : "border-line",
     input: isDark
-      ? "border-slate-400/15 bg-white/[0.04] text-white placeholder:text-slate-500"
-      : "border-[#ded8f3] bg-white text-slate-950 placeholder:text-slate-400",
-    sticky: isDark ? "bg-[#0f172a]" : "bg-white",
-    hover: isDark ? "hover:bg-white/[0.04]" : "hover:bg-[#fbfaff]",
+      ? "border-line bg-control text-white placeholder:text-slate-500"
+      : "border-line bg-white text-slate-950 placeholder:text-slate-500",
+    sticky: "bg-surface",
+    hover: isDark ? "hover:bg-white/[0.04]" : "hover:bg-background",
   };
 }
 
@@ -78,7 +81,7 @@ function money(value: string | null | undefined) {
   if (!value) return EMPTY;
   const amount = Number(value);
   return Number.isFinite(amount)
-    ? new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" }).format(amount)
+    ? formatUSD(amount)
     : EMPTY;
 }
 
@@ -103,7 +106,7 @@ function ageLabel(value: number | null) {
 
 function boolBadge(value: boolean, yes = "Yes", no = "No") {
   return (
-    <span className={`inline-flex rounded-[4px] px-2 py-1 text-xs font-extrabold ${value ? "bg-emerald-500/15 text-emerald-500" : "bg-slate-500/15 text-slate-500"}`}>
+    <span className={`inline-flex rounded-[4px] px-2 py-1 text-xs font-extrabold ${value ? "bg-emerald-500/15 text-accent" : "bg-slate-500/15 text-slate-500"}`}>
       {value ? yes : no}
     </span>
   );
@@ -113,21 +116,22 @@ function marginDisplay(value: string | null) {
   if (!value) return EMPTY;
   const amount = Number(value);
   if (!Number.isFinite(amount)) return EMPTY;
-  if (amount < 0) return <span className="font-extrabold text-rose-500">{amount.toFixed(2)}% - Negative</span>;
-  if (amount === 0) return <span className="font-extrabold text-amber-500">0.00% - Zero</span>;
+  if (amount < 0) return <span className="font-extrabold text-danger">{amount.toFixed(2)}% - Negative</span>;
+  if (amount === 0) return <span className="font-extrabold text-caution">0.00% - Zero</span>;
   return `${amount.toFixed(2)}%`;
 }
 
+const dateFormatter = new Intl.DateTimeFormat(undefined, {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+});
+
 function formatDate(value: string) {
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return EMPTY;
-  return new Intl.DateTimeFormat(undefined, {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-  }).format(date);
+  return Number.isNaN(date.getTime()) ? EMPTY : dateFormatter.format(date);
 }
 
 function hasFilters(filters: FilterState) {
@@ -150,14 +154,9 @@ function PriceBookContent({ theme, selectedStore }: BackOfficeShellContext) {
   const [order, setOrder] = useState<"asc" | "desc">("asc");
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState<(typeof PAGE_SIZES)[number]>(50);
-  const [products, setProducts] = useState<PriceBookProduct[]>([]);
-  const [total, setTotal] = useState(0);
-  const [totalPages, setTotalPages] = useState(1);
   const [departments, setDepartments] = useState<Department[]>([]);
   const [categories, setCategories] = useState<ProductCategory[]>([]);
   const [priceGroups, setPriceGroups] = useState<PriceGroup[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
 
   useEffect(() => {
     const timeout = window.setTimeout(() => {
@@ -187,39 +186,27 @@ function PriceBookContent({ theme, selectedStore }: BackOfficeShellContext) {
     });
   }, [selectedStore.id]);
 
-  const loadProducts = useCallback(async () => {
-    setLoading(true);
-    setError(false);
-    try {
-      const response = await listPriceBookProducts(selectedStore.id, {
-        search: debouncedSearch,
-        departmentId: filters.departmentId || undefined,
-        categoryId: filters.categoryId || undefined,
-        priceGroupId: filters.priceGroupId || undefined,
-        isActive: filters.status === "all" ? undefined : filters.status === "active",
-        trackInventory: filters.trackInventory === "all" ? undefined : filters.trackInventory === "tracked",
-        marginStatus: filters.marginStatus === "all" ? undefined : filters.marginStatus,
-        sort,
-        order,
-        page,
-        limit,
-      });
-      setProducts(response.items);
-      setTotal(response.total);
-      setTotalPages(response.totalPages);
-    } catch {
-      setError(true);
-      setProducts([]);
-      setTotal(0);
-      setTotalPages(1);
-    } finally {
-      setLoading(false);
-    }
-  }, [debouncedSearch, filters, limit, order, page, selectedStore.id, sort]);
-
-  useEffect(() => {
-    queueMicrotask(() => void loadProducts());
-  }, [loadProducts]);
+  const query: PriceBookProductQuery = {
+    search: debouncedSearch,
+    departmentId: filters.departmentId || undefined,
+    categoryId: filters.categoryId || undefined,
+    priceGroupId: filters.priceGroupId || undefined,
+    isActive: filters.status === "all" ? undefined : filters.status === "active",
+    trackInventory: filters.trackInventory === "all" ? undefined : filters.trackInventory === "tracked",
+    marginStatus: filters.marginStatus === "all" ? undefined : filters.marginStatus,
+    sort,
+    order,
+    page,
+    limit,
+  };
+  const { data, isPending: loading, isError: error, refetch } = useQuery({
+    queryKey: ["price-book", selectedStore.id, query],
+    queryFn: ({ signal }) => listPriceBookProducts(selectedStore.id, query, signal),
+    gcTime: 0,
+    retry: false,
+    refetchOnWindowFocus: false,
+  });
+  const { items: products = [], total = 0, totalPages = 1 } = data ?? {};
 
   const filteredCategories = useMemo(
     () => categories.filter((category) => !filters.departmentId || category.departmentId === filters.departmentId),
@@ -288,7 +275,7 @@ function PriceBookContent({ theme, selectedStore }: BackOfficeShellContext) {
 
   return (
     <section className="space-y-5">
-      <div className={`rounded-[8px] border p-6 ${styles.panel}`}>
+      <div className="px-1">
         <h1 className="text-2xl font-bold tracking-normal">Price Book</h1>
         <p className={`mt-2 max-w-[760px] text-sm font-semibold leading-6 ${styles.muted}`}>
           View pricing, costs, classifications, and inventory settings for all store products.
@@ -301,7 +288,7 @@ function PriceBookContent({ theme, selectedStore }: BackOfficeShellContext) {
             Search
             <span className="relative mt-2 block">
               <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
-              <input value={filters.search} onChange={(event) => updateFilter("search", event.target.value)} className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`} placeholder="Product #, barcode, name, NACS" />
+              <input value={filters.search} onChange={(event) => updateFilter("search", event.target.value)} className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-accent/20 ${styles.input}`} placeholder="Product #, barcode, name, NACS" />
             </span>
           </label>
           <Select label="Department" value={filters.departmentId} onChange={(value) => updateFilter("departmentId", value)} options={[["", "All Departments"], ...departments.map((department) => [department.id, department.name] as [string, string])]} styles={styles} />
@@ -329,17 +316,17 @@ function PriceBookContent({ theme, selectedStore }: BackOfficeShellContext) {
           <div className="p-8">
             <h2 className="text-xl font-extrabold">Unable to load products</h2>
             <p className={`mt-2 text-sm font-semibold ${styles.muted}`}>We couldn&apos;t load the price book right now. Please try again.</p>
-            <button type="button" onClick={() => void loadProducts()} className="mt-5 h-11 rounded-[8px] bg-[#4f2df2] px-5 text-sm font-extrabold text-white">Retry</button>
+            <button type="button" onClick={() => void refetch()} className="mt-5 h-11 rounded-[8px] bg-action px-5 text-sm font-extrabold text-white">Retry</button>
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="max-h-[65dvh] overflow-auto" role="region" aria-label="Price book products" tabIndex={0}>
             <table className="w-full min-w-[3200px] border-collapse text-left text-sm">
-              <thead>
+              <thead className="sticky top-0 z-20">
                 <tr className={`border-b text-xs font-extrabold uppercase ${styles.border} ${styles.muted}`}>
                   {columns.map((column) => (
                     <th key={column.key} aria-sort={column.sort === sort ? (order === "asc" ? "ascending" : "descending") : "none"} className={`px-4 py-3 ${stickyClass(column.sticky, styles)}`}>
                       {column.sort ? (
-                        <button type="button" onClick={() => toggleSort(column.sort!)} className="inline-flex items-center gap-2 rounded-[4px] text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/25">
+                        <button type="button" onClick={() => toggleSort(column.sort!)} className="inline-flex items-center gap-2 rounded-[4px] text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/25">
                           {column.label}
                           {column.sort === sort ? (order === "asc" ? <ArrowUp className="size-3" aria-hidden="true" /> : <ArrowDown className="size-3" aria-hidden="true" />) : null}
                         </button>
@@ -352,7 +339,7 @@ function PriceBookContent({ theme, selectedStore }: BackOfficeShellContext) {
                 {loading ? <SkeletonRows columns={columns} styles={styles} /> : products.map((product) => (
                   <tr key={product.id} className={`border-b ${styles.border} ${styles.hover}`}>
                     {columns.map((column) => (
-                      <td key={column.key} className={`whitespace-nowrap px-4 py-3 font-semibold ${stickyClass(column.sticky, styles)}`}>
+                      <td key={column.key} className={`whitespace-nowrap px-4 py-2.5 font-medium ${stickyClass(column.sticky, styles)}`}>
                         {column.render(product)}
                       </td>
                     ))}
@@ -364,7 +351,7 @@ function PriceBookContent({ theme, selectedStore }: BackOfficeShellContext) {
               <div className="p-8">
                 <h2 className="text-xl font-extrabold">{hasFilters(filters) ? "No products match these filters" : "No products yet"}</h2>
                 <p className={`mt-2 text-sm font-semibold ${styles.muted}`}>{hasFilters(filters) ? "Try changing or clearing your filters." : "Create a product to start building your price book."}</p>
-                {hasFilters(filters) ? <button type="button" onClick={clearFilters} className="mt-5 h-11 rounded-[8px] bg-[#4f2df2] px-5 text-sm font-extrabold text-white">Clear Filters</button> : null}
+                {hasFilters(filters) ? <button type="button" onClick={clearFilters} className="mt-5 h-11 rounded-[8px] bg-action px-5 text-sm font-extrabold text-white">Clear Filters</button> : null}
               </div>
             ) : null}
           </div>
@@ -380,7 +367,7 @@ function Select({ label, value, options, styles, onChange }: { label: string; va
   return (
     <label className="text-sm font-bold">
       {label}
-      <select value={value} onChange={(event) => onChange(event.target.value)} className={`mt-2 h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`}>
+      <select value={value} onChange={(event) => onChange(event.target.value)} className={`mt-2 h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-accent/20 ${styles.input}`}>
         {options.map(([optionValue, optionLabel]) => <option key={`${label}-${optionValue}`} value={optionValue}>{optionLabel}</option>)}
       </select>
     </label>
@@ -389,10 +376,10 @@ function Select({ label, value, options, styles, onChange }: { label: string; va
 
 function stickyClass(sticky: Column["sticky"], styles: ThemeClasses) {
   if (!sticky) return "";
-  const base = `sticky z-10 ${styles.sticky}`;
-  if (sticky === "number") return `${base} left-0 min-w-[120px] shadow-[1px_0_0_rgba(148,163,184,0.18)]`;
-  if (sticky === "barcode") return `${base} left-[120px] min-w-[170px] shadow-[1px_0_0_rgba(148,163,184,0.18)]`;
-  return `${base} left-[290px] min-w-[280px] shadow-[1px_0_0_rgba(148,163,184,0.18)]`;
+  const base = `xl:sticky z-10 ${styles.sticky}`;
+  if (sticky === "number") return `${base} left-0 min-w-[120px] max-w-[120px] shadow-[1px_0_0_rgba(148,163,184,0.18)]`;
+  if (sticky === "barcode") return `${base} left-[120px] min-w-[170px] max-w-[170px] whitespace-normal! wrap-anywhere shadow-[1px_0_0_rgba(148,163,184,0.18)]`;
+  return `${base} sticky left-0 max-w-[280px] min-w-[220px] whitespace-normal! wrap-anywhere xl:left-[290px] shadow-[1px_0_0_rgba(148,163,184,0.18)]`;
 }
 
 function SkeletonRows({ columns, styles }: { columns: Column[]; styles: ThemeClasses }) {

@@ -55,7 +55,7 @@ export function QuickActions({ account, theme }: QuickActionsProps) {
   const visibleActions = quickActions.filter((action) => canUseAction(account, action));
 
   return (
-    <div className="flex flex-wrap gap-3">
+    <div className="flex flex-wrap gap-2">
       {visibleActions.map((action, index) => {
         const Icon = action.icon;
         const isPrimary = index === 0;
@@ -64,12 +64,12 @@ export function QuickActions({ account, theme }: QuickActionsProps) {
           <Link
             key={action.id}
             href={action.href}
-            className={`inline-flex h-11 min-w-0 items-center justify-center gap-2 rounded-[7px] border px-4 text-sm font-bold transition active:scale-[0.98] ${
+            className={`inline-flex h-9 min-w-0 items-center justify-center gap-2 rounded-[7px] border px-3 text-[13px] font-bold transition active:scale-[0.98] ${
               isPrimary
-                ? "border-[#7c5cff] bg-[#c8c1ff] text-[#3517c6] shadow-[0_14px_28px_rgba(79,45,242,0.18)] hover:bg-[#b8afff]"
+                ? "border-action bg-action text-white hover:bg-action-hover"
                 : isDark
-                  ? "border-slate-400/15 bg-[#171d31] text-[#f4f1ff] hover:border-[#7c5cff]/60 hover:bg-[#1d2440]"
-                  : "border-[#ded8f3] bg-white text-slate-800 shadow-[0_10px_22px_rgba(15,23,42,0.04)] hover:border-[#7c5cff]/60 hover:text-[#4f2df2]"
+                  ? "border-slate-400/15 bg-raised text-foreground hover:border-accent/60 hover:bg-tint"
+                  : "border-line bg-white text-slate-800 hover:border-accent/60 hover:text-accent"
             }`}
           >
             <Icon className="size-4 shrink-0" aria-hidden="true" />

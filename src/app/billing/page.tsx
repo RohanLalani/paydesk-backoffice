@@ -50,7 +50,7 @@ function StoreBillingContent({ selectedStore, theme }: BackOfficeShellContext) {
   }, [selectedStore.id]);
 
   return (
-    <section className={`rounded-[8px] border p-6 ${isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white"}`}>
+    <section className="rounded-[8px] border p-6 border-line bg-surface">
       <h1 className="text-2xl font-bold tracking-normal">Billing</h1>
       <p className={`mt-2 max-w-[720px] text-sm font-semibold leading-6 ${isDark ? "text-slate-400" : "text-slate-500"}`}>
         Review the base subscription and paid add-ons for this store.
@@ -58,14 +58,14 @@ function StoreBillingContent({ selectedStore, theme }: BackOfficeShellContext) {
 
       {isLoading ? (
         <div className="mt-8 flex items-center gap-2 text-sm font-bold">
-          <Loader2 className="size-4 animate-spin text-[#4f2df2]" aria-hidden="true" />
+          <Loader2 className="size-4 animate-spin text-accent" aria-hidden="true" />
           Loading billing...
         </div>
       ) : error ? (
         <p className="mt-8 rounded-[8px] border border-red-500/25 bg-red-500/10 p-3 text-sm font-bold text-red-500">{error}</p>
       ) : summary ? (
         <div className="mt-8 grid gap-4">
-          <div className={`rounded-[8px] border p-5 ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]"}`}>
+          <div className="rounded-[8px] border p-5 border-line bg-background">
             <h2 className="text-base font-bold">Base subscription</h2>
             <dl className="mt-4 grid gap-3 sm:grid-cols-2">
               <div>
@@ -89,7 +89,7 @@ function StoreBillingContent({ selectedStore, theme }: BackOfficeShellContext) {
             </dl>
           </div>
 
-          <div className={`rounded-[8px] border p-5 ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]"}`}>
+          <div className="rounded-[8px] border p-5 border-line bg-background">
             <h2 className="text-base font-bold">Add-ons</h2>
             <dl className="mt-4 grid gap-3 sm:grid-cols-2">
               <div>
@@ -101,14 +101,14 @@ function StoreBillingContent({ selectedStore, theme }: BackOfficeShellContext) {
                 <dd className="mt-1 text-sm font-bold">{money(summary.loyaltyMonthlyAmount)}</dd>
               </div>
             </dl>
-            <Link href="/settings/store/services" className="mt-4 inline-flex h-10 items-center rounded-[7px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd]">
+            <Link href="/settings/store/services" className="mt-4 inline-flex h-10 items-center rounded-[7px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover">
               Manage services
             </Link>
           </div>
 
-          <div className={`rounded-[8px] border p-5 ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]"}`}>
+          <div className="rounded-[8px] border p-5 border-line bg-background">
             <h2 className="text-base font-bold">Estimated recurring monthly total</h2>
-            <p className="mt-3 text-3xl font-extrabold text-[#4f2df2]">{money(summary.estimatedMonthlyTotal)}</p>
+            <p className="mt-3 text-3xl font-extrabold text-accent">{money(summary.estimatedMonthlyTotal)}</p>
             <p className={`mt-2 text-sm font-semibold ${isDark ? "text-slate-400" : "text-slate-500"}`}>
               This estimate is based on synchronized subscription data. Stripe invoices remain authoritative.
             </p>

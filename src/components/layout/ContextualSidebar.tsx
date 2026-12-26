@@ -20,19 +20,19 @@ export function ContextualSidebar({
   const isDark = theme === "dark";
 
   const panelClass = isDark
-    ? "border-slate-400/15 bg-[#090f20] text-[#f4f1ff]"
-    : "border-[#ded8f3] bg-[#fbfaff] text-slate-950";
-  const eyebrowClass = isDark ? "text-slate-500" : "text-slate-500";
+    ? "border-slate-400/15 bg-night text-foreground"
+    : "border-line bg-background text-slate-950";
+  const eyebrowClass = isDark ? "text-slate-300" : "text-slate-600";
   const inactiveClass = isDark
-    ? "text-slate-300 hover:bg-white/[0.05] hover:text-white focus-visible:ring-[#7c5cff]/40"
-    : "text-slate-600 hover:bg-[#f0edff] hover:text-[#4f2df2] focus-visible:ring-[#7c5cff]/30";
+    ? "text-slate-300 hover:bg-white/[0.05] hover:text-white focus-visible:ring-accent/40"
+    : "text-slate-600 hover:bg-tint hover:text-accent focus-visible:ring-accent/30";
 
   if (!items.length) {
     return null;
   }
 
   return (
-    <aside className={`hidden w-[248px] shrink-0 border-r px-4 py-5 md:block md:h-full md:min-h-0 md:overflow-y-auto md:overscroll-contain ${panelClass}`}>
+    <aside className={`hidden w-[190px] xl:w-[214px] shrink-0 border-r px-2 py-5 lg:block lg:h-full lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain ${panelClass}`}>
       <p className={`px-2 text-[10px] font-extrabold uppercase tracking-[0.08em] ${eyebrowClass}`}>
         {label}
       </p>
@@ -47,14 +47,14 @@ export function ContextualSidebar({
               href={item.href}
               aria-current={isActive ? "page" : undefined}
               title={item.label}
-              className={`flex h-10 items-center gap-3 rounded-[8px] px-3 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-4 ${
+              className={`flex h-10 items-center gap-2 rounded-md px-2 text-[13px] font-medium transition focus-visible:outline-none focus-visible:ring-4 ${
                 isActive
-                  ? "bg-[#f0edff] text-[#4f2df2] shadow-[inset_3px_0_0_#4f2df2]"
+                  ? "bg-tint text-accent"
                   : inactiveClass
               }`}
             >
               <Icon className="size-4 shrink-0" aria-hidden="true" />
-              <span className="truncate">{item.label}</span>
+              <span className="leading-tight">{item.label}</span>
             </Link>
           );
         })}

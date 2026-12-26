@@ -22,23 +22,23 @@ import { applyThemeToDocument, getStoredTheme, setStoredTheme, type PayDeskTheme
 const styles = {
   light: {
     screen:
-      "bg-[radial-gradient(circle_at_50%_0%,rgba(124,92,255,0.09)_0%,rgba(124,92,255,0.035)_36%,rgba(255,255,255,0)_62%),linear-gradient(180deg,#f8f7ff_0%,#f4f3fb_100%)] text-slate-950",
-    frame: "border-[#d7d1ec] bg-[#f7f6fe]/95 shadow-[0_24px_80px_rgba(15,23,42,0.12)]",
-    card: "border-[#d8d2ee] bg-white",
+      "bg-background text-slate-950",
+    frame: "border-line bg-surface",
+    card: "border-line bg-white",
     muted: "text-slate-600",
     title: "text-slate-950",
-    control: "border-[#d8d2ee] bg-white text-slate-700 hover:border-[#7c5cff]/60 hover:text-[#4f2df2]",
-    selected: "border-[#4f2df2] bg-[#edeaff] text-[#4f2df2]",
+    control: "border-line bg-white text-slate-700 hover:border-accent/60 hover:text-accent",
+    selected: "border-accent bg-tint text-accent",
   },
   dark: {
     screen:
-      "bg-[radial-gradient(circle_at_50%_0%,rgba(124,92,255,0.12)_0%,rgba(37,99,235,0.05)_35%,rgba(2,6,23,0)_63%),linear-gradient(180deg,#050a19_0%,#071126_100%)] text-[#eceaff]",
-    frame: "border-indigo-200/12 bg-[#071126]/94 shadow-[0_28px_90px_rgba(0,0,0,0.36)]",
-    card: "border-indigo-200/10 bg-[#0b1026]/88",
+      "bg-background text-foreground",
+    frame: "border-line bg-surface",
+    card: "border-line bg-raised",
     muted: "text-slate-300",
-    title: "text-[#f3f1ff]",
-    control: "border-indigo-200/10 bg-[#0b1026] text-slate-300 hover:border-[#7c5cff]/60 hover:text-[#c8c1ff]",
-    selected: "border-[#7c5cff] bg-[#4f2df2]/20 text-[#c8c1ff]",
+    title: "text-foreground",
+    control: "border-line bg-raised text-slate-300 hover:border-accent/60 hover:text-accent",
+    selected: "border-accent bg-action/20 text-accent",
   },
 } satisfies Record<PayDeskTheme, Record<string, string>>;
 
@@ -109,7 +109,7 @@ export default function AccountSettingsPage() {
   return (
     <main data-paydesk-theme={theme} className={`min-h-dvh w-full px-4 py-6 sm:px-6 lg:px-8 ${themeStyles.screen}`}>
       <motion.section
-        className={`mx-auto min-h-[calc(100dvh-3rem)] w-full max-w-[900px] rounded-[14px] border p-5 backdrop-blur-xl sm:p-7 lg:p-9 ${themeStyles.frame}`}
+        className={`mx-auto min-h-[calc(100dvh-3rem)] w-full max-w-[900px] rounded-xl border p-5 sm:p-7 lg:p-9 ${themeStyles.frame}`}
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: "easeOut" }}
@@ -119,7 +119,7 @@ export default function AccountSettingsPage() {
             <button
               type="button"
               onClick={() => router.push("/store-select")}
-              className={`inline-flex h-10 items-center gap-2 rounded-[8px] border px-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35 ${themeStyles.control}`}
+              className={`inline-flex h-10 items-center gap-2 rounded-[8px] border px-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35 ${themeStyles.control}`}
             >
               <ArrowLeft className="size-4" aria-hidden="true" />
               Stores
@@ -165,7 +165,7 @@ export default function AccountSettingsPage() {
           >
             <button
               type="button"
-              className="inline-flex h-11 items-center gap-2 rounded-[7px] bg-[#4f2df2] px-4 text-sm font-bold text-white shadow-[0_12px_24px_rgba(79,45,242,0.24)] transition hover:bg-[#4322dd] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35"
+              className="inline-flex h-11 items-center gap-2 rounded-[7px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35"
             >
               <KeyRound className="size-4" aria-hidden="true" />
               Change Password
@@ -180,14 +180,14 @@ export default function AccountSettingsPage() {
             icon={<MonitorCog className="size-5" aria-hidden="true" />}
             theme={theme}
           >
-            <div className="inline-grid grid-cols-2 rounded-[8px] border border-[#7c5cff]/20 p-1">
+            <div className="inline-grid grid-cols-2 rounded-[8px] border border-accent/20 p-1">
               {(["light", "dark"] as const).map((option) => (
                 <button
                   key={option}
                   type="button"
                   onClick={() => handleThemeChange(option)}
-                  className={`h-10 rounded-[6px] px-5 text-sm font-bold capitalize transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35 ${
-                    theme === option ? themeStyles.selected : "text-inherit hover:bg-[#7c5cff]/10"
+                  className={`h-10 rounded-[6px] px-5 text-sm font-bold capitalize transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35 ${
+                    theme === option ? themeStyles.selected : "text-inherit hover:bg-action/10"
                   }`}
                 >
                   {option}

@@ -36,7 +36,7 @@ export function PayDeskSwitch({
       className={`group flex min-h-0 cursor-pointer items-start gap-3 text-left outline-none disabled:cursor-not-allowed disabled:opacity-60 ${compact ? "" : "w-full"} ${className}`}
     >
       <span
-        className={`mt-0.5 flex h-6 w-11 shrink-0 items-center rounded-full p-1 transition group-focus-visible:ring-4 group-focus-visible:ring-[#7c5cff]/35 ${checked ? "bg-[#4f2df2]" : "bg-slate-300"}`}
+        className={`mt-0.5 flex h-6 w-11 shrink-0 items-center rounded-full p-1 transition group-focus-visible:ring-4 group-focus-visible:ring-accent/35 ${checked ? "bg-action" : "bg-slate-300"}`}
         aria-hidden="true"
       >
         <span className={`size-4 rounded-full bg-white shadow-sm transition ${checked ? "translate-x-5" : "translate-x-0"}`} />

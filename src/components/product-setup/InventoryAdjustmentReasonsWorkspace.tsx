@@ -55,11 +55,11 @@ function InventoryAdjustmentReasonsContent({
   const [isSaving, setIsSaving] = useState(false);
   const [search, setSearch] = useState("");
 
-  const cardClass = isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white";
-  const nestedClass = isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]";
+  const cardClass = "border-line bg-surface";
+  const nestedClass = "border-line bg-background";
   const inputClass = isDark
-    ? "border-slate-400/15 bg-white/[0.04] text-[#f4f1ff] placeholder:text-slate-500 disabled:bg-white/[0.02] disabled:text-slate-500"
-    : "border-[#ded8f3] bg-white text-slate-950 placeholder:text-slate-400 disabled:bg-slate-50 disabled:text-slate-500";
+    ? "border-line bg-control text-foreground placeholder:text-slate-500 disabled:bg-background disabled:text-slate-500"
+    : "border-line bg-white text-slate-950 placeholder:text-slate-500 disabled:bg-background disabled:text-slate-500";
   const mutedClass = isDark ? "text-slate-400" : "text-slate-500";
 
   const refreshReasons = useCallback(async () => {
@@ -182,7 +182,7 @@ function InventoryAdjustmentReasonsContent({
               onChange={(event) => updateForm("name", event.target.value)}
               disabled={!canEdit || isSaving}
               placeholder="Damaged Product"
-              className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 disabled:cursor-not-allowed ${inputClass}`}
+              className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 disabled:cursor-not-allowed ${inputClass}`}
             />
           </Field>
           <Field label="Description" error={fieldErrors.description}>
@@ -191,7 +191,7 @@ function InventoryAdjustmentReasonsContent({
               onChange={(event) => updateForm("description", event.target.value)}
               disabled={!canEdit || isSaving}
               placeholder="Used when inventory is reduced because an item was damaged."
-              className={`min-h-24 w-full resize-y rounded-[8px] border px-3 py-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 disabled:cursor-not-allowed ${inputClass}`}
+              className={`min-h-24 w-full resize-y rounded-[8px] border px-3 py-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 disabled:cursor-not-allowed ${inputClass}`}
             />
           </Field>
         </div>
@@ -200,7 +200,7 @@ function InventoryAdjustmentReasonsContent({
           <button
             type="submit"
             disabled={!canEdit || isSaving}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35"
           >
             {isSaving ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Plus className="size-4" aria-hidden="true" />}
             {isSaving ? "Creating..." : "Create Reason"}
@@ -234,7 +234,7 @@ function InventoryAdjustmentReasonsContent({
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search name or description"
-            className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 ${inputClass}`}
+            className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 ${inputClass}`}
           />
         </label>
 
@@ -252,7 +252,7 @@ function InventoryAdjustmentReasonsContent({
           ) : visibleReasons.length ? (
             <div className="overflow-x-auto">
               <table className="min-w-[760px] text-left text-sm">
-                <thead className={isDark ? "bg-white/[0.04] text-slate-400" : "bg-[#f0edff] text-slate-600"}>
+                <thead className={isDark ? "bg-background text-slate-400" : "bg-background text-slate-600"}>
                   <tr>
                     <TableHeader>Name</TableHeader>
                     <TableHeader>Description</TableHeader>
@@ -262,7 +262,7 @@ function InventoryAdjustmentReasonsContent({
                 </thead>
                 <tbody>
                   {visibleReasons.map((reason) => (
-                    <tr key={reason.id} className={`border-t ${isDark ? "border-slate-400/10" : "border-[#ded8f3]"}`}>
+                    <tr key={reason.id} className={`border-t ${isDark ? "border-slate-400/10" : "border-line"}`}>
                       <td className="px-4 py-3 font-bold">{reason.name}</td>
                       <td className={`px-4 py-3 font-semibold ${reason.description ? "" : mutedClass}`}>
                         {reason.description || "No description"}
@@ -308,9 +308,9 @@ function Field({
 function Alert({ tone, title }: { tone: "success" | "warning" | "error"; title: string }) {
   const Icon = tone === "success" ? CheckCircle2 : AlertCircle;
   const toneClass = {
-    success: "border-emerald-500/20 bg-emerald-500/10 text-emerald-600",
+    success: "border-emerald-500/20 bg-emerald-500/10 text-accent",
     warning: "border-amber-500/20 bg-amber-500/10 text-amber-600",
-    error: "border-red-500/20 bg-red-500/10 text-red-600",
+    error: "border-red-500/20 bg-red-500/10 text-danger",
   }[tone];
 
   return (
@@ -326,7 +326,7 @@ function TableHeader({ children }: { children: string }) {
 }
 
 function Badge({ children }: { children: string }) {
-  return <span className="inline-flex rounded-[6px] bg-emerald-500/15 px-2 py-1 text-xs font-extrabold text-emerald-500">{children}</span>;
+  return <span className="inline-flex rounded-[6px] bg-emerald-500/15 px-2 py-1 text-xs font-extrabold text-accent">{children}</span>;
 }
 
 function formatDate(value: string) {

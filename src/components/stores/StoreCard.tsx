@@ -9,7 +9,6 @@ import type { PayDeskTheme } from "@/src/lib/theme";
 
 type StoreCardProps = {
   store: Store;
-  index: number;
   theme: PayDeskTheme;
   onOpen: (store: Store) => void;
 };
@@ -25,7 +24,7 @@ const statusStyles: Record<
   active: {
     light: "bg-[#D1FAE5] text-[#047857]",
     dark: "bg-[rgba(16,185,129,0.16)] text-[#A7F3D0]",
-    dot: "bg-[#10B981] dark:bg-[#34D399]",
+    dot: "bg-[#10B981]",
   },
   inactive: {
     light: "bg-gray-200 text-gray-700",
@@ -93,64 +92,21 @@ function getInitials(member: StoreStaffMember) {
   return `${parts[0]?.[0] ?? ""}${parts[1]?.[0] ?? ""}`.toUpperCase();
 }
 
-export function StoreCard({ store, index, theme, onOpen }: StoreCardProps) {
+export function StoreCard({ store, theme, onOpen }: StoreCardProps) {
   const status = getStatus(store);
-  const staff = getStaff(store).slice(0, 3);
-  const extraStaffCount = Math.max(0, getStaff(store).length - staff.length);
+  const members = getStaff(store);
+  const staff = members.slice(0, 3);
+  const extraStaffCount = members.length - staff.length;
   const isDark = theme === "dark";
   const badgeStyle = statusStyles[status];
-  const typeConfig = getStoreTypeConfig({
-    businessType: store.businessType,
-    type: store.type,
-    name: store.name,
-    address: store.address,
-  });
-  const accentAlpha = isDark ? "66" : "40";
-  const cardBackground = isDark
-    ? `linear-gradient(135deg, ${typeConfig.darkModeBackground} 0%, #0b1026 48%, #0b1026 100%)`
-    : `linear-gradient(135deg, ${typeConfig.lightModeBackground} 0%, #ffffff 54%, #ffffff 100%)`;
-  const iconBackground = isDark
-    ? `linear-gradient(135deg, ${typeConfig.accentColor} 0%, ${typeConfig.accentColor}cc 100%)`
-    : `linear-gradient(135deg, ${typeConfig.accentColor} 0%, ${typeConfig.accentColor}dd 100%)`;
+  const typeConfig = getStoreTypeConfig(store);
 
   return (
-    <motion.article
-      className={`group relative overflow-hidden rounded-[8px] border p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 ${
-        isDark
-          ? "text-[#eceaff] shadow-black/10 hover:shadow-[0_18px_38px_rgba(0,0,0,0.28)]"
-          : "text-slate-950 hover:shadow-[0_18px_36px_rgba(15,23,42,0.12)]"
-      }`}
-      style={{
-        background: cardBackground,
-        borderColor: `${typeConfig.accentColor}${accentAlpha}`,
-        boxShadow: isDark
-          ? `0 1px 0 ${typeConfig.accentColor}22, 0 18px 34px rgba(0,0,0,0.16)`
-          : `0 1px 0 ${typeConfig.accentColor}16, 0 10px 24px rgba(15,23,42,0.06)`,
-      }}
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.42, delay: index * 0.055, ease: "easeOut" }}
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-[8px] border opacity-0 transition duration-200 group-hover:opacity-100"
-        style={{ borderColor: typeConfig.accentColor }}
-      />
-      <div
-        aria-hidden="true"
-        className={`absolute -right-8 -top-10 size-28 rounded-full ${
-          isDark ? "opacity-20 blur-sm" : "opacity-35"
-        }`}
-        style={{ backgroundColor: typeConfig.accentColor }}
-      />
-
-      <div className="relative flex gap-4">
+    <article className="group rounded-xl border border-line bg-surface p-4 text-foreground transition-colors hover:border-accent">
+      <div className="flex gap-4">
         <div
-          className="grid size-[62px] shrink-0 place-items-center rounded-[8px] text-white shadow-[0_12px_24px_rgba(15,23,42,0.16)] transition duration-200 group-hover:scale-105"
-          style={{
-            background: iconBackground,
-            boxShadow: `0 14px 28px ${typeConfig.accentColor}33`,
-          }}
+          className="grid size-12 shrink-0 place-items-center rounded-[8px] text-white transition duration-200 group-hover:scale-105"
+          style={{ backgroundColor: typeConfig.accentColor }}
         >
           <StoreTypeIcon
             businessType={store.businessType}
@@ -164,9 +120,7 @@ export function StoreCard({ store, index, theme, onOpen }: StoreCardProps) {
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-3">
             <h2
-              className={`text-xl font-bold leading-6 tracking-normal ${
-                isDark ? "text-[#c8c1ff]" : "text-[#4f46d8]"
-              }`}
+              className="text-xl font-bold leading-6 tracking-normal text-accent"
             >
               {store.name}
             </h2>
@@ -212,7 +166,7 @@ export function StoreCard({ store, index, theme, onOpen }: StoreCardProps) {
                       key={member.id ?? `${initials}-${memberIndex}`}
                       className={`grid size-7 place-items-center rounded-full border text-[10px] font-bold ${
                         isDark
-                          ? "border-[#0b1026] bg-slate-700 text-slate-100"
+                          ? "border-raised bg-slate-700 text-slate-100"
                           : "border-white bg-blue-50 text-blue-800"
                       }`}
                     >
@@ -229,7 +183,7 @@ export function StoreCard({ store, index, theme, onOpen }: StoreCardProps) {
                 />
               )}
               {extraStaffCount ? (
-                <span className="grid size-7 place-items-center rounded-full border border-white bg-[#dcd9ff] text-[10px] font-bold text-[#4f2df2]">
+                <span className="grid size-7 place-items-center rounded-full border border-white bg-tint text-[10px] font-bold text-accent">
                   +{extraStaffCount}
                 </span>
               ) : null}
@@ -239,11 +193,7 @@ export function StoreCard({ store, index, theme, onOpen }: StoreCardProps) {
               type="button"
               whileTap={{ scale: 0.97 }}
               onClick={() => onOpen(store)}
-              className={`inline-flex h-10 min-w-[136px] items-center justify-center gap-2 rounded-[6px] border px-4 text-sm font-semibold transition ${
-                isDark
-                  ? "bg-white/[0.04] hover:bg-white/[0.08] group-hover:brightness-110"
-                  : "bg-white/70 hover:bg-white group-hover:brightness-105"
-              }`}
+              className="inline-flex h-10 min-w-[136px] items-center justify-center gap-2 rounded-[6px] border px-4 text-sm font-semibold transition bg-surface hover:bg-tint"
               style={{
                 borderColor: `${typeConfig.accentColor}55`,
                 color: isDark ? "#f8fafc" : typeConfig.accentColor,
@@ -255,6 +205,6 @@ export function StoreCard({ store, index, theme, onOpen }: StoreCardProps) {
           </div>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }

@@ -73,7 +73,8 @@ export async function apiClient<T>(
       headers,
       body,
     });
-  } catch {
+  } catch (error) {
+    if (options.signal?.aborted) throw error;
     throw new ApiClientError(
       "We could not reach PayDesk right now. Check your connection and try again.",
       0,

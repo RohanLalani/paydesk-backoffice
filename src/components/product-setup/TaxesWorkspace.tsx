@@ -98,11 +98,11 @@ function TaxesWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
 
-  const cardClass = isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white";
-  const nestedClass = isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]";
+  const cardClass = "border-line bg-surface";
+  const nestedClass = "border-line bg-background";
   const inputClass = isDark
-    ? "border-slate-400/15 bg-white/[0.04] text-[#f4f1ff] placeholder:text-slate-500 disabled:bg-white/[0.02] disabled:text-slate-500"
-    : "border-[#ded8f3] bg-white text-slate-950 placeholder:text-slate-400 disabled:bg-slate-50 disabled:text-slate-500";
+    ? "border-line bg-control text-foreground placeholder:text-slate-500 disabled:bg-background disabled:text-slate-500"
+    : "border-line bg-white text-slate-950 placeholder:text-slate-500 disabled:bg-background disabled:text-slate-500";
   const mutedClass = isDark ? "text-slate-400" : "text-slate-500";
 
   const refreshTaxes = useCallback(async () => {
@@ -262,7 +262,7 @@ function TaxesWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
 
         <div className="mt-6 grid gap-4">
           <Field label="Tax name" error={fieldErrors.name}>
-            <input ref={nameInputRef} value={form.name} onChange={(event) => updateForm("name", event.target.value)} disabled={!canEdit || isSaving} placeholder="e.g. Standard Sales Tax" className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 disabled:cursor-not-allowed ${inputClass}`} />
+            <input ref={nameInputRef} value={form.name} onChange={(event) => updateForm("name", event.target.value)} disabled={!canEdit || isSaving} placeholder="e.g. Standard Sales Tax" className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 disabled:cursor-not-allowed ${inputClass}`} />
           </Field>
           <div className="grid gap-4 md:grid-cols-2">
             <Field label="Tax rate" error={fieldErrors.rate}>
@@ -286,7 +286,7 @@ function TaxesWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
             <RotateCcw className="size-4" aria-hidden="true" />
             Reset
           </button>
-          <button type="submit" disabled={!canEdit || isSaving} className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35">
+          <button type="submit" disabled={!canEdit || isSaving} className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35">
             {isSaving ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Save className="size-4" aria-hidden="true" />}
             {isSaving ? "Saving..." : editingTax ? "Update Tax" : "Save Tax"}
           </button>
@@ -309,7 +309,7 @@ function TaxesWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
           <label className="relative block">
             <span className="sr-only">Search taxes</span>
             <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedClass}`} aria-hidden="true" />
-            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search taxes" className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 ${inputClass}`} />
+            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search taxes" className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 ${inputClass}`} />
           </label>
           <label>
             <span className="sr-only">Status filter</span>
@@ -332,7 +332,7 @@ function TaxesWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
           ) : visibleTaxes.length ? (
             <div className="overflow-x-auto">
               <table className="min-w-[1120px] text-left text-sm">
-                <thead className={isDark ? "bg-white/[0.04] text-slate-400" : "bg-[#f0edff] text-slate-600"}>
+                <thead className={isDark ? "bg-background text-slate-400" : "bg-background text-slate-600"}>
                   <tr>
                     <TableHeader>Tax Name</TableHeader>
                     <TableHeader>Percentage Rate</TableHeader>
@@ -346,7 +346,7 @@ function TaxesWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
                 </thead>
                 <tbody>
                   {visibleTaxes.map((tax) => (
-                    <tr key={tax.id} className={`border-t ${isDark ? "border-slate-400/10" : "border-[#ded8f3]"}`}>
+                    <tr key={tax.id} className={`border-t ${isDark ? "border-slate-400/10" : "border-line"}`}>
                       <td className="px-4 py-3 font-bold">{tax.name}</td>
                       <td className="px-4 py-3 font-semibold">{formatRate(tax.rate)}</td>
                       <td className="px-4 py-3 font-semibold">${Number(tax.surchargeAmount).toFixed(2)}</td>
@@ -366,7 +366,7 @@ function TaxesWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
                               Deactivate
                             </button>
                           ) : (
-                            <button type="button" onClick={() => void setTaxStatus(tax, true)} disabled={!canEdit || statusChangingId === tax.id} className="inline-flex h-9 items-center gap-2 rounded-[8px] bg-[#4f2df2] px-3 text-xs font-bold text-white transition hover:bg-[#4322dd] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35">
+                            <button type="button" onClick={() => void setTaxStatus(tax, true)} disabled={!canEdit || statusChangingId === tax.id} className="inline-flex h-9 items-center gap-2 rounded-[8px] bg-action px-3 text-xs font-bold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35">
                               {statusChangingId === tax.id ? <LoaderCircle className="size-3.5 animate-spin" aria-hidden="true" /> : <ToggleRight className="size-3.5" aria-hidden="true" />}
                               Activate
                             </button>
@@ -404,7 +404,7 @@ function AffixedInput({ prefix, suffix, value, onChange, disabled, placeholder, 
   return (
     <div className="relative">
       {prefix ? <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm font-extrabold text-slate-500">{prefix}</span> : null}
-      <input value={value} onChange={(event) => onChange(event.target.value)} disabled={disabled} inputMode="decimal" placeholder={placeholder} className={`h-11 w-full rounded-[8px] border py-2 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 disabled:cursor-not-allowed ${prefix ? "pl-8 pr-3" : suffix ? "pl-3 pr-9" : "px-3"} ${inputClass}`} />
+      <input value={value} onChange={(event) => onChange(event.target.value)} disabled={disabled} inputMode="decimal" placeholder={placeholder} className={`h-11 w-full rounded-[8px] border py-2 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 disabled:cursor-not-allowed ${prefix ? "pl-8 pr-3" : suffix ? "pl-3 pr-9" : "px-3"} ${inputClass}`} />
       {suffix ? <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm font-extrabold text-slate-500">{suffix}</span> : null}
     </div>
   );
@@ -430,9 +430,9 @@ function Field({ label, helper, error, children }: { label: string; helper?: str
 function Alert({ tone, title, body }: { tone: "success" | "warning" | "error"; title: string; body?: string }) {
   const Icon = tone === "success" ? CheckCircle2 : AlertCircle;
   const toneClass = {
-    success: "border-emerald-500/20 bg-emerald-500/10 text-emerald-600",
+    success: "border-emerald-500/20 bg-emerald-500/10 text-accent",
     warning: "border-amber-500/20 bg-amber-500/10 text-amber-600",
-    error: "border-red-500/20 bg-red-500/10 text-red-600",
+    error: "border-red-500/20 bg-red-500/10 text-danger",
   }[tone];
 
   return (
@@ -456,7 +456,7 @@ function ErrorCard({ error, mutedClass, onRetry }: { error: FriendlyError; muted
           {error.body ? <p className={`mt-2 max-w-[520px] text-sm font-semibold leading-6 ${mutedClass}`}>{error.body}</p> : null}
         </div>
       </div>
-      <button type="button" onClick={onRetry} className="mt-5 inline-flex h-10 items-center justify-center rounded-[8px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35">
+      <button type="button" onClick={onRetry} className="mt-5 inline-flex h-10 items-center justify-center rounded-[8px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35">
         Retry
       </button>
     </div>
@@ -465,8 +465,8 @@ function ErrorCard({ error, mutedClass, onRetry }: { error: FriendlyError; muted
 
 function Badge({ tone, children }: { tone: "success" | "warning" | "neutral"; children: string }) {
   const toneClass = {
-    success: "bg-emerald-500/15 text-emerald-500",
-    warning: "bg-amber-500/15 text-amber-500",
+    success: "bg-emerald-500/15 text-accent",
+    warning: "bg-amber-500/15 text-caution",
     neutral: "bg-slate-500/15 text-slate-500",
   }[tone];
 
@@ -635,7 +635,7 @@ function DeactivateTaxDialog({ theme, tax, isProcessing, onCancel, onConfirm }: 
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/45 px-4 py-0 backdrop-blur-sm sm:items-center sm:py-6" role="presentation" onMouseDown={(event) => {
       if (event.target === event.currentTarget && !isProcessing) onCancel();
     }}>
-      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="deactivate-tax-title" aria-describedby="deactivate-tax-description" onKeyDown={trapFocus} className={`w-full max-w-[520px] rounded-t-[18px] border p-5 shadow-[0_28px_90px_rgba(15,23,42,0.24)] sm:rounded-[14px] sm:p-6 ${isDark ? "border-slate-400/15 bg-[#0b1224] text-[#f4f1ff]" : "border-[#ded8f3] bg-white text-slate-950"}`}>
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="deactivate-tax-title" aria-describedby="deactivate-tax-description" onKeyDown={trapFocus} className={`w-full max-w-[520px] rounded-t-[18px] border p-5 shadow-lg sm:rounded-[14px] sm:p-6 ${isDark ? "border-slate-400/15 bg-raised text-foreground" : "border-line bg-white text-slate-950"}`}>
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 id="deactivate-tax-title" className="text-xl font-bold tracking-normal">Deactivate Tax?</h2>
@@ -643,18 +643,18 @@ function DeactivateTaxDialog({ theme, tax, isProcessing, onCancel, onConfirm }: 
               This tax will no longer be available for new department assignments. Existing departments will retain it until changed.
             </p>
           </div>
-          <button type="button" onClick={onCancel} disabled={isProcessing} className={`grid size-9 shrink-0 place-items-center rounded-[8px] border transition disabled:cursor-not-allowed disabled:opacity-60 ${isDark ? "border-slate-400/15 text-slate-300" : "border-[#ded8f3] text-slate-600"}`} aria-label="Close deactivate tax dialog">
+          <button type="button" onClick={onCancel} disabled={isProcessing} className={`grid size-9 shrink-0 place-items-center rounded-[8px] border transition disabled:cursor-not-allowed disabled:opacity-60 ${isDark ? "border-slate-400/15 text-slate-300" : "border-line text-slate-600"}`} aria-label="Close deactivate tax dialog">
             <X className="size-4" aria-hidden="true" />
           </button>
         </div>
 
-        <p className={`mt-4 rounded-[8px] border p-3 text-sm font-bold ${isDark ? "border-slate-400/15 bg-white/[0.04]" : "border-[#ded8f3] bg-[#fbfaff]"}`}>
+        <p className="mt-4 rounded-[8px] border p-3 text-sm font-bold border-line bg-background">
           {tax.name} - {formatTaxFormula(tax)}
         </p>
 
         <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-          <button ref={cancelRef} type="button" onClick={onCancel} disabled={isProcessing} className={`inline-flex h-10 items-center justify-center rounded-[8px] border px-4 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${isDark ? "border-slate-400/15 bg-white/[0.04] text-slate-300" : "border-[#ded8f3] bg-white text-slate-700"}`}>Cancel</button>
-          <button type="button" onClick={onConfirm} disabled={isProcessing} className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35">
+          <button ref={cancelRef} type="button" onClick={onCancel} disabled={isProcessing} className={`inline-flex h-10 items-center justify-center rounded-[8px] border px-4 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${isDark ? "border-line bg-surface text-slate-300" : "border-line bg-white text-slate-700"}`}>Cancel</button>
+          <button type="button" onClick={onConfirm} disabled={isProcessing} className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35">
             {isProcessing ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : null}
             {isProcessing ? "Deactivating..." : "Deactivate"}
           </button>

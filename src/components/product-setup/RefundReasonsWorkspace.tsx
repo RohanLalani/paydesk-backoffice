@@ -57,11 +57,11 @@ function RefundReasonsContent({
   const [isSaving, setIsSaving] = useState(false);
   const [search, setSearch] = useState("");
 
-  const cardClass = isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white";
-  const nestedClass = isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]";
+  const cardClass = "border-line bg-surface";
+  const nestedClass = "border-line bg-background";
   const inputClass = isDark
-    ? "border-slate-400/15 bg-white/[0.04] text-[#f4f1ff] placeholder:text-slate-500 disabled:bg-white/[0.02] disabled:text-slate-500"
-    : "border-[#ded8f3] bg-white text-slate-950 placeholder:text-slate-400 disabled:bg-slate-50 disabled:text-slate-500";
+    ? "border-line bg-control text-foreground placeholder:text-slate-500 disabled:bg-background disabled:text-slate-500"
+    : "border-line bg-white text-slate-950 placeholder:text-slate-500 disabled:bg-background disabled:text-slate-500";
   const mutedClass = isDark ? "text-slate-400" : "text-slate-500";
 
   const refreshReasons = useCallback(async () => {
@@ -185,7 +185,7 @@ function RefundReasonsContent({
               onChange={(event) => updateForm("name", event.target.value)}
               disabled={!canEdit || isSaving}
               placeholder="Customer Changed Mind"
-              className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 disabled:cursor-not-allowed ${inputClass}`}
+              className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 disabled:cursor-not-allowed ${inputClass}`}
             />
           </Field>
           <Field label="Description" error={fieldErrors.description}>
@@ -194,7 +194,7 @@ function RefundReasonsContent({
               onChange={(event) => updateForm("description", event.target.value)}
               disabled={!canEdit || isSaving}
               placeholder="Used when the customer no longer wants an unopened product."
-              className={`min-h-24 w-full resize-y rounded-[8px] border px-3 py-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 disabled:cursor-not-allowed ${inputClass}`}
+              className={`min-h-24 w-full resize-y rounded-[8px] border px-3 py-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 disabled:cursor-not-allowed ${inputClass}`}
             />
           </Field>
         </div>
@@ -213,7 +213,7 @@ function RefundReasonsContent({
           <button
             type="submit"
             disabled={!canEdit || isSaving}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35"
           >
             {isSaving ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Plus className="size-4" aria-hidden="true" />}
             {isSaving ? "Creating..." : "Create Reason"}
@@ -247,7 +247,7 @@ function RefundReasonsContent({
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search name or description"
-            className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:border-[#7c5cff] focus:ring-4 focus:ring-[#7c5cff]/20 ${inputClass}`}
+            className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 ${inputClass}`}
           />
         </label>
 
@@ -265,7 +265,7 @@ function RefundReasonsContent({
           ) : visibleReasons.length ? (
             <div className="overflow-x-auto">
               <table className="min-w-[880px] text-left text-sm">
-                <thead className={isDark ? "bg-white/[0.04] text-slate-400" : "bg-[#f0edff] text-slate-600"}>
+                <thead className={isDark ? "bg-background text-slate-400" : "bg-background text-slate-600"}>
                   <tr>
                     <TableHeader>Name</TableHeader>
                     <TableHeader>Description</TableHeader>
@@ -276,7 +276,7 @@ function RefundReasonsContent({
                 </thead>
                 <tbody>
                   {visibleReasons.map((reason) => (
-                    <tr key={reason.id} className={`border-t ${isDark ? "border-slate-400/10" : "border-[#ded8f3]"}`}>
+                    <tr key={reason.id} className={`border-t ${isDark ? "border-slate-400/10" : "border-line"}`}>
                       <td className="px-4 py-3 font-bold">{reason.name}</td>
                       <td className={`px-4 py-3 font-semibold ${reason.description ? "" : mutedClass}`}>
                         {reason.description || "No description"}
@@ -328,7 +328,7 @@ function ToggleRow({
         onChange={(event) => onChange(event.target.checked)}
         className="peer sr-only"
       />
-      <span className={`mt-0.5 flex h-6 w-11 shrink-0 items-center rounded-full p-1 transition ${checked ? "bg-[#4f2df2]" : "bg-slate-300"} peer-focus-visible:ring-4 peer-focus-visible:ring-[#7c5cff]/35 peer-disabled:cursor-not-allowed peer-disabled:opacity-60`}>
+      <span className={`mt-0.5 flex h-6 w-11 shrink-0 items-center rounded-full p-1 transition ${checked ? "bg-action" : "bg-slate-300"} peer-focus-visible:ring-4 peer-focus-visible:ring-accent/35 peer-disabled:cursor-not-allowed peer-disabled:opacity-60`}>
         <span className={`size-4 rounded-full bg-white transition ${checked ? "translate-x-5" : "translate-x-0"}`} />
       </span>
       <span>
@@ -360,9 +360,9 @@ function Field({
 function Alert({ tone, title }: { tone: "success" | "warning" | "error"; title: string }) {
   const Icon = tone === "success" ? CheckCircle2 : AlertCircle;
   const toneClass = {
-    success: "border-emerald-500/20 bg-emerald-500/10 text-emerald-600",
+    success: "border-emerald-500/20 bg-emerald-500/10 text-accent",
     warning: "border-amber-500/20 bg-amber-500/10 text-amber-600",
-    error: "border-red-500/20 bg-red-500/10 text-red-600",
+    error: "border-red-500/20 bg-red-500/10 text-danger",
   }[tone];
 
   return (
@@ -379,7 +379,7 @@ function TableHeader({ children }: { children: string }) {
 
 function Badge({ tone, children }: { tone: "success" | "neutral"; children: string }) {
   const toneClass = {
-    success: "bg-emerald-500/15 text-emerald-500",
+    success: "bg-emerald-500/15 text-accent",
     neutral: "bg-slate-500/15 text-slate-500",
   }[tone];
 

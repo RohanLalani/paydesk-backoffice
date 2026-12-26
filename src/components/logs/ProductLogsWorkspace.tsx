@@ -1,4 +1,5 @@
 "use client";
+import { formatUSD } from "@/src/lib/currency";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ChevronDown, ChevronUp, RefreshCcw, Search, X } from "lucide-react";
@@ -48,7 +49,7 @@ function formatValue(value: unknown, fieldKey?: string) {
   if (fieldKey && ["unitRetail", "caseCost", "unitCost", "unitCostAfterDiscountAndRebate", "onlineRetailPrice"].includes(fieldKey)) {
     const amount = Number(value);
     return Number.isFinite(amount)
-      ? new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" }).format(amount)
+      ? formatUSD(amount)
       : String(value);
   }
   if (fieldKey && ["margin", "defaultMargin"].includes(fieldKey)) {
@@ -98,13 +99,13 @@ function ProductLogsWorkspace({ theme, selectedStore }: BackOfficeShellContext) 
   const [error, setError] = useState<string | null>(null);
 
   const isDark = theme === "dark";
-  const panel = isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white";
-  const subtlePanel = isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]";
+  const panel = "border-line bg-surface";
+  const subtlePanel = "border-line bg-background";
   const muted = isDark ? "text-slate-400" : "text-slate-500";
-  const input = isDark ? "border-slate-400/15 bg-white/[0.04] text-white" : "border-[#ded8f3] bg-white text-slate-950";
+  const input = isDark ? "border-line bg-control text-white" : "border-line bg-white text-slate-950";
   const control = isDark
-    ? "border-slate-400/15 bg-white/[0.04] text-slate-200 hover:border-[#7c5cff]/60 disabled:text-slate-600"
-    : "border-[#ded8f3] bg-white text-slate-700 hover:border-[#7c5cff]/60 disabled:text-slate-300";
+    ? "border-line bg-surface text-slate-200 hover:border-accent/60 disabled:text-slate-600"
+    : "border-line bg-white text-slate-700 hover:border-accent/60 disabled:text-slate-300";
 
   const filtersActive = useMemo(
     () => Boolean(search.trim() || timeRange !== "30d" || fromDate || toDate || changeType || field || changedBy.trim() || source || departmentId || categoryId || priceGroupId),
@@ -296,7 +297,7 @@ function ProductLogsWorkspace({ theme, selectedStore }: BackOfficeShellContext) 
         <div className={`overflow-hidden rounded-[8px] border ${panel}`}>
           <div className="overflow-x-auto">
             <table className="min-w-[1080px] w-full text-left text-sm">
-              <thead className={`border-b text-xs uppercase ${isDark ? "border-slate-400/15 text-slate-400" : "border-[#ded8f3] bg-[#fbfaff] text-slate-500"}`}>
+              <thead className={`border-b text-xs uppercase ${isDark ? "border-slate-400/15 text-slate-400" : "border-line bg-background text-slate-500"}`}>
                 <tr>
                   <th className="px-4 py-3">{sortableHeader("Timestamp", "timestamp")}</th>
                   <th className="px-4 py-3">{sortableHeader("Product Number", "productNumber")}</th>
@@ -311,12 +312,12 @@ function ProductLogsWorkspace({ theme, selectedStore }: BackOfficeShellContext) 
               </thead>
               <tbody className="divide-y divide-slate-400/10">
                 {rows.map((row) => (
-                  <tr key={row.id} onClick={() => setSelectedRow(row)} className={`cursor-pointer transition ${selectedRow?.id === row.id ? (isDark ? "bg-white/[0.06]" : "bg-[#f3f0ff]") : isDark ? "hover:bg-white/[0.04]" : "hover:bg-[#fbfaff]"}`}>
+                  <tr key={row.id} onClick={() => setSelectedRow(row)} className={`cursor-pointer transition ${selectedRow?.id === row.id ? "bg-tint" : isDark ? "hover:bg-white/[0.04]" : "hover:bg-background"}`}>
                     <td className="px-4 py-3 font-semibold">{formatTimestamp(row.timestamp)}</td>
                     <td className="px-4 py-3 font-bold">{row.productNumber ?? "-"}</td>
                     <td className="px-4 py-3 font-semibold">{row.barcode ?? "-"}</td>
                     <td className="max-w-[220px] px-4 py-3 font-bold"><span className="block truncate">{row.productDescription ?? "-"}</span></td>
-                    <td className="px-4 py-3"><span className="rounded-[8px] bg-[#4f2df2]/10 px-2 py-1 text-xs font-extrabold text-[#4f2df2]">{row.changeType}</span></td>
+                    <td className="px-4 py-3"><span className="rounded-[8px] bg-action/10 px-2 py-1 text-xs font-extrabold text-accent">{row.changeType}</span></td>
                     <td className="max-w-[240px] px-4 py-3 font-bold"><span className="block truncate">{row.changesSummary}</span></td>
                     <td className="px-4 py-3 font-semibold">{actorLabel(row)}</td>
                     <td className="px-4 py-3 font-semibold">{row.source}</td>
@@ -332,7 +333,7 @@ function ProductLogsWorkspace({ theme, selectedStore }: BackOfficeShellContext) 
               </tbody>
             </table>
           </div>
-          <div className={`flex flex-col gap-3 border-t px-4 py-3 text-sm font-bold sm:flex-row sm:items-center sm:justify-between ${isDark ? "border-slate-400/15" : "border-[#ded8f3]"}`}>
+          <div className={`flex flex-col gap-3 border-t px-4 py-3 text-sm font-bold sm:flex-row sm:items-center sm:justify-between ${isDark ? "border-slate-400/15" : "border-line"}`}>
             <span className={muted}>Page {page} of {totalPages} / {total} rows</span>
             <div className="flex flex-wrap items-center gap-2">
               <select value={limit} onChange={(event) => { setLimit(Number(event.target.value) as (typeof PAGE_LIMITS)[number]); setPage(1); }} className={`h-10 rounded-[8px] border px-3 text-sm font-bold outline-none ${input}`}>
@@ -361,7 +362,7 @@ function ProductLogsWorkspace({ theme, selectedStore }: BackOfficeShellContext) 
               </div>
               <div className={`overflow-hidden rounded-[8px] border ${subtlePanel}`}>
                 <table className="w-full text-left text-sm">
-                  <thead className={`border-b text-xs uppercase ${isDark ? "border-slate-400/15 text-slate-400" : "border-[#ded8f3] text-slate-500"}`}>
+                  <thead className={`border-b text-xs uppercase ${isDark ? "border-slate-400/15 text-slate-400" : "border-line text-slate-500"}`}>
                     <tr>
                       <th className="px-3 py-2">Field</th>
                       <th className="px-3 py-2">Previous Value</th>

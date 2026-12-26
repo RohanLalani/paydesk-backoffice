@@ -25,27 +25,27 @@ type LoadState = "loading" | "ready" | "error";
 const themeStyles = {
   light: {
     screen:
-      "bg-[radial-gradient(circle_at_50%_0%,rgba(124,92,255,0.09)_0%,rgba(124,92,255,0.035)_36%,rgba(255,255,255,0)_62%),linear-gradient(180deg,#f8f7ff_0%,#f4f3fb_100%)] text-slate-950",
-    frame: "border-[#d7d1ec] bg-[#f7f6fe]/95 shadow-[0_24px_80px_rgba(15,23,42,0.12)]",
-    border: "border-[#d8d2ee]",
+      "bg-background text-slate-950",
+    frame: "border-line bg-surface",
+    border: "border-line",
     title: "text-slate-950",
     subtitle: "text-slate-700",
-    logo: "text-[#4f2df2]",
-    input: "border-[#d8d2ee] bg-white text-slate-900 placeholder:text-slate-500 focus:border-[#7c5cff] focus:ring-[#7c5cff]/20",
-    mutedButton: "border-[#d8d2ee] bg-white text-slate-700 hover:border-[#7c5cff]/50 hover:text-[#4f2df2]",
-    empty: "border-[#d8d2ee] bg-white text-slate-600",
+    logo: "text-accent",
+    input: "border-line bg-white text-slate-900 placeholder:text-slate-500 focus:border-accent focus:ring-accent/20",
+    mutedButton: "border-line bg-white text-slate-700 hover:border-accent/50 hover:text-accent",
+    empty: "border-line bg-white text-slate-600",
   },
   dark: {
     screen:
-      "bg-[radial-gradient(circle_at_50%_0%,rgba(124,92,255,0.12)_0%,rgba(37,99,235,0.05)_35%,rgba(2,6,23,0)_63%),linear-gradient(180deg,#050a19_0%,#071126_100%)] text-[#eceaff]",
-    frame: "border-indigo-200/12 bg-[#071126]/94 shadow-[0_28px_90px_rgba(0,0,0,0.36)]",
-    border: "border-indigo-200/10",
-    title: "text-[#f3f1ff]",
+      "bg-background text-foreground",
+    frame: "border-line bg-raised",
+    border: "border-line",
+    title: "text-foreground",
     subtitle: "text-slate-300",
-    logo: "text-[#c8c1ff]",
-    input: "border-indigo-200/10 bg-[#050a19] text-[#f3f1ff] placeholder:text-slate-500 focus:border-[#7c5cff] focus:ring-[#7c5cff]/20",
-    mutedButton: "border-indigo-200/10 bg-[#0b1026] text-slate-300 hover:border-[#7c5cff]/60 hover:text-[#c8c1ff]",
-    empty: "border-indigo-200/10 bg-[#0b1026]/88 text-slate-300",
+    logo: "text-accent",
+    input: "border-line bg-night text-foreground placeholder:text-slate-500 focus:border-accent focus:ring-accent/20",
+    mutedButton: "border-line bg-raised text-slate-300 hover:border-accent/60 hover:text-accent",
+    empty: "border-line bg-raised text-slate-300",
   },
 } satisfies Record<PayDeskTheme, Record<string, string>>;
 
@@ -128,7 +128,7 @@ function SkeletonCard({ theme }: { theme: PayDeskTheme }) {
   return (
     <div
       className={`rounded-[8px] border p-4 ${
-        isDark ? "border-indigo-200/10 bg-[#0b1026]/88" : "border-[#d8d2ee] bg-white"
+        isDark ? "border-line bg-raised" : "border-line bg-white"
       }`}
     >
       <div className="flex gap-4">
@@ -233,7 +233,7 @@ export function StoreSelector() {
   return (
     <main data-paydesk-theme={theme} className={`min-h-dvh w-full px-4 py-6 sm:px-6 lg:px-8 ${styles.screen}`}>
       <motion.section
-        className={`mx-auto flex min-h-[calc(100dvh-3rem)] w-full max-w-[900px] flex-col rounded-[14px] border backdrop-blur-xl ${styles.frame}`}
+        className={`mx-auto flex w-full max-w-[1024px] flex-col rounded-xl border ${styles.frame}`}
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
@@ -258,10 +258,10 @@ export function StoreSelector() {
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => router.push("/settings/account")}
-              className={`grid size-10 cursor-pointer place-items-center rounded-full border text-xs font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35 ${
+              className={`grid size-10 cursor-pointer place-items-center rounded-full border text-xs font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35 ${
                 theme === "dark"
-                  ? "border-indigo-200/20 bg-slate-800 text-[#eceaff] hover:border-[#7c5cff]/60 hover:bg-slate-700"
-                  : "border-[#d8d2ee] bg-white text-slate-700 hover:border-[#7c5cff]/60 hover:text-[#4f2df2]"
+                  ? "border-line bg-surface text-foreground hover:border-accent/60 hover:bg-tint"
+                  : "border-line bg-white text-slate-700 hover:border-accent/60 hover:text-accent"
               }`}
               aria-label="Account Settings"
               title={displayName}
@@ -308,7 +308,7 @@ export function StoreSelector() {
                   type="button"
                   whileTap={{ scale: 0.97 }}
                   onClick={handleCreateStore}
-                  className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-[7px] bg-[#4f2df2] px-6 text-sm font-bold text-white shadow-[0_12px_24px_rgba(79,45,242,0.28)] transition hover:bg-[#4322dd] sm:flex-none"
+                  className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-[7px] bg-action px-6 text-sm font-bold text-white transition hover:bg-action-hover sm:flex-none"
                 >
                   <Plus className="size-5" aria-hidden="true" />
                   Create Store
@@ -353,7 +353,7 @@ export function StoreSelector() {
                 <button
                   type="button"
                   onClick={loadStores}
-                  className="mt-4 inline-flex h-10 items-center gap-2 rounded-[7px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd]"
+                  className="mt-4 inline-flex h-10 items-center gap-2 rounded-[7px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover"
                 >
                   <Loader2 className="size-4" aria-hidden="true" />
                   Retry
@@ -362,11 +362,10 @@ export function StoreSelector() {
             ) : null}
 
             {loadState === "ready" && visibleStores.length
-              ? visibleStores.map((store, index) => (
+              ? visibleStores.map((store) => (
                   <StoreCard
                     key={store.id}
                     store={store}
-                    index={index}
                     theme={theme}
                     onOpen={handleOpenStore}
                   />
@@ -387,7 +386,7 @@ export function StoreSelector() {
                   <button
                     type="button"
                     onClick={handleCreateStore}
-                    className="mt-5 inline-flex h-10 items-center gap-2 rounded-[7px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd]"
+                    className="mt-5 inline-flex h-10 items-center gap-2 rounded-[7px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover"
                   >
                     <Plus className="size-4" aria-hidden="true" />
                     Create Store

@@ -121,14 +121,14 @@ export function VendorOrdersWorkspace({ selectedStore, theme }: VendorOrdersWork
   const isDark = theme === "dark";
   const styles = useMemo(
     () => ({
-      panel: isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white",
-      nested: isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]",
+      panel: "border-line bg-surface",
+      nested: "border-line bg-background",
       input: isDark
-        ? "border-slate-400/15 bg-white/[0.04] text-[#f4f1ff] placeholder:text-slate-500"
-        : "border-[#ded8f3] bg-white text-slate-950 placeholder:text-slate-400",
+        ? "border-line bg-control text-foreground placeholder:text-slate-500"
+        : "border-line bg-white text-slate-950 placeholder:text-slate-500",
       muted: isDark ? "text-slate-400" : "text-slate-500",
-      border: isDark ? "border-slate-400/15" : "border-[#ded8f3]",
-      tableHead: isDark ? "bg-white/[0.04] text-slate-300" : "bg-[#f0edff] text-slate-600",
+      border: isDark ? "border-slate-400/15" : "border-line",
+      tableHead: isDark ? "bg-background text-slate-300" : "bg-background text-slate-600",
     }),
     [isDark],
   );
@@ -369,7 +369,7 @@ export function VendorOrdersWorkspace({ selectedStore, theme }: VendorOrdersWork
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <div className="flex items-center gap-3">
-              <span className="grid size-11 place-items-center rounded-[8px] bg-[#4f2df2] text-white">
+              <span className="grid size-11 place-items-center rounded-[8px] bg-action text-white">
                 <Truck className="size-5" aria-hidden="true" />
               </span>
               <div>
@@ -406,7 +406,7 @@ export function VendorOrdersWorkspace({ selectedStore, theme }: VendorOrdersWork
               role="tab"
               aria-selected={active}
               onClick={() => setTab(item.id)}
-              className={`inline-flex h-10 items-center gap-2 rounded-[8px] px-3 text-sm font-extrabold transition ${active ? "bg-[#4f2df2] text-white" : `${styles.muted} hover:bg-[#7c5cff]/10`}`}
+              className={`inline-flex h-10 items-center gap-2 rounded-[8px] px-3 text-sm font-extrabold transition ${active ? "bg-action text-white" : `${styles.muted} hover:bg-action/10`}`}
             >
               <Icon className="size-4" aria-hidden="true" />
               {item.label}
@@ -415,7 +415,7 @@ export function VendorOrdersWorkspace({ selectedStore, theme }: VendorOrdersWork
         })}
       </div>
 
-      {message ? <div className={`rounded-[8px] border p-3 text-sm font-bold text-emerald-500 ${styles.nested}`}>{message}</div> : null}
+      {message ? <div className={`rounded-[8px] border p-3 text-sm font-bold text-accent ${styles.nested}`}>{message}</div> : null}
       {error ? <div className={`rounded-[8px] border p-3 text-sm font-bold text-red-500 ${styles.nested}`}>{error}</div> : null}
 
       {tab === "orders" ? (
@@ -524,23 +524,23 @@ function OrdersPanel({
       <section className={`rounded-[8px] border p-5 ${styles.panel}`}>
         <div className="grid gap-3 md:grid-cols-[1fr_1fr_1fr_auto] md:items-end">
           <Field label="Sales lookback" styles={styles}>
-            <input type="number" min={1} max={180} value={lookbackDays} onChange={(event) => setLookbackDays(Number(event.target.value))} className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`} />
+            <input type="number" min={1} max={180} value={lookbackDays} onChange={(event) => setLookbackDays(Number(event.target.value))} className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none focus:ring-4 focus:ring-accent/20 ${styles.input}`} />
           </Field>
           <Field label="Coverage days" styles={styles}>
-            <input type="number" min={1} max={90} value={coverageDays} onChange={(event) => setCoverageDays(Number(event.target.value))} className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`} />
+            <input type="number" min={1} max={90} value={coverageDays} onChange={(event) => setCoverageDays(Number(event.target.value))} className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none focus:ring-4 focus:ring-accent/20 ${styles.input}`} />
           </Field>
           <Field label="Show status" styles={styles}>
-            <select value={orderStatus} onChange={(event) => setOrderStatus(event.target.value as VendorOrderStatus | "ALL")} className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`}>
+            <select value={orderStatus} onChange={(event) => setOrderStatus(event.target.value as VendorOrderStatus | "ALL")} className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none focus:ring-4 focus:ring-accent/20 ${styles.input}`}>
               {ORDER_STATUSES.map((status) => <option key={status} value={status}>{status === "ALL" ? "All orders" : statusLabel(status)}</option>)}
             </select>
           </Field>
-          <button type="button" onClick={onGenerate} disabled={isSaving === "generate"} className="inline-flex h-11 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-extrabold text-white transition hover:bg-[#4322dd] disabled:cursor-not-allowed disabled:opacity-60">
+          <button type="button" onClick={onGenerate} disabled={isSaving === "generate"} className="inline-flex h-11 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-extrabold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60">
             {isSaving === "generate" ? <LoaderCircle className="size-4 animate-spin" /> : <PackageCheck className="size-4" />}
             Generate
           </button>
         </div>
         <label className={`mt-3 inline-flex items-center gap-2 rounded-[8px] border px-3 py-2 text-sm font-bold ${styles.nested}`}>
-          <input type="checkbox" checked={onlyBelowMin} onChange={(event) => setOnlyBelowMin(event.target.checked)} className="size-4 accent-[#4f2df2]" />
+          <input type="checkbox" checked={onlyBelowMin} onChange={(event) => setOnlyBelowMin(event.target.checked)} className="size-4 accent-accent" />
           Only products at or below minimum inventory
         </label>
       </section>
@@ -554,7 +554,7 @@ function OrdersPanel({
             <p className={`mt-1 text-sm font-semibold ${styles.muted}`}>Add vendor pricing, then generate suggested replenishment orders.</p>
           </div>
         ) : (
-          <div className="divide-y divide-[#ded8f3] dark:divide-slate-400/15">
+          <div className="divide-y divide-line">
             {orders.map((order) => {
               const canEdit = order.status === "DRAFT" || order.status === "READY";
               const canReceive = order.status === "SENT" || order.status === "PARTIALLY_RECEIVED";
@@ -571,7 +571,7 @@ function OrdersPanel({
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      {canEdit ? <button type="button" onClick={() => onSaveOrder(order)} disabled={isSaving === `order-${order.id}`} className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#4f2df2] px-3 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-60"><CheckCircle2 className="size-4" />Save</button> : null}
+                      {canEdit ? <button type="button" onClick={() => onSaveOrder(order)} disabled={isSaving === `order-${order.id}`} className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-action px-3 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-60"><CheckCircle2 className="size-4" />Save</button> : null}
                       {order.status === "DRAFT" ? <button type="button" onClick={() => onStatus(order, "READY")} className={`h-10 rounded-[8px] border px-3 text-sm font-extrabold ${styles.input}`}>Mark Ready</button> : null}
                       {order.status === "READY" ? <button type="button" onClick={() => onStatus(order, "DRAFT")} className={`h-10 rounded-[8px] border px-3 text-sm font-extrabold ${styles.input}`}>Back to Draft</button> : null}
                       {order.status === "DRAFT" || order.status === "READY" ? <button type="button" onClick={() => onSend(order)} disabled={isSaving === `send-${order.id}`} className={`inline-flex h-10 items-center gap-2 rounded-[8px] border px-3 text-sm font-extrabold ${styles.input}`}><Send className="size-4" />Send</button> : null}
@@ -741,16 +741,16 @@ function VendorPricingPanel({
             <input type="number" min={0} value={vendorForm.leadTimeDays} onChange={(event) => setVendorForm((current) => ({ ...current, leadTimeDays: event.target.value }))} className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none ${styles.input}`} />
           </Field>
           <label className={`inline-flex h-11 items-center gap-2 rounded-[8px] border px-3 text-sm font-bold ${styles.input}`}>
-            <input type="checkbox" checked={vendorForm.isPreferred} onChange={(event) => setVendorForm((current) => ({ ...current, isPreferred: event.target.checked }))} className="size-4 accent-[#4f2df2]" />
+            <input type="checkbox" checked={vendorForm.isPreferred} onChange={(event) => setVendorForm((current) => ({ ...current, isPreferred: event.target.checked }))} className="size-4 accent-accent" />
             Preferred vendor
           </label>
           <label className={`inline-flex h-11 items-center gap-2 rounded-[8px] border px-3 text-sm font-bold ${styles.input}`}>
-            <input type="checkbox" checked={vendorForm.isActive} onChange={(event) => setVendorForm((current) => ({ ...current, isActive: event.target.checked }))} className="size-4 accent-[#4f2df2]" />
+            <input type="checkbox" checked={vendorForm.isActive} onChange={(event) => setVendorForm((current) => ({ ...current, isActive: event.target.checked }))} className="size-4 accent-accent" />
             Active
           </label>
           <div className="flex gap-2 lg:col-span-2 lg:justify-end">
             <button type="button" onClick={onCancel} className={`h-11 rounded-[8px] border px-4 text-sm font-extrabold ${styles.input}`}>Reset</button>
-            <button type="button" onClick={onSubmit} disabled={!canSaveVendor || isSaving === "vendor"} className="inline-flex h-11 items-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-60">
+            <button type="button" onClick={onSubmit} disabled={!canSaveVendor || isSaving === "vendor"} className="inline-flex h-11 items-center gap-2 rounded-[8px] bg-action px-4 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-60">
               {isSaving === "vendor" ? <LoaderCircle className="size-4 animate-spin" /> : <Plus className="size-4" />}
               {editingVendorId ? "Save Pricing" : "Add Pricing"}
             </button>
@@ -786,7 +786,7 @@ function VendorPricingPanel({
                     <td className="px-3 py-3 text-right font-semibold">{item.unitsPerCase}</td>
                     <td className="px-3 py-3 text-right font-semibold">{money(item.caseCost)}</td>
                     <td className="px-3 py-3 text-right font-semibold">{money(unitCost)}</td>
-                    <td className="px-3 py-3"><span className={`rounded-[6px] px-2 py-1 text-xs font-extrabold ${item.isActive ? "bg-emerald-500/15 text-emerald-500" : "bg-slate-500/15 text-slate-500"}`}>{item.isActive ? "Active" : "Inactive"}</span></td>
+                    <td className="px-3 py-3"><span className={`rounded-[6px] px-2 py-1 text-xs font-extrabold ${item.isActive ? "bg-emerald-500/15 text-accent" : "bg-slate-500/15 text-slate-500"}`}>{item.isActive ? "Active" : "Inactive"}</span></td>
                     <td className="px-3 py-3">
                       <div className="flex gap-2">
                         <button type="button" onClick={() => onEdit(item)} className={`h-9 rounded-[8px] border px-3 text-xs font-extrabold ${styles.input}`}>Edit</button>
@@ -818,13 +818,13 @@ function statusClass(status: VendorOrderStatus) {
     case "DRAFT":
       return "bg-slate-500/15 text-slate-500";
     case "READY":
-      return "bg-[#4f2df2]/15 text-[#4f2df2]";
+      return "bg-action/15 text-accent";
     case "SENT":
       return "bg-sky-500/15 text-sky-500";
     case "PARTIALLY_RECEIVED":
-      return "bg-amber-500/15 text-amber-500";
+      return "bg-amber-500/15 text-caution";
     case "RECEIVED":
-      return "bg-emerald-500/15 text-emerald-500";
+      return "bg-emerald-500/15 text-accent";
     case "CANCELLED":
       return "bg-red-500/15 text-red-500";
     default:

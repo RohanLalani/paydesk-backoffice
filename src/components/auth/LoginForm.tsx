@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
   Building2,
@@ -25,7 +25,6 @@ import { applyThemeToDocument, getStoredTheme, type PayDeskTheme } from "@/src/l
 
 type LoginThemeStyles = {
   screen: string;
-  glow: string;
   card: string;
   logoShadow: string;
   title: string;
@@ -45,46 +44,42 @@ type LoginThemeStyles = {
 const themeStyles: Record<PayDeskTheme, LoginThemeStyles> = {
   light: {
     screen:
-      "bg-[radial-gradient(circle_at_50%_42%,rgba(124,92,255,0.09)_0%,rgba(124,92,255,0.04)_34%,rgba(255,255,255,0)_58%),linear-gradient(180deg,#ffffff_0%,#fbfaff_48%,#f4f1ff_100%)]",
-    glow:
-      "bg-[radial-gradient(circle,rgba(124,92,255,0.2)_0%,rgba(99,102,241,0.09)_42%,rgba(255,255,255,0)_72%)]",
-    card: "border border-slate-200/70 bg-white shadow-[0_28px_80px_rgba(15,23,42,0.11)]",
+      "bg-background",
+    card: "border border-slate-200/70 bg-white shadow-lg",
     logoShadow: "drop-shadow-[0_14px_26px_rgba(79,70,229,0.16)]",
     title: "text-slate-950",
     subtitle: "text-slate-500",
     label: "text-slate-600",
     input:
-      "border-slate-200 bg-white text-slate-950 placeholder:text-slate-400 focus:border-[#7c5cff] focus:ring-[#7c5cff]/20",
+      "border-slate-200 bg-white text-slate-950 placeholder:text-slate-500 focus:border-accent focus:ring-accent/20",
     icon: "text-slate-400",
     checkbox: "border-slate-300 bg-white",
-    checkboxChecked: "border-[#4f2df2] bg-[#4f2df2]",
-    checkboxFocus: "peer-focus-visible:ring-[#7c5cff]/35",
-    helper: "text-slate-400",
+    checkboxChecked: "border-accent bg-action",
+    checkboxFocus: "peer-focus-visible:ring-accent/35",
+    helper: "text-slate-600",
     footer: "text-slate-500",
-    footerLink: "text-slate-500 hover:text-[#4f2df2]",
+    footerLink: "text-slate-500 hover:text-accent",
     error: "border-red-200 bg-red-50 text-red-700",
   },
   dark: {
     screen:
-      "bg-[radial-gradient(circle_at_50%_42%,rgba(124,92,255,0.12)_0%,rgba(37,99,235,0.055)_36%,rgba(2,6,23,0)_58%),linear-gradient(180deg,#020617_0%,#030817_48%,#071126_100%)]",
-    glow:
-      "bg-[radial-gradient(circle,rgba(124,92,255,0.18)_0%,rgba(59,130,246,0.08)_42%,rgba(2,6,23,0)_72%)]",
-    card: "border border-indigo-200/10 bg-[#070d22]/82 shadow-[0_28px_90px_rgba(0,0,0,0.36)] backdrop-blur-xl",
-    logoShadow: "drop-shadow-[0_14px_30px_rgba(124,92,255,0.24)]",
-    title: "text-[#eceaff]",
+      "bg-background",
+    card: "border border-line bg-raised shadow-lg",
+    logoShadow: "drop-shadow-[0_14px_30px_rgba(0,105,88,0.24)]",
+    title: "text-foreground",
     subtitle: "text-slate-400",
     label: "text-slate-400",
     input:
-      "border-indigo-200/10 bg-[#050a19] text-[#f3f1ff] placeholder:text-slate-600 focus:border-[#7c5cff] focus:ring-[#7c5cff]/20",
+      "border-line bg-night text-foreground placeholder:text-slate-500 focus:border-accent focus:ring-accent/20",
     icon: "text-slate-500",
     checkbox:
-      "border-indigo-200/20 bg-[#050a19]",
+      "border-line bg-night",
     checkboxChecked:
-      "border-[#4f2df2] bg-[#4f2df2] shadow-[0_0_16px_rgba(124,92,255,0.28)]",
-    checkboxFocus: "peer-focus-visible:ring-[#9b8cff]/35",
-    helper: "text-slate-500",
+      "border-accent bg-action shadow-[0_0_16px_rgba(0,105,88,0.28)]",
+    checkboxFocus: "peer-focus-visible:ring-accent/35",
+    helper: "text-slate-300",
     footer: "text-slate-400",
-    footerLink: "text-slate-500 hover:text-[#b7a9ff]",
+    footerLink: "text-slate-500 hover:text-accent",
     error: "border-red-400/20 bg-red-950/30 text-red-200",
   },
 };
@@ -109,7 +104,7 @@ export function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const styles = useMemo(() => themeStyles[theme], [theme]);
+  const styles = themeStyles[theme];
 
   useEffect(() => {
     queueMicrotask(() => {
@@ -155,46 +150,35 @@ export function LoginForm() {
       className={`relative flex min-h-dvh w-full items-center justify-center overflow-hidden px-5 py-8 ${styles.screen}`}
       data-paydesk-theme={theme}
     >
-      <div
-        aria-hidden="true"
-        className={`absolute left-1/2 top-1/2 h-[min(94vw,680px)] w-[min(94vw,680px)] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl ${styles.glow}`}
-      />
-
-      <motion.section
-        className="relative z-10 w-full max-w-[420px]"
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
+      <section
+        className="relative z-10 w-full max-w-[452px]"
         aria-labelledby="login-title"
       >
-        <div className={`rounded-[18px] px-8 py-9 sm:px-10 ${styles.card}`}>
-          <div className="flex flex-col items-center text-center">
+        <div className={`rounded-xl px-6 py-6 sm:px-9 ${styles.card}`}>
+          <div className="flex flex-wrap items-center gap-3">
             <Image
               src="/paydesk-logo-transparent.png"
               alt="PayDesk"
               width={120}
               height={120}
               priority
-              className={`h-auto w-16 ${styles.logoShadow}`}
+              className={`h-auto w-10 ${styles.logoShadow}`}
             />
             <h1
               id="login-title"
-              className={`mt-8 text-[2rem] font-semibold leading-tight tracking-normal ${styles.title}`}
+              className={`text-2xl font-semibold leading-tight tracking-normal ${styles.title}`}
             >
               Back Office Login
             </h1>
-            <p className={`mt-4 max-w-[310px] text-base font-medium leading-7 ${styles.subtitle}`}>
+            <p className={`text-sm leading-5 ${styles.subtitle}`}>
               Manage your stores, products, inventory, employees, permissions,
               and reports.
             </p>
           </div>
 
-          <motion.form
-            className="mt-9 space-y-5"
+          <form
+            className="mt-5 space-y-4"
             onSubmit={handleSubmit}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.12, ease: "easeOut" }}
           >
             <div>
               <label className={`text-sm font-semibold ${styles.label}`}>
@@ -211,12 +195,13 @@ export function LoginForm() {
                 aria-hidden="true"
               />
               <input
+                aria-label="Email address"
                 type="email"
                 autoComplete="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="Email address"
-                className={`h-14 w-full rounded-[8px] border pl-12 pr-4 text-base font-medium outline-none transition focus:ring-4 ${styles.input}`}
+                className={`h-11 w-full rounded-[8px] border pl-12 pr-4 text-base font-medium outline-none transition focus:ring-4 ${styles.input}`}
               />
             </label>
 
@@ -226,12 +211,13 @@ export function LoginForm() {
                 aria-hidden="true"
               />
               <input
+                aria-label="Password"
                 type={showPassword ? "text" : "password"}
                 autoComplete="current-password"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 placeholder="Password"
-                className={`h-14 w-full rounded-[8px] border px-12 text-base font-medium outline-none transition focus:ring-4 ${styles.input}`}
+                className={`h-11 w-full rounded-[8px] border px-12 text-base font-medium outline-none transition focus:ring-4 ${styles.input}`}
               />
               <button
                 type="button"
@@ -269,7 +255,6 @@ export function LoginForm() {
                       opacity: remember ? 1 : 0,
                       scale: remember ? 1 : 0.72,
                     }}
-                    transition={{ duration: 0.18, ease: "easeOut" }}
                   >
                     <Check className="size-3.5 text-white" strokeWidth={3} />
                   </motion.span>
@@ -277,15 +262,15 @@ export function LoginForm() {
                 Remember device
               </label>
               <a
-                href="#"
-                className="text-sm font-semibold text-[#6d5dfc] transition hover:text-[#4f2df2]"
+                aria-disabled="true"
+                className="text-sm text-[var(--secondary)]"
               >
                 Forgot password?
               </a>
             </div>
 
             {error ? (
-              <div className={`rounded-[8px] border px-4 py-3 text-sm font-medium ${styles.error}`}>
+              <div role="alert" className={`rounded-[8px] border px-4 py-3 text-sm font-medium ${styles.error}`}>
                 {error}
               </div>
             ) : null}
@@ -293,39 +278,39 @@ export function LoginForm() {
             <button
               type="submit"
               disabled={isLoading}
-              className="flex h-13 w-full items-center justify-center gap-2 rounded-[7px] bg-[#4f2df2] px-4 text-sm font-bold uppercase tracking-[0.08em] text-white shadow-[0_12px_24px_rgba(79,45,242,0.32)] transition hover:bg-[#4322dd] disabled:cursor-not-allowed disabled:opacity-70"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-[7px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-70"
             >
               {isLoading ? <Loader2 className="size-4 animate-spin" /> : null}
               {isLoading ? "Signing In" : "Sign In"}
             </button>
 
-            <p className={`text-center text-sm font-semibold italic leading-6 ${styles.helper}`}>
+            <p className={`text-center text-sm font-semibold leading-5 ${styles.helper}`}>
               Your dashboard will adjust based on your permissions.
             </p>
-          </motion.form>
+          </form>
         </div>
 
-        <div className={`mt-8 text-center ${styles.footer}`}>
+        <div className={`mt-5 text-center ${styles.footer}`}>
           <p className="flex items-center justify-center gap-2 text-sm font-semibold">
             <Building2 className="size-4" aria-hidden="true" />
             Cashier access is available in the PayDesk POS app.
           </p>
-          <nav className="mt-7 flex items-center justify-center gap-8 text-xs font-semibold">
-            <a className={styles.footerLink} href="#">
+          <nav className="mt-4 flex items-center justify-center gap-8 text-xs font-semibold">
+            <a className={styles.footerLink} aria-disabled="true">
               Privacy Policy
             </a>
-            <a className={styles.footerLink} href="#">
+            <a className={styles.footerLink} aria-disabled="true">
               Terms
             </a>
-            <a className={styles.footerLink} href="#">
+            <a className={styles.footerLink} aria-disabled="true">
               Help Center
             </a>
           </nav>
-          <p className="mt-6 text-xs font-semibold">
+          <p className="mt-3 text-xs font-semibold">
             © 2026 PayDesk. All rights reserved.
           </p>
         </div>
-      </motion.section>
+      </section>
     </main>
   );
 }

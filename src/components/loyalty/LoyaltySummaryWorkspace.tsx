@@ -28,11 +28,10 @@ export function LoyaltySummaryWorkspace() {
 
 function LoyaltySummaryContent({ capabilities, selectedStore, theme }: BackOfficeShellContext) {
   const isDark = theme === "dark";
-  const panel = isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white";
-  const nested = isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]";
+  const panel = "border-line bg-surface";
   const muted = isDark ? "text-slate-400" : "text-slate-500";
-  const border = isDark ? "border-slate-400/15" : "border-[#ded8f3]";
-  const hover = isDark ? "hover:bg-white/[0.04]" : "hover:bg-[#fbfaff]";
+  const border = isDark ? "border-slate-400/15" : "border-line";
+  const hover = isDark ? "hover:bg-white/[0.04]" : "hover:bg-background";
   const [programs, setPrograms] = useState<LoyaltyPointsProgramList | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -67,12 +66,12 @@ function LoyaltySummaryContent({ capabilities, selectedStore, theme }: BackOffic
         <p className={`mt-2 max-w-[720px] text-sm font-semibold leading-6 ${muted}`}>
           Manage customer loyalty tools and rewards for this store.
         </p>
-        <div className={`mt-8 rounded-[8px] border p-5 ${nested}`}>
+        <div className="mt-5 border-t border-line pt-5">
           <h2 className="text-base font-bold tracking-normal">Feature unavailable</h2>
           <p className={`mt-2 text-sm font-semibold leading-6 ${muted}`}>
             Loyalty is a paid service and is not active for the selected store.
           </p>
-          <a href="/settings/store/services" className="mt-4 inline-flex h-10 items-center rounded-[7px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35">
+          <a href="/settings/store/services" className="mt-4 inline-flex h-10 items-center rounded-[7px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35">
             Manage services
           </a>
         </div>
@@ -101,7 +100,7 @@ function LoyaltySummaryContent({ capabilities, selectedStore, theme }: BackOffic
         ) : error ? (
           <div className="p-5">
             <p className="text-sm font-bold text-red-500">Unable to load loyalty programs.</p>
-            <button type="button" onClick={() => void loadPrograms()} className="mt-3 h-10 rounded-[7px] bg-[#4f2df2] px-4 text-sm font-bold text-white">
+            <button type="button" onClick={() => void loadPrograms()} className="mt-3 h-10 rounded-[7px] bg-action px-4 text-sm font-bold text-white">
               Retry
             </button>
           </div>

@@ -15,7 +15,7 @@ export default function NewProductPage() {
         const isDark = theme === "dark";
 
         return (
-          <section className={`rounded-[8px] border p-6 ${isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white"}`}>
+          <section className="rounded-[8px] border p-6 border-line bg-surface">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <h1 className="text-2xl font-bold tracking-normal">New Product</h1>
@@ -23,7 +23,7 @@ export default function NewProductPage() {
                   Create product records from the Products workspace.
                 </p>
               </div>
-              <span className="grid size-11 shrink-0 place-items-center rounded-[8px] bg-[#4f2df2] text-white shadow-[0_12px_24px_rgba(79,45,242,0.22)]">
+              <span className="grid size-11 shrink-0 place-items-center rounded-[8px] bg-action text-white">
                 <PackagePlus className="size-5" aria-hidden="true" />
               </span>
             </div>

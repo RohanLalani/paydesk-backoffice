@@ -1,4 +1,5 @@
 "use client";
+import { formatUSD } from "@/src/lib/currency";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -102,15 +103,15 @@ function classesFor(theme: "light" | "dark"): ThemeClasses {
   const isDark = theme === "dark";
   return {
     isDark,
-    panel: isDark ? "border-slate-400/15 bg-[#0f172a]" : "border-[#ded8f3] bg-white",
-    nested: isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-[#ded8f3] bg-[#fbfaff]",
-    border: isDark ? "border-slate-400/15" : "border-[#ded8f3]",
+    panel: "border-line bg-surface",
+    nested: "border-line bg-background",
+    border: isDark ? "border-slate-400/15" : "border-line",
     muted: isDark ? "text-slate-400" : "text-slate-500",
     input: isDark
-      ? "border-slate-400/15 bg-white/[0.04] text-white placeholder:text-slate-500"
-      : "border-[#ded8f3] bg-white text-slate-950 placeholder:text-slate-400",
-    hover: isDark ? "hover:bg-white/[0.04]" : "hover:bg-[#fbfaff]",
-    selected: isDark ? "bg-[#261b62]/45" : "bg-[#f0edff]",
+      ? "border-line bg-control text-white placeholder:text-slate-500"
+      : "border-line bg-white text-slate-950 placeholder:text-slate-500",
+    hover: isDark ? "hover:bg-white/[0.04]" : "hover:bg-background",
+    selected: "bg-tint",
   };
 }
 
@@ -118,7 +119,7 @@ function formatCurrency(value: string | null | undefined) {
   if (!value) return EMPTY;
   const amount = Number(value);
   if (!Number.isFinite(amount)) return EMPTY;
-  return new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" }).format(amount);
+  return formatUSD(amount);
 }
 
 function formatPercent(value: string | null | undefined) {
@@ -325,7 +326,7 @@ function PurchasesWorkspaceContent({ theme, selectedStore, account }: BackOffice
           {canCreate ? (
             <Link
               href="/inventory/purchases/new"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/35"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35"
             >
               <FilePlus2 className="size-4" aria-hidden="true" />
               Add New Purchase
@@ -343,7 +344,7 @@ function PurchasesWorkspaceContent({ theme, selectedStore, account }: BackOffice
               <input
                 value={filters.search}
                 onChange={(event) => updateFilter("search", event.target.value)}
-                className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`}
+                className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-accent/20 ${styles.input}`}
                 placeholder="Invoice, payee, purchase #, notes"
               />
             </span>
@@ -405,7 +406,7 @@ function PurchasesWorkspaceContent({ theme, selectedStore, account }: BackOffice
                 updateFilter("dateFrom", event.target.value);
                 updateFilter("datePreset", "custom");
               }}
-              className={`mt-2 h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`}
+              className={`mt-2 h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-accent/20 ${styles.input}`}
             />
           </label>
           <label className="text-sm font-bold">
@@ -417,14 +418,14 @@ function PurchasesWorkspaceContent({ theme, selectedStore, account }: BackOffice
                 updateFilter("dateTo", event.target.value);
                 updateFilter("datePreset", "custom");
               }}
-              className={`mt-2 h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`}
+              className={`mt-2 h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-accent/20 ${styles.input}`}
             />
           </label>
           <div className="flex items-end">
             <button
               type="button"
               onClick={() => void loadPurchases()}
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[8px] bg-[#4f2df2] px-4 text-sm font-bold text-white transition hover:bg-[#4322dd]"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[8px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover"
             >
               <RefreshCcw className="size-4" aria-hidden="true" />
               Refresh
@@ -443,7 +444,7 @@ function PurchasesWorkspaceContent({ theme, selectedStore, account }: BackOffice
             <button
               type="button"
               onClick={() => void loadPurchases()}
-              className="mt-5 h-11 rounded-[8px] bg-[#4f2df2] px-5 text-sm font-extrabold text-white"
+              className="mt-5 h-11 rounded-[8px] bg-action px-5 text-sm font-extrabold text-white"
             >
               Retry
             </button>
@@ -488,7 +489,7 @@ function PurchasesWorkspaceContent({ theme, selectedStore, account }: BackOffice
                           openPurchase(purchase.id);
                         }
                       }}
-                      className={`cursor-pointer border-b outline-none transition focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#7c5cff] ${styles.border} ${styles.hover} ${selected ? styles.selected : ""}`}
+                      className={`cursor-pointer border-b outline-none transition focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ${styles.border} ${styles.hover} ${selected ? styles.selected : ""}`}
                     >
                       <td className="px-4 py-3 font-semibold">{formatDate(purchase.purchaseDate)}</td>
                       <td className="px-4 py-3 font-semibold">{purchase.payee.name}</td>
@@ -587,7 +588,7 @@ function SortableHeader({
 }) {
   return (
     <th aria-sort={activeSort === sortKey ? (order === "asc" ? "ascending" : "descending") : "none"} className={`px-4 py-3 ${align === "right" ? "text-right" : ""}`}>
-      <button type="button" onClick={() => onToggle(sortKey)} className={`inline-flex items-center gap-2 rounded-[4px] ${align === "right" ? "ml-auto" : ""} focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#7c5cff]/25`}>
+      <button type="button" onClick={() => onToggle(sortKey)} className={`inline-flex items-center gap-2 rounded-[4px] ${align === "right" ? "ml-auto" : ""} focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/25`}>
         {label}
         {activeSort === sortKey ? (order === "asc" ? <ArrowUp className="size-3" aria-hidden="true" /> : <ArrowDown className="size-3" aria-hidden="true" />) : null}
       </button>
@@ -611,7 +612,7 @@ function Select({
   return (
     <label className="text-sm font-bold">
       {label}
-      <select value={value} onChange={(event) => onChange(event.target.value)} className={`mt-2 h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-[#7c5cff]/20 ${styles.input}`}>
+      <select value={value} onChange={(event) => onChange(event.target.value)} className={`mt-2 h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:ring-4 focus:ring-accent/20 ${styles.input}`}>
         {options.map(([optionValue, optionLabel]) => <option key={`${label}-${optionValue}`} value={optionValue}>{optionLabel}</option>)}
       </select>
     </label>

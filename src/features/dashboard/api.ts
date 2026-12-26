@@ -163,9 +163,10 @@ export function formatDashboardCurrency(value: number) {
   return currencyFormatter.format(numberValue(value));
 }
 
-export async function fetchDashboardOverview(storeId: string, range: DashboardRange) {
+export async function fetchDashboardOverview(storeId: string, range: DashboardRange, signal?: AbortSignal) {
   const summary = await apiClient<DashboardSummary>(
     `/dashboard/store/${encodeURIComponent(storeId)}/summary?range=${range}`,
+    { signal },
   );
 
   return normalizeSummary(summary);

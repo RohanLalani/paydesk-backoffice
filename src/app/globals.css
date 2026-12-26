@@ -1,72 +1,109 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --font-paydesk-sans: Arial, Helvetica, sans-serif;
-  --font-paydesk-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-}
-
-:root[data-paydesk-theme="dark"],
-:root[data-theme="dark"] {
-  --background: #020617;
-  --foreground: #f4f1ff;
-  --paydesk-select-dark-bg: #111827;
-  --paydesk-select-dark-border: #1e293b;
-  --paydesk-select-dark-text: #ffffff;
-  --paydesk-select-dark-selected-bg: #4f2df2;
-  color-scheme: dark;
+@theme {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: Consolas, monospace;
+  --color-caution: #874307;
+  --color-danger: #ac1839;
+  --color-action: #006958;
+  --color-action-hover: #005244;
+  --color-night: #101a20;
+  --color-raised: #19262e;
+  --color-rail: #112a30;
+  --color-slate-500: #586b7c;
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 650;
+  --font-weight-black: 700;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-paydesk-sans);
-  --font-mono: var(--font-paydesk-mono);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-control: var(--control);
+  --color-tint: var(--tint);
 }
 
-* {
-  box-sizing: border-box;
+:root {
+  --background: #f4f7f7;
+  --foreground: #13282e;
+  --surface: white;
+  --control: white;
+  --accent: #006958;
+  --line: #d6dfe0;
+  --tint: #def3ee;
+  --secondary: #50616a;
+  --field: #879a9f;
 }
 
-html,
-body {
-  min-height: 100%;
-}
-
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-:root[data-paydesk-theme="dark"] select,
-:root[data-theme="dark"] select,
-[data-paydesk-theme="dark"] select,
-[data-theme="dark"] select {
-  background-color: var(--paydesk-select-dark-bg);
-  color: var(--paydesk-select-dark-text);
-  border-color: var(--paydesk-select-dark-border);
+:is([data-paydesk-theme="dark"], [data-theme="dark"]) {
   color-scheme: dark;
+  --color-caution: #ffd185;
+  --color-danger: #ff9cb1;
+  --background: var(--color-night);
+  --foreground: #f0f6f7;
+  --surface: var(--color-raised);
+  --control: var(--color-night);
+  --accent: #74dfc5;
+  --line: #35464f;
+  --tint: #183e3c;
+  --secondary: #b0c1c8;
+  --field: #647c85;
+  --color-slate-500: #99aebe;
 }
 
-:root[data-paydesk-theme="dark"] select option,
-:root[data-paydesk-theme="dark"] select optgroup,
-:root[data-theme="dark"] select option,
-:root[data-theme="dark"] select optgroup,
-[data-paydesk-theme="dark"] select option,
-[data-paydesk-theme="dark"] select optgroup,
-[data-theme="dark"] select option,
-[data-theme="dark"] select optgroup {
-  background-color: var(--paydesk-select-dark-bg);
-  color: var(--paydesk-select-dark-text);
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-variant-numeric: tabular-nums;
+    text-underline-offset: .2em;
+  }
+  * { scrollbar-color: var(--field) transparent; scrollbar-width: thin; }
+  ::selection { color: white; background: var(--color-action); }
+  button:enabled, select:enabled, summary { cursor: pointer; }
+  input, textarea { caret-color: var(--accent); accent-color: var(--color-action); }
+  option, optgroup { background: var(--surface); color: var(--foreground); }
+  button, input, select, textarea { transition-duration: 120ms; }
+  :disabled { cursor: not-allowed; }
+  table { font-size: .875rem; }
+  th { text-align: start; }
 }
 
-:root[data-paydesk-theme="dark"] select option:checked,
-:root[data-theme="dark"] select option:checked,
-[data-paydesk-theme="dark"] select option:checked,
-[data-theme="dark"] select option:checked {
-  background-color: var(--paydesk-select-dark-selected-bg);
-  color: var(--paydesk-select-dark-text);
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+:where(input, select, textarea):is(.border-line, .border-slate-200, [class*="border-slate-400/"]):where(:not(:focus, :disabled, [aria-invalid="true"])) {
+  border-color: var(--field);
+}
+:where(input, select, textarea):focus-visible { outline-offset: 0; }
+:where([role="main"], main) :is(h1,h2,h3) { letter-spacing: -.022em; text-wrap: balance; }
+:where([role="main"], main) h1 { font-size: 1.55rem; line-height: 1.25; }
+:where([role="main"], main) h2 { font-size: 1.0625rem; line-height: 1.4; }
+:where([role="main"], main) table thead th {
+  background-color: var(--background);
+  color: var(--secondary);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .015em;
+  text-transform: none;
+}
+tbody tr:is(:hover,:focus-within) > td { background-color: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+.primary-nav { background: var(--color-rail); color: white; --accent: #74dfc5; }
+.primary-nav nav a { color: #c4d6da; }
+.primary-nav nav a:hover { background: #213f46; color: white; }
+.primary-nav nav a[aria-current] { background: #24504f; color: #99f5db; }
+.primary-nav nav a[aria-current] svg { stroke-width: 2.4; }
+.primary-nav > div > button { background: #1b373e; color: #edf6f6; border-color: #39545a; }
+.primary-nav > div > button:hover { background: #27464d; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
