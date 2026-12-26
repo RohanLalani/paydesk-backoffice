@@ -53,12 +53,12 @@ function classesFor(theme: "light" | "dark"): ThemeClasses {
   const isDark = theme === "dark";
   return {
     isDark,
-    panel: isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white",
-    nested: isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background",
+    panel: "border-line bg-surface",
+    nested: "border-line bg-background",
     border: isDark ? "border-slate-400/15" : "border-line",
     muted: isDark ? "text-slate-400" : "text-slate-500",
     input: isDark
-      ? "border-slate-400/15 bg-white/[0.04] text-white"
+      ? "border-line bg-control text-white"
       : "border-line bg-white text-slate-950",
     row: isDark ? "hover:bg-white/[0.03]" : "hover:bg-background",
   };

@@ -285,7 +285,7 @@ function MobileNavigationDrawer({
                     {categoryItems.length ? (
                       categoryItems.map((item) => renderPrimaryLink(item))
                     ) : (
-                      <p className={`rounded-[8px] px-3 py-3 text-xs font-semibold leading-5 ${isDark ? "bg-white/[0.04] text-slate-400" : "bg-background text-slate-500"}`}>
+                      <p className="rounded-[8px] px-3 py-3 text-xs font-semibold leading-5 bg-background text-slate-500">
                         {category.empty}
                       </p>
                     )}
@@ -363,11 +363,11 @@ export function BackOfficeShell({
       screen: isDark
         ? "bg-night text-foreground"
         : "bg-background text-slate-950",
-      main: isDark ? "bg-night" : "bg-background",
-      header: isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white",
+      main: "bg-background",
+      header: "border-line bg-surface",
       muted: isDark ? "text-slate-400" : "text-slate-500",
       control: isDark
-        ? "border-slate-400/15 bg-white/[0.04] text-slate-300 hover:border-accent/60"
+        ? "border-line bg-surface text-slate-300 hover:border-accent/60"
         : "border-line bg-white text-slate-600 hover:border-accent/60 hover:text-accent",
     };
   }, [theme]);

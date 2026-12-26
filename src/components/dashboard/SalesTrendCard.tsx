@@ -45,9 +45,7 @@ export function SalesTrendCard({ data, theme, rangeLabel, onRangeChange }: Sales
 
   return (
     <motion.section
-      className={`min-w-0 rounded-[8px] border p-4 sm:p-5 ${
-        isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white"
-      }`}
+      className="min-w-0 rounded-[8px] border p-4 sm:p-5 border-line bg-surface"
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.42, delay: 0.12, ease: "easeOut" }}
@@ -68,7 +66,7 @@ export function SalesTrendCard({ data, theme, rangeLabel, onRangeChange }: Sales
                 onChange={(event) => onRangeChange(event.target.value as "today" | "week" | "month")}
                 selectClassName={`h-8 w-full max-w-full appearance-none rounded-[6px] px-3 pr-8 text-xs font-bold ${
                   isDark
-                    ? "border-slate-400/15 bg-white/[0.03] text-slate-300 hover:border-accent/60"
+                    ? "border-line bg-control text-slate-300 hover:border-accent/60"
                     : "border-line bg-white text-slate-600 hover:border-accent/60"
                 }`}
               >

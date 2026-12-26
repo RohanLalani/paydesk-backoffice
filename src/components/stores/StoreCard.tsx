@@ -24,7 +24,7 @@ const statusStyles: Record<
   active: {
     light: "bg-[#D1FAE5] text-[#047857]",
     dark: "bg-[rgba(16,185,129,0.16)] text-[#A7F3D0]",
-    dot: "bg-[#10B981] dark:bg-[#34D399]",
+    dot: "bg-[#10B981]",
   },
   inactive: {
     light: "bg-gray-200 text-gray-700",
@@ -120,7 +120,7 @@ export function StoreCard({ store, theme, onOpen }: StoreCardProps) {
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-3">
             <h2
-              className={`text-xl font-bold leading-6 tracking-normal text-accent`}
+              className="text-xl font-bold leading-6 tracking-normal text-accent"
             >
               {store.name}
             </h2>
@@ -193,11 +193,7 @@ export function StoreCard({ store, theme, onOpen }: StoreCardProps) {
               type="button"
               whileTap={{ scale: 0.97 }}
               onClick={() => onOpen(store)}
-              className={`inline-flex h-10 min-w-[136px] items-center justify-center gap-2 rounded-[6px] border px-4 text-sm font-semibold transition ${
-                isDark
-                  ? "bg-white/[0.04] hover:bg-white/[0.08] group-hover:brightness-110"
-                  : "bg-white/70 hover:bg-white group-hover:brightness-105"
-              }`}
+              className="inline-flex h-10 min-w-[136px] items-center justify-center gap-2 rounded-[6px] border px-4 text-sm font-semibold transition bg-surface hover:bg-tint"
               style={{
                 borderColor: `${typeConfig.accentColor}55`,
                 color: isDark ? "#f8fafc" : typeConfig.accentColor,

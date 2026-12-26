@@ -18,7 +18,7 @@ const roles: Array<{ label: string; value: AuthRole }> = [
 
 const themeStyles = {
   light: {
-    container: "border-line bg-slate-100/80 shadow-inner shadow-slate-950/[0.03]",
+    container: "border-line bg-background shadow-inner shadow-slate-950/[0.03]",
     hover: "hover:bg-white/70",
     activeIndicator:
       "bg-action",

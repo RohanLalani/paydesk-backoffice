@@ -50,7 +50,7 @@ function StoreBillingContent({ selectedStore, theme }: BackOfficeShellContext) {
   }, [selectedStore.id]);
 
   return (
-    <section className={`rounded-[8px] border p-6 ${isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white"}`}>
+    <section className="rounded-[8px] border p-6 border-line bg-surface">
       <h1 className="text-2xl font-bold tracking-normal">Billing</h1>
       <p className={`mt-2 max-w-[720px] text-sm font-semibold leading-6 ${isDark ? "text-slate-400" : "text-slate-500"}`}>
         Review the base subscription and paid add-ons for this store.
@@ -65,7 +65,7 @@ function StoreBillingContent({ selectedStore, theme }: BackOfficeShellContext) {
         <p className="mt-8 rounded-[8px] border border-red-500/25 bg-red-500/10 p-3 text-sm font-bold text-red-500">{error}</p>
       ) : summary ? (
         <div className="mt-8 grid gap-4">
-          <div className={`rounded-[8px] border p-5 ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background"}`}>
+          <div className="rounded-[8px] border p-5 border-line bg-background">
             <h2 className="text-base font-bold">Base subscription</h2>
             <dl className="mt-4 grid gap-3 sm:grid-cols-2">
               <div>
@@ -89,7 +89,7 @@ function StoreBillingContent({ selectedStore, theme }: BackOfficeShellContext) {
             </dl>
           </div>
 
-          <div className={`rounded-[8px] border p-5 ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background"}`}>
+          <div className="rounded-[8px] border p-5 border-line bg-background">
             <h2 className="text-base font-bold">Add-ons</h2>
             <dl className="mt-4 grid gap-3 sm:grid-cols-2">
               <div>
@@ -106,7 +106,7 @@ function StoreBillingContent({ selectedStore, theme }: BackOfficeShellContext) {
             </Link>
           </div>
 
-          <div className={`rounded-[8px] border p-5 ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background"}`}>
+          <div className="rounded-[8px] border p-5 border-line bg-background">
             <h2 className="text-base font-bold">Estimated recurring monthly total</h2>
             <p className="mt-3 text-3xl font-extrabold text-accent">{money(summary.estimatedMonthlyTotal)}</p>
             <p className={`mt-2 text-sm font-semibold ${isDark ? "text-slate-400" : "text-slate-500"}`}>

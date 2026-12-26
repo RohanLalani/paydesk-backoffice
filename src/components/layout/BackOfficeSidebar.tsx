@@ -98,12 +98,12 @@ export function BackOfficeSidebar({
   );
   const mobileItems = [dashboardItem, ...visibleItems].slice(0, 8);
 
-  const panelClass = isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white";
+  const panelClass = "border-line bg-surface";
   const inactiveClass = isDark
     ? "text-slate-300 hover:bg-white/[0.05] hover:text-white"
     : "text-slate-600 hover:bg-tint hover:text-accent";
   const categoryControlClass = isDark
-    ? "border-slate-400/15 bg-white/[0.04] text-slate-200 hover:border-accent/60"
+    ? "border-line bg-surface text-slate-200 hover:border-accent/60"
     : "border-line bg-background text-slate-700 hover:border-accent/60 hover:text-accent";
 
   function renderNavItem(item: PrimaryNavigationItem, compact = false) {
@@ -185,14 +185,14 @@ export function BackOfficeSidebar({
           {visibleItems.length ? (
             visibleItems.map((item) => renderNavItem(item))
           ) : (
-            <p className={`rounded-[8px] px-3 py-4 text-xs font-semibold leading-5 ${isDark ? "bg-white/[0.04] text-slate-400" : "bg-background text-slate-500"}`}>
+            <p className="rounded-[8px] px-3 py-4 text-xs font-semibold leading-5 bg-background text-slate-500">
               {selectedCategoryMeta.empty}
             </p>
           )}
         </nav>
       </aside>
 
-      <nav className={`fixed inset-x-0 bottom-0 z-30 grid h-16 grid-flow-col auto-cols-fr gap-1 border-t px-2 py-1.5 lg:hidden ${isDark ? "border-slate-400/15 bg-raised/95" : "border-line bg-white/95"}`} aria-label="Back office mobile">
+      <nav className="fixed inset-x-0 bottom-0 z-30 grid h-16 grid-flow-col auto-cols-fr gap-1 border-t px-2 py-1.5 lg:hidden border-line bg-surface" aria-label="Back office mobile">
         {mobileItems.map((item) => renderNavItem(item, true))}
       </nav>
     </>

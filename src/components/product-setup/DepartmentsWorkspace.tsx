@@ -171,11 +171,11 @@ function DepartmentsWorkspaceContent({
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
 
-  const cardClass = isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white";
-  const nestedClass = isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background";
+  const cardClass = "border-line bg-surface";
+  const nestedClass = "border-line bg-background";
   const inputClass = isDark
-    ? "border-slate-400/15 bg-white/[0.04] text-foreground placeholder:text-slate-500 disabled:bg-white/[0.02] disabled:text-slate-500"
-    : "border-line bg-white text-slate-950 placeholder:text-slate-500 disabled:bg-slate-50 disabled:text-slate-500";
+    ? "border-line bg-control text-foreground placeholder:text-slate-500 disabled:bg-background disabled:text-slate-500"
+    : "border-line bg-white text-slate-950 placeholder:text-slate-500 disabled:bg-background disabled:text-slate-500";
   const mutedClass = isDark ? "text-slate-400" : "text-slate-500";
 
   const refreshDepartments = useCallback(async () => {
@@ -507,7 +507,7 @@ function DepartmentsWorkspaceContent({
             ) : visibleDepartments.length ? (
               <div className="overflow-x-auto">
                 <table className="min-w-[1120px] text-left text-sm">
-                  <thead className={isDark ? "bg-white/[0.04] text-slate-400" : "bg-tint text-slate-600"}>
+                  <thead className={isDark ? "bg-background text-slate-400" : "bg-background text-slate-600"}>
                     <tr>
                       <TableHeader>POS #</TableHeader>
                       <TableHeader>Department</TableHeader>
@@ -820,7 +820,7 @@ function DeactivateDialog({
           </button>
         </div>
 
-        <p className={`mt-4 rounded-[8px] border p-3 text-sm font-bold ${isDark ? "border-slate-400/15 bg-white/[0.04]" : "border-line bg-background"}`}>
+        <p className="mt-4 rounded-[8px] border p-3 text-sm font-bold border-line bg-background">
           {departmentName}
         </p>
 
@@ -830,7 +830,7 @@ function DeactivateDialog({
             type="button"
             onClick={onCancel}
             disabled={isProcessing}
-            className={`inline-flex h-10 items-center justify-center rounded-[8px] border px-4 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${isDark ? "border-slate-400/15 bg-white/[0.04] text-slate-300" : "border-line bg-white text-slate-700"}`}
+            className={`inline-flex h-10 items-center justify-center rounded-[8px] border px-4 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${isDark ? "border-line bg-surface text-slate-300" : "border-line bg-white text-slate-700"}`}
           >
             Cancel
           </button>

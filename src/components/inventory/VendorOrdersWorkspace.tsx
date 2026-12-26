@@ -121,14 +121,14 @@ export function VendorOrdersWorkspace({ selectedStore, theme }: VendorOrdersWork
   const isDark = theme === "dark";
   const styles = useMemo(
     () => ({
-      panel: isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white",
-      nested: isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background",
+      panel: "border-line bg-surface",
+      nested: "border-line bg-background",
       input: isDark
-        ? "border-slate-400/15 bg-white/[0.04] text-foreground placeholder:text-slate-500"
+        ? "border-line bg-control text-foreground placeholder:text-slate-500"
         : "border-line bg-white text-slate-950 placeholder:text-slate-500",
       muted: isDark ? "text-slate-400" : "text-slate-500",
       border: isDark ? "border-slate-400/15" : "border-line",
-      tableHead: isDark ? "bg-white/[0.04] text-slate-300" : "bg-tint text-slate-600",
+      tableHead: isDark ? "bg-background text-slate-300" : "bg-background text-slate-600",
     }),
     [isDark],
   );
@@ -554,7 +554,7 @@ function OrdersPanel({
             <p className={`mt-1 text-sm font-semibold ${styles.muted}`}>Add vendor pricing, then generate suggested replenishment orders.</p>
           </div>
         ) : (
-          <div className="divide-y divide-[#ded8f3] dark:divide-slate-400/15">
+          <div className="divide-y divide-line">
             {orders.map((order) => {
               const canEdit = order.status === "DRAFT" || order.status === "READY";
               const canReceive = order.status === "SENT" || order.status === "PARTIALLY_RECEIVED";

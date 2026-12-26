@@ -15,7 +15,7 @@ export default function NewProductPage() {
         const isDark = theme === "dark";
 
         return (
-          <section className={`rounded-[8px] border p-6 ${isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white"}`}>
+          <section className="rounded-[8px] border p-6 border-line bg-surface">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <h1 className="text-2xl font-bold tracking-normal">New Product</h1>

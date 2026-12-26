@@ -34,8 +34,8 @@ function getThemeClasses(theme: "light" | "dark"): ThemeClasses {
   const isDark = theme === "dark";
   return {
     isDark,
-    panel: isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white",
-    nested: isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background",
+    panel: "border-line bg-surface",
+    nested: "border-line bg-background",
     muted: isDark ? "text-slate-400" : "text-slate-500",
     subtleText: isDark ? "text-slate-300" : "text-slate-700",
     border: isDark ? "border-slate-400/15" : "border-line",
@@ -43,7 +43,7 @@ function getThemeClasses(theme: "light" | "dark"): ThemeClasses {
     selectedRow: "bg-tint text-foreground",
     selectedIndicator: "before:bg-accent",
     control: isDark
-      ? "border-slate-400/15 bg-white/[0.04] text-white"
+      ? "border-line bg-control text-white"
       : "border-line bg-white text-slate-950",
   };
 }

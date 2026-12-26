@@ -596,10 +596,10 @@ function ItemsWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
     setCameraError("");
   }
 
-  const cardClass = isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white";
+  const cardClass = "border-line bg-surface";
   const inputClass = isDark
-    ? "border-slate-400/15 bg-white/[0.04] text-foreground placeholder:text-slate-500 disabled:bg-white/[0.02] disabled:text-slate-500"
-    : "border-line bg-white text-slate-950 placeholder:text-slate-500 disabled:bg-slate-50 disabled:text-slate-500";
+    ? "border-line bg-control text-foreground placeholder:text-slate-500 disabled:bg-background disabled:text-slate-500"
+    : "border-line bg-white text-slate-950 placeholder:text-slate-500 disabled:bg-background disabled:text-slate-500";
   const mutedClass = isDark ? "text-slate-400" : "text-slate-500";
   const selectedDepartment = departments.find((item) => item.id === form.departmentId);
   const visibleCategories = categories.filter(
@@ -719,7 +719,7 @@ function ItemsWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
             <TextField label="Case rebate" value={form.caseRebate} onChange={(value) => updateField("caseRebate", value)} error={fieldErrors.caseRebate} inputClass={inputClass} />
             <TextField label="Default margin" value={form.defaultMargin} onChange={(value) => updateField("defaultMargin", value)} error={fieldErrors.defaultMargin} inputClass={inputClass} />
           </div>
-          <div className={`mt-5 rounded-[8px] border p-4 ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background"}`}>
+          <div className="mt-5 rounded-[8px] border p-4 border-line bg-background">
             <p className="text-sm font-extrabold tracking-normal">Calculated values</p>
             <MetricGrid values={calculations} className="mt-3" />
           </div>
@@ -787,7 +787,6 @@ function ItemsWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
       </div>
 
       <ActionBar
-        isDark={isDark}
         mutedClass={mutedClass}
         updatedAt={updatedAt}
         mode={mode}
@@ -1001,9 +1000,9 @@ function SecondaryButton({ children, inputClass, ...props }: ButtonHTMLAttribute
   );
 }
 
-function ActionBar({ isDark, mutedClass, updatedAt, mode, isSaving, canSave, inputClass, onReset }: { isDark: boolean; mutedClass: string; updatedAt: string | null; mode: FormMode; isSaving: boolean; canSave: boolean; inputClass: string; onReset: () => void }) {
+function ActionBar({ mutedClass, updatedAt, mode, isSaving, canSave, inputClass, onReset }: { mutedClass: string; updatedAt: string | null; mode: FormMode; isSaving: boolean; canSave: boolean; inputClass: string; onReset: () => void }) {
   return (
-    <div className={`sticky bottom-16 z-10 rounded-lg border p-4 lg:bottom-0 sm:flex sm:items-center sm:justify-between ${isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white"}`}>
+    <div className="sticky bottom-16 z-10 rounded-lg border p-4 lg:bottom-0 sm:flex sm:items-center sm:justify-between border-line bg-surface">
       <p className={`text-xs font-semibold ${mutedClass}`}>
         {updatedAt ? `Last updated ${new Date(updatedAt).toLocaleString()}` : "Scan or enter a barcode before saving."}
       </p>

@@ -19,9 +19,7 @@ export function RecentActivityCard({ activities, inventoryAlerts, topProducts, t
 
   return (
     <motion.aside
-      className={`rounded-[8px] border p-4 sm:p-5 ${
-        isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white"
-      }`}
+      className="rounded-[8px] border p-4 sm:p-5 border-line bg-surface"
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.42, delay: 0.18, ease: "easeOut" }}
@@ -76,7 +74,7 @@ export function RecentActivityCard({ activities, inventoryAlerts, topProducts, t
         )}
       </div>
 
-      <div className={`mt-4 rounded-[8px] border p-4 ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-white"}`}>
+      <div className="mt-4 rounded-[8px] border p-4 border-line bg-surface">
         <p className={`text-xs font-extrabold ${isDark ? "text-foreground" : "text-slate-950"}`}>Top Products</p>
         {topProducts.length ? (
           <div className="mt-3 space-y-3">

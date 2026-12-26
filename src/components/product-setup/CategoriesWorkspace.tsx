@@ -80,11 +80,11 @@ function CategoriesWorkspaceContent({
   canEdit: boolean;
 }) {
   const isDark = theme === "dark";
-  const cardClass = isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white";
-  const nestedClass = isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background";
+  const cardClass = "border-line bg-surface";
+  const nestedClass = "border-line bg-background";
   const inputClass = isDark
-    ? "border-slate-400/15 bg-white/[0.04] text-foreground placeholder:text-slate-500 disabled:bg-white/[0.02] disabled:text-slate-500"
-    : "border-line bg-white text-slate-950 placeholder:text-slate-500 disabled:bg-slate-50 disabled:text-slate-500";
+    ? "border-line bg-control text-foreground placeholder:text-slate-500 disabled:bg-background disabled:text-slate-500"
+    : "border-line bg-white text-slate-950 placeholder:text-slate-500 disabled:bg-background disabled:text-slate-500";
   const mutedClass = isDark ? "text-slate-400" : "text-slate-500";
 
   if (detail) {

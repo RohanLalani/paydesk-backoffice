@@ -263,12 +263,12 @@ function classesFor(theme: "light" | "dark"): ThemeClasses {
   const isDark = theme === "dark";
   return {
     isDark,
-    panel: isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white",
-    nested: isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background",
+    panel: "border-line bg-surface",
+    nested: "border-line bg-background",
     border: isDark ? "border-slate-400/15" : "border-line",
     muted: isDark ? "text-slate-400" : "text-slate-500",
     input: isDark
-      ? "border-slate-400/15 bg-white/[0.04] text-white placeholder:text-slate-500"
+      ? "border-line bg-control text-white placeholder:text-slate-500"
       : "border-line bg-white text-slate-950 placeholder:text-slate-500",
     subtle: "bg-tint text-accent",
   };
@@ -949,7 +949,7 @@ function ReadOnlyCell({ column, line, selectedPayee, invoiceNumber, selected, ex
 }) {
   const calculated = calculateLine(line);
   const commonClass = `border-b px-3 py-3 align-top ${styles.border} ${column.align === "right" ? "text-right" : column.align === "center" ? "text-center" : ""}`;
-  const stickyClass = column.id === "expand" ? `sticky left-0 z-[5] ${styles.isDark ? "bg-raised" : "bg-white"}` : column.id === "select" ? `sticky left-12 z-[5] ${styles.isDark ? "bg-raised" : "bg-white"}` : column.id === "description" ? `sticky left-24 z-[4] min-w-[260px] ${styles.isDark ? "bg-raised" : "bg-white"}` : "";
+  const stickyClass = column.id === "expand" ? `sticky left-0 z-[5] bg-surface` : column.id === "select" ? `sticky left-12 z-[5] bg-surface` : column.id === "description" ? `sticky left-24 z-[4] min-w-[260px] bg-surface` : "";
 
   if (column.id === "expand") {
     return <td className={`${commonClass} ${stickyClass}`}><button type="button" onClick={() => onToggleExpanded(line.id)} className={`grid size-8 place-items-center rounded-[8px] border ${styles.input}`} aria-label={expanded ? "Collapse row" : "Expand row"}>{expanded ? <ChevronDown className="size-4" /> : <ChevronRight className="size-4" />}</button></td>;
@@ -1493,7 +1493,7 @@ function DepartmentPurchaseSummaryTable({ summaryTable, styles }: { summaryTable
             ))}
             <SummaryTableRow label="Purchase Subtotal" totals={summaryTable.purchaseSubtotal} styles={styles} tone="subtotal" />
             {summaryTable.expenses.map((expense) => (
-              <tr key={expense.id} className={`border-b ${styles.border} ${styles.isDark ? "bg-white/[0.02]" : "bg-slate-50"}`}>
+              <tr key={expense.id} className={`border-b ${styles.border} bg-background`}>
                 <td className="px-4 py-3 font-bold">Expense - {expense.description}</td>
                 <td className="px-4 py-3 text-right font-bold">{expense.quantity}</td>
                 <td className="px-4 py-3 text-right font-bold">{formatCurrency(expense.cost)}</td>

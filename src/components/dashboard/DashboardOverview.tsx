@@ -46,9 +46,7 @@ export function DashboardOverview({ account, storeId, theme }: DashboardOverview
           ? Array.from({ length: 6 }, (_, index) => (
               <div
                 key={index}
-                className={`min-h-[104px] animate-pulse ${
-                  isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white"
-                }`}
+                className="min-h-[104px] animate-pulse border-line bg-surface"
               />
             ))
           : null}

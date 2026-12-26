@@ -260,7 +260,7 @@ export function StoreSelector() {
               onClick={() => router.push("/settings/account")}
               className={`grid size-10 cursor-pointer place-items-center rounded-full border text-xs font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35 ${
                 theme === "dark"
-                  ? "border-line bg-slate-800 text-foreground hover:border-accent/60 hover:bg-slate-700"
+                  ? "border-line bg-surface text-foreground hover:border-accent/60 hover:bg-tint"
                   : "border-line bg-white text-slate-700 hover:border-accent/60 hover:text-accent"
               }`}
               aria-label="Account Settings"

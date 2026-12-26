@@ -1105,7 +1105,7 @@ function Content({
             ),
           )}
         </div>
-        <div className={`mt-4 rounded-[8px] border p-4 ${dark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background"}`}>
+        <div className="mt-4 rounded-[8px] border p-4 border-line bg-background">
           <h3 className="text-sm font-extrabold">Customer offer</h3>
           <p className={`mt-2 text-sm font-semibold leading-6 ${dark ? "text-slate-300" : "text-slate-600"}`}>
             {customerOffer ?? "Complete the promotion details to preview the customer offer."}
@@ -1338,7 +1338,7 @@ function DealTypeCard({
       >
         <Info className="size-4" aria-hidden="true" />
       </span>
-      <span className="pointer-events-none absolute bottom-[calc(100%+8px)] right-0 z-20 hidden w-72 rounded-[8px] border border-slate-400/20 bg-white p-3 text-xs font-semibold leading-5 text-slate-700 shadow-lg group-hover:block group-focus-visible:block dark:bg-raised dark:text-slate-200">
+      <span className="pointer-events-none absolute bottom-[calc(100%+8px)] right-0 z-20 hidden w-72 rounded-[8px] border border-line bg-surface p-3 text-xs font-semibold leading-5 text-foreground shadow-lg group-hover:block group-focus-visible:block">
         <span className="block font-extrabold">{metadata.title}</span>
         <span className="mt-1 block">{metadata.description}</span>
         <span className="mt-2 block">Example: {metadata.example}</span>

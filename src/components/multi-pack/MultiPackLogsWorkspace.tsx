@@ -32,7 +32,7 @@ function MultiPackLogsContent({ theme, selectedStore }: BackOfficeShellContext) 
   }, []);
 
   const isDark = theme === "dark";
-  const panel = isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white";
+  const panel = "border-line bg-surface";
   const muted = isDark ? "text-slate-400" : "text-slate-500";
 
   useEffect(() => {

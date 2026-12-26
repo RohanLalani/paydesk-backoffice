@@ -76,11 +76,11 @@ function classesFor(theme: "light" | "dark"): ThemeClasses {
 
   return {
     isDark,
-    panel: isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white",
-    nested: isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background",
+    panel: "border-line bg-surface",
+    nested: "border-line bg-background",
     input: isDark
-      ? "border-slate-400/15 bg-white/[0.04] text-foreground placeholder:text-slate-500 disabled:bg-white/[0.02] disabled:text-slate-500"
-      : "border-line bg-white text-slate-950 placeholder:text-slate-500 disabled:bg-slate-50 disabled:text-slate-500",
+      ? "border-line bg-control text-foreground placeholder:text-slate-500 disabled:bg-background disabled:text-slate-500"
+      : "border-line bg-white text-slate-950 placeholder:text-slate-500 disabled:bg-background disabled:text-slate-500",
     muted: isDark ? "text-slate-400" : "text-slate-500",
     border: isDark ? "border-slate-400/10" : "border-line",
     hover: isDark ? "hover:bg-white/[0.04]" : "hover:bg-background",

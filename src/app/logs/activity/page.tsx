@@ -107,11 +107,11 @@ function ActivityLogsWorkspace({ theme, selectedStore }: BackOfficeShellContext)
   };
 
   const isDark = theme === "dark";
-  const panel = isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white";
+  const panel = "border-line bg-surface";
   const muted = isDark ? "text-slate-400" : "text-slate-500";
-  const input = isDark ? "border-slate-400/15 bg-white/[0.04] text-white" : "border-line bg-white text-slate-950";
+  const input = isDark ? "border-line bg-control text-white" : "border-line bg-white text-slate-950";
   const control = isDark
-    ? "border-slate-400/15 bg-white/[0.04] text-slate-200 hover:border-accent/60 disabled:text-slate-600"
+    ? "border-line bg-surface text-slate-200 hover:border-accent/60 disabled:text-slate-600"
     : "border-line bg-white text-slate-700 hover:border-accent/60 disabled:text-slate-300";
 
   return (
@@ -256,7 +256,7 @@ function ActivityLogsWorkspace({ theme, selectedStore }: BackOfficeShellContext)
                   {formatAuditLabel(selectedEvent.action)} / {formatAuditLabel(selectedEvent.entityType)}
                 </p>
               </div>
-              <div className={`grid gap-2 rounded-[8px] border p-3 text-sm font-semibold ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background"}`}>
+              <div className="grid gap-2 rounded-[8px] border p-3 text-sm font-semibold border-line bg-background">
                 <span>Actor: {selectedEvent.actor?.name || selectedEvent.actor?.email || "System"}</span>
                 <span>Entity: {selectedEvent.entityName || selectedEvent.entityId || "Unavailable"}</span>
                 <span>When: {formatDate(selectedEvent.createdAt)}</span>

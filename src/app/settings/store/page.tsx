@@ -55,7 +55,7 @@ function StoreSettingsForm({ selectedStore, capabilities, theme }: BackOfficeShe
   }
 
   return (
-    <section className={`rounded-[8px] border p-6 ${isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white"}`}>
+    <section className="rounded-[8px] border p-6 border-line bg-surface">
       <h1 className="text-2xl font-bold tracking-normal">General</h1>
       <p className={`mt-2 max-w-[720px] text-sm font-semibold leading-6 ${isDark ? "text-slate-400" : "text-slate-500"}`}>
         Manage store details and included feature availability.
@@ -67,7 +67,7 @@ function StoreSettingsForm({ selectedStore, capabilities, theme }: BackOfficeShe
           <input
             value={name}
             onChange={(event) => setName(event.target.value)}
-            className={`h-11 rounded-[8px] border px-3 text-sm font-semibold outline-none focus:ring-4 focus:ring-accent/25 ${isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white"}`}
+            className="h-11 rounded-[8px] border px-3 text-sm font-semibold outline-none focus:ring-4 focus:ring-accent/25 border-line bg-surface"
           />
         </label>
 
@@ -76,7 +76,7 @@ function StoreSettingsForm({ selectedStore, capabilities, theme }: BackOfficeShe
           <input
             value={address}
             onChange={(event) => setAddress(event.target.value)}
-            className={`h-11 rounded-[8px] border px-3 text-sm font-semibold outline-none focus:ring-4 focus:ring-accent/25 ${isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white"}`}
+            className="h-11 rounded-[8px] border px-3 text-sm font-semibold outline-none focus:ring-4 focus:ring-accent/25 border-line bg-surface"
           />
         </label>
 
@@ -86,13 +86,13 @@ function StoreSettingsForm({ selectedStore, capabilities, theme }: BackOfficeShe
             label="Lottery"
             checked={lottery}
             onChange={setLottery}
-            className={`flex-row-reverse items-center justify-between rounded-[8px] border p-4 ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background"}`}
+            className="flex-row-reverse items-center justify-between rounded-[8px] border p-4 border-line bg-background"
           />
           <PayDeskSwitch
             label="Recipe Suite"
             checked={recipeSuite}
             onChange={setRecipeSuite}
-            className={`flex-row-reverse items-center justify-between rounded-[8px] border p-4 ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background"}`}
+            className="flex-row-reverse items-center justify-between rounded-[8px] border p-4 border-line bg-background"
           />
         </div>
       </div>

@@ -28,7 +28,7 @@ export function LoyaltySummaryWorkspace() {
 
 function LoyaltySummaryContent({ capabilities, selectedStore, theme }: BackOfficeShellContext) {
   const isDark = theme === "dark";
-  const panel = isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white";
+  const panel = "border-line bg-surface";
   const muted = isDark ? "text-slate-400" : "text-slate-500";
   const border = isDark ? "border-slate-400/15" : "border-line";
   const hover = isDark ? "hover:bg-white/[0.04]" : "hover:bg-background";

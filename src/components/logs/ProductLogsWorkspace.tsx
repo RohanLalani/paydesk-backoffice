@@ -99,12 +99,12 @@ function ProductLogsWorkspace({ theme, selectedStore }: BackOfficeShellContext) 
   const [error, setError] = useState<string | null>(null);
 
   const isDark = theme === "dark";
-  const panel = isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white";
-  const subtlePanel = isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background";
+  const panel = "border-line bg-surface";
+  const subtlePanel = "border-line bg-background";
   const muted = isDark ? "text-slate-400" : "text-slate-500";
-  const input = isDark ? "border-slate-400/15 bg-white/[0.04] text-white" : "border-line bg-white text-slate-950";
+  const input = isDark ? "border-line bg-control text-white" : "border-line bg-white text-slate-950";
   const control = isDark
-    ? "border-slate-400/15 bg-white/[0.04] text-slate-200 hover:border-accent/60 disabled:text-slate-600"
+    ? "border-line bg-surface text-slate-200 hover:border-accent/60 disabled:text-slate-600"
     : "border-line bg-white text-slate-700 hover:border-accent/60 disabled:text-slate-300";
 
   const filtersActive = useMemo(

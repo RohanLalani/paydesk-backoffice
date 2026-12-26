@@ -55,11 +55,11 @@ function InventoryAdjustmentReasonsContent({
   const [isSaving, setIsSaving] = useState(false);
   const [search, setSearch] = useState("");
 
-  const cardClass = isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white";
-  const nestedClass = isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background";
+  const cardClass = "border-line bg-surface";
+  const nestedClass = "border-line bg-background";
   const inputClass = isDark
-    ? "border-slate-400/15 bg-white/[0.04] text-foreground placeholder:text-slate-500 disabled:bg-white/[0.02] disabled:text-slate-500"
-    : "border-line bg-white text-slate-950 placeholder:text-slate-500 disabled:bg-slate-50 disabled:text-slate-500";
+    ? "border-line bg-control text-foreground placeholder:text-slate-500 disabled:bg-background disabled:text-slate-500"
+    : "border-line bg-white text-slate-950 placeholder:text-slate-500 disabled:bg-background disabled:text-slate-500";
   const mutedClass = isDark ? "text-slate-400" : "text-slate-500";
 
   const refreshReasons = useCallback(async () => {
@@ -252,7 +252,7 @@ function InventoryAdjustmentReasonsContent({
           ) : visibleReasons.length ? (
             <div className="overflow-x-auto">
               <table className="min-w-[760px] text-left text-sm">
-                <thead className={isDark ? "bg-white/[0.04] text-slate-400" : "bg-tint text-slate-600"}>
+                <thead className={isDark ? "bg-background text-slate-400" : "bg-background text-slate-600"}>
                   <tr>
                     <TableHeader>Name</TableHeader>
                     <TableHeader>Description</TableHeader>

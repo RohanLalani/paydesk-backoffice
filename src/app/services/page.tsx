@@ -128,7 +128,7 @@ function LoyaltyConfirmationDialog({
           {description}
         </p>
 
-        <dl className={`mt-5 grid gap-3 rounded-[8px] border p-4 ${isDark ? "border-slate-400/15 bg-white/[0.04]" : "border-line bg-background"}`}>
+        <dl className="mt-5 grid gap-3 rounded-[8px] border p-4 border-line bg-background">
           <div className="flex items-center justify-between gap-4">
             <dt className="text-xs font-bold uppercase text-slate-500">Store</dt>
             <dd className="text-sm font-bold">{storeName}</dd>
@@ -323,7 +323,7 @@ function ServicesContent({ selectedStore, capabilities, theme }: BackOfficeShell
   }
 
   return (
-    <section className={`rounded-[8px] border p-6 ${isDark ? "border-slate-400/15 bg-raised" : "border-line bg-white"}`}>
+    <section className="rounded-[8px] border p-6 border-line bg-surface">
       <h1 className="text-2xl font-bold tracking-normal">Services</h1>
       <p className={`mt-2 max-w-[720px] text-sm font-semibold leading-6 ${isDark ? "text-slate-400" : "text-slate-500"}`}>
         Manage included store features and optional paid services.
@@ -333,7 +333,7 @@ function ServicesContent({ selectedStore, capabilities, theme }: BackOfficeShell
       {error ? <p className="mt-5 rounded-[8px] border border-red-500/25 bg-red-500/10 p-3 text-sm font-bold text-red-500">{error}</p> : null}
 
       <div className="mt-7 grid gap-5">
-        <section className={`rounded-[8px] border p-5 ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background"}`}>
+        <section className="rounded-[8px] border p-5 border-line bg-background">
           <h2 className="text-base font-bold">Included store features</h2>
           <div className="mt-4 grid gap-3">
             <PayDeskSwitch
@@ -361,7 +361,7 @@ function ServicesContent({ selectedStore, capabilities, theme }: BackOfficeShell
           </div>
         </section>
 
-        <section className={`rounded-[8px] border p-5 ${isDark ? "border-slate-400/15 bg-white/[0.03]" : "border-line bg-background"}`}>
+        <section className="rounded-[8px] border p-5 border-line bg-background">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <h2 className="text-base font-bold">Loyalty</h2>
