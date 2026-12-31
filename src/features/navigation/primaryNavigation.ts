@@ -267,8 +267,8 @@ export const primaryNavigation: PrimaryNavigationItem[] = [
     secondaryLabel: "Customers",
     secondaryNavigation: [
       { id: "customers", label: "Customers", href: "/customers", icon: Users, exact: true, description: "Browse store customers." },
-      { id: "rewards-earned", label: "Rewards Earned", href: "/customers/rewards-earned", icon: Gift, description: "Review points earned.", requires: "loyalty" },
-      { id: "rewards-spent", label: "Rewards Spent", href: "/customers/rewards-spent", icon: Ticket, description: "Review redemptions.", requires: "loyalty" },
+      { id: "rewards-earned", label: "Rewards Earned", href: "/customers/rewards-earned", icon: Gift, description: "Review points earned." },
+      { id: "rewards-spent", label: "Rewards Spent", href: "/customers/rewards-spent", icon: Ticket, description: "Review redemptions." },
     ],
   },
   {

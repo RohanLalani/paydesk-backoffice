@@ -20,8 +20,7 @@ type Row = {
   earned: number;
   spent: number;
   total: number;
-  customers: number;
-  transactions: number;
+  receipt: string;
 };
 type Result = { items: Row[]; total: number; loyalty: boolean; timeZone: string };
 const titles = { customers: "Customers", earned: "Rewards Earned", spent: "Rewards Spent" };
@@ -29,8 +28,8 @@ const blank = { name: "", phone: "", from: "", to: "" };
 const format = new Intl.NumberFormat("en-US");
 const dateFormat = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
-  month: "short",
-  day: "numeric",
+  month: "2-digit",
+  day: "2-digit",
   year: "numeric",
 });
 const field = "h-9 min-w-0 rounded-md border border-line bg-control px-3 text-sm font-normal text-foreground";
@@ -47,7 +46,8 @@ function value(row: Row, key: keyof Row) {
   if (item == null || item === "") return "—";
   if (typeof item === "number") return format.format(item);
   if (key === "phone") return phone(item);
-  if (["last", "date", "joined"].includes(key)) return dateFormat.format(new Date(item));
+  if (key === "last" || key === "receipt") return item.startsWith("#") ? item : "#" + item;
+  if (["date", "joined"].includes(key)) return dateFormat.format(new Date(item));
   return item;
 }
 
@@ -67,7 +67,7 @@ function ReportTable({ storeId, report }: { storeId: string; report: Report }) {
   const [filters, setFilters] = useState(blank);
   const [page, setPage] = useState(1);
   const [size, setSize] = useState(25);
-  const [sort, setSort] = useState(directory ? "name" : "total");
+  const [sort, setSort] = useState(directory ? "name" : "receipt");
   const [direction, setDirection] = useState(directory ? "asc" : "desc");
   const [retry, setRetry] = useState(0);
   const [response, setResponse] = useState<{ key: string; data?: Result; error?: string }>();
@@ -118,7 +118,7 @@ function ReportTable({ storeId, report }: { storeId: string; report: Report }) {
     if (next === daily) return;
     setDaily(next);
     change({ ...filters, name: "", phone: "" });
-    setSort(next ? "date" : "total");
+    setSort(next ? "date" : "receipt");
     setDirection("desc");
   }
   function input(k: keyof typeof blank, label: string, type: string, placeholder?: string) {
@@ -140,37 +140,44 @@ function ReportTable({ storeId, report }: { storeId: string; report: Report }) {
     );
   }
   const columns: [keyof Row, string][] = daily
-    ? [["date", "Date"]]
+    ? [
+        ["date", "Date"],
+        ["total", "Total " + titles[report]],
+      ]
     : [
-        ["name", "Customer"],
-        ["phone", "Phone number"],
+        ["name", "Customer Name"],
+        ["phone", "Phone Number"],
       ];
-  if (directory) {
-    if (data?.loyalty) columns.push(["balance", "Balance"], ["earned", "Earned"], ["spent", "Spent"]);
-    columns.push(["last", "Last transaction"], ["joined", "Registered"], ["number", "Customer ID"]);
-  } else {
-    columns.push(["total", report === "earned" ? "Points earned" : "Points spent"]);
-    if (daily) columns.push(["customers", "Unique customers"]);
-    columns.push(["transactions", "Transactions"]);
-    if (!daily) columns.push(["last", report === "earned" ? "Last earned" : "Last redeemed"]);
-  }
+  if (directory)
+    columns.push(["last", "Last Transaction"], ["joined", "Registered"], ["number", "Customer ID"]);
+  else if (!daily) columns.push(["receipt", "Transaction No."], ["total", titles[report]]);
+  const details: [keyof Row, string][] = [...columns.slice(1), ["email", "Email"], ["tier", "Store tier"]];
+  if (data?.loyalty) details.push(["balance", "Balance"], ["earned", "Earned"], ["spent", "Spent"]);
+  const noun = daily ? "day" : directory ? "customer" : "transaction";
   const filtered = Object.values(filters).some(Boolean);
   return (
-    <section className="space-y-5">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-bold">{titles[report]}</h1>
+    <section className="space-y-4">
+      <header className="space-y-3 border-b border-line pb-0">
+        <h1 className={directory ? "pb-4 font-bold" : "font-bold"}>{titles[report]}</h1>
         {!directory && (
-          <div
-            role="group"
-            aria-label="Group rewards by"
-            className="inline-flex rounded-lg border border-line bg-surface p-1"
-          >
+          <div role="tablist" aria-label="Group rewards by" className="flex gap-6">
             {["Customer", "Daily"].map((label, i) => (
               <button
                 key={label}
-                aria-pressed={daily === !!i}
+                role="tab"
+                id={"tab-" + label}
+                aria-selected={daily === !!i}
+                aria-controls="report-content"
+                tabIndex={daily === !!i ? 0 : -1}
+                onKeyDown={(event) => {
+                  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+                  event.preventDefault();
+                  const next = event.key === "End" || (event.key !== "Home" && !daily);
+                  switchView(next);
+                  document.getElementById(next ? "tab-Daily" : "tab-Customer")?.focus();
+                }}
                 onClick={() => switchView(!!i)}
-                className="rounded-md px-4 py-1.5 text-sm font-semibold hover:bg-tint aria-pressed:bg-action aria-pressed:text-white"
+                className="-mb-px h-10 border-b-2 border-transparent px-1 text-sm font-semibold text-[var(--secondary)] hover:text-accent aria-selected:border-accent aria-selected:text-accent"
               >
                 {label}
               </button>
@@ -178,121 +185,119 @@ function ReportTable({ storeId, report }: { storeId: string; report: Report }) {
           </div>
         )}
       </header>
-      <div className="flex flex-wrap items-end gap-3 border-y border-line py-4 [&>label]:w-[calc(50%_-_0.375rem)] sm:[&>label]:w-40">
-        {!daily && (
-          <>
-            {input("name", "Customer name", "search", "Search by name")}
-            {input("phone", "Phone number", "tel", "(555) 123-4567")}
-          </>
-        )}
-        {!directory && (
-          <>
-            {input("from", "From", "date")}
-            {input("to", "To", "date")}
-          </>
-        )}
-        <button
-          className="h-9 whitespace-nowrap text-sm font-semibold text-accent hover:underline disabled:text-[var(--secondary)] disabled:no-underline"
-          disabled={!filtered}
-          onClick={() => change(blank)}
-        >
-          Clear Filters
-        </button>
-      </div>
-      {error ? (
-        <div role="alert" className="flex flex-wrap items-center gap-4 text-sm">
-          <span className="text-danger">{error}</span>
-          {!invalid && (
-            <button className={button} onClick={() => setRetry(retry + 1)}>
-              Retry
-            </button>
+      <div
+        id="report-content"
+        role={directory ? undefined : "tabpanel"}
+        aria-labelledby={directory ? undefined : daily ? "tab-Daily" : "tab-Customer"}
+        className="space-y-4"
+      >
+        <div className="flex flex-wrap items-end gap-3 pb-1">
+          {!daily && (
+            <div className="grid w-full grid-cols-2 gap-3 sm:w-[20rem]">
+              {input("name", "Customer name", "search", "Search by name")}
+              {input("phone", "Phone number", "tel", "(555) 123-4567")}
+            </div>
           )}
+          {!directory && (
+            <div className="grid w-full grid-cols-2 gap-3 sm:w-[20rem]">
+              {input("from", "From", "date")}
+              {input("to", "To", "date")}
+            </div>
+          )}
+          <button
+            className="h-9 whitespace-nowrap text-sm font-semibold text-accent hover:underline disabled:text-[var(--secondary)] disabled:no-underline"
+            disabled={!filtered}
+            onClick={() => change(blank)}
+          >
+            Clear Filters
+          </button>
         </div>
-      ) : !data ? (
-        <p role="status" className={muted}>
-          Loading {titles[report].toLowerCase()}…
-        </p>
-      ) : (
-        <>
-          <div className={"flex flex-wrap justify-between gap-2 text-sm " + muted}>
-            <p role="status">
-              <strong className="text-foreground">{format.format(data.total)}</strong>{" "}
-              {daily ? (data.total === 1 ? "day" : "days") : data.total === 1 ? "customer" : "customers"}
-            </p>
-            {!directory && (
-              <p>
-                {!filters.from && !filters.to ? "All time · " : ""}
-                {data.timeZone}
-              </p>
+        {error ? (
+          <div role="alert" className="flex flex-wrap items-center gap-4 text-sm">
+            <span className="text-danger">{error}</span>
+            {!invalid && (
+              <button className={button} onClick={() => setRetry(retry + 1)}>
+                Retry
+              </button>
             )}
           </div>
-          <div className="overflow-x-auto rounded-lg border border-line bg-surface">
-            <table className="w-full whitespace-nowrap text-left text-sm tabular-nums">
-              <caption className="sr-only">
-                {titles[report]} by {daily ? "date" : "customer"}
-              </caption>
-              <thead className="bg-tint text-xs">
-                <tr>
-                  {columns.map(([k, label]) => {
-                    const Icon = sort !== k ? ArrowUpDown : direction === "asc" ? ArrowUp : ArrowDown;
-                    const right = [
-                      "balance",
-                      "spent",
-                      "earned",
-                      "total",
-                      "customers",
-                      "transactions",
-                    ].includes(k);
-                    return (
-                      <th
-                        key={k}
-                        scope="col"
-                        aria-sort={
-                          sort === k ? (direction === "asc" ? "ascending" : "descending") : undefined
-                        }
-                        className={"px-3 font-semibold " + (right ? "text-right" : "")}
-                      >
-                        <button
-                          className="inline-flex h-10 items-center gap-1.5 hover:text-accent"
-                          onClick={() => {
-                            setDirection(
-                              sort === k
-                                ? direction === "asc"
-                                  ? "desc"
-                                  : "asc"
-                                : ["name", "phone", "number"].includes(k)
-                                  ? "asc"
-                                  : "desc",
-                            );
-                            setSort(k);
-                            setPage(1);
-                          }}
+        ) : !data ? (
+          <p role="status" className={muted}>
+            Loading {titles[report].toLowerCase()}…
+          </p>
+        ) : (
+          <>
+            <div className={"flex flex-wrap justify-between gap-2 text-sm " + muted}>
+              <p role="status">
+                <strong className="text-foreground">{format.format(data.total)}</strong> {noun}
+                {data.total === 1 ? "" : "s"}
+              </p>
+              {!directory && (
+                <p>
+                  {!filters.from && !filters.to ? "All time · " : ""}
+                  {data.timeZone} · Points
+                </p>
+              )}
+            </div>
+            <div className="overflow-x-auto rounded-lg border border-line bg-surface">
+              <table className="w-full whitespace-nowrap text-left text-sm tabular-nums">
+                <caption className="sr-only">
+                  {titles[report]} by {daily ? "date" : "customer"}
+                </caption>
+                <thead className="bg-tint text-[13px]">
+                  <tr>
+                    {columns.map(([k, label]) => {
+                      const Icon = sort !== k ? ArrowUpDown : direction === "asc" ? ArrowUp : ArrowDown;
+                      const right = k === "total";
+                      return (
+                        <th
+                          key={k}
+                          scope="col"
+                          aria-sort={
+                            sort === k ? (direction === "asc" ? "ascending" : "descending") : undefined
+                          }
+                          className={"px-4 font-semibold " + (right ? "text-right" : "")}
                         >
-                          {label}
-                          <Icon
-                            aria-hidden
-                            className={"size-3.5 " + (sort === k ? "text-accent" : "opacity-55")}
-                          />
-                        </button>
-                      </th>
-                    );
-                  })}
-                </tr>
-              </thead>
-              <tbody>
-                {data.items.map((row) => (
-                  <tr key={daily ? row.date : row.id} className="border-t border-line hover:bg-tint">
-                    {columns.map(([k]) => (
-                      <td
-                        key={k}
-                        className={
-                          "h-12 px-3 " +
-                          (typeof row[k] === "number" ? "text-right " : "") +
-                          (k === "total" || k === "balance" ? "font-semibold" : "")
-                        }
-                      >
-                        {k === "name" && directory ? (
-                          <>
+                          <button
+                            className="inline-flex h-10 items-center gap-1.5 hover:text-accent"
+                            onClick={() => {
+                              setDirection(
+                                sort === k
+                                  ? direction === "asc"
+                                    ? "desc"
+                                    : "asc"
+                                  : ["name", "phone", "number"].includes(k)
+                                    ? "asc"
+                                    : "desc",
+                              );
+                              setSort(k);
+                              setPage(1);
+                            }}
+                          >
+                            {label}
+                            <Icon
+                              aria-hidden
+                              className={"size-3.5 " + (sort === k ? "text-accent" : "opacity-55")}
+                            />
+                          </button>
+                        </th>
+                      );
+                    })}
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.items.map((row) => (
+                    <tr key={daily ? row.date : row.id} className="border-t border-line hover:bg-tint">
+                      {columns.map(([k]) => (
+                        <td
+                          key={k}
+                          className={
+                            "h-11 px-4 " +
+                            (typeof row[k] === "number" ? "text-right " : "") +
+                            (k === "total" ? "font-semibold" : "")
+                          }
+                        >
+                          {k === "name" && directory ? (
                             <button
                               className="block text-left font-semibold text-accent hover:underline"
                               onClick={() => {
@@ -302,76 +307,68 @@ function ReportTable({ storeId, report }: { storeId: string; report: Report }) {
                             >
                               {row.name}
                             </button>
-                            {row.email && (
-                              <span className={"block max-w-44 truncate text-xs " + muted} title={row.email}>
-                                {row.email}
-                              </span>
-                            )}
-                          </>
-                        ) : (
-                          value(row, k)
-                        )}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            {!data.items.length && (
-              <div className="border-t border-line p-8 text-center text-sm">
-                <p className="font-semibold">
-                  {filtered
-                    ? "No results match these filters."
-                    : directory
-                      ? "No customers at this store yet."
-                      : `No points ${report} yet.`}
-                </p>
-                {filtered && (
-                  <button className="mt-2 text-accent hover:underline" onClick={() => change(blank)}>
-                    Clear Filters
-                  </button>
-                )}
-              </div>
-            )}
-          </div>
-          <footer className="flex flex-wrap items-center justify-end gap-3 text-sm">
-            <label className="mr-auto flex items-center gap-2">
-              Rows per page
-              <select
-                className={field}
-                value={size}
-                onChange={(e) => {
-                  setSize(+e.target.value);
-                  setPage(1);
-                }}
+                          ) : (
+                            value(row, k)
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {!data.items.length && (
+                <div className="border-t border-line p-8 text-center text-sm">
+                  <p className="font-semibold">
+                    {filtered
+                      ? "No records match the selected filters."
+                      : directory
+                        ? "No customers registered at this store yet."
+                        : report === "earned"
+                          ? "No reward-earning transactions found."
+                          : "No reward redemption transactions found."}
+                  </p>
+                </div>
+              )}
+            </div>
+            <footer className="flex flex-wrap items-center justify-end gap-3 text-sm">
+              <label className="mr-auto flex items-center gap-2">
+                Rows per page
+                <select
+                  className={field}
+                  value={size}
+                  onChange={(e) => {
+                    setSize(+e.target.value);
+                    setPage(1);
+                  }}
+                >
+                  {[25, 50, 100].map((n) => (
+                    <option key={n}>{n}</option>
+                  ))}
+                </select>
+              </label>
+              <span>
+                Page {page} of {pages}
+              </span>
+              <button
+                aria-label="Previous page"
+                className={button}
+                disabled={page <= 1}
+                onClick={() => setPage(page - 1)}
               >
-                {[25, 50, 100].map((n) => (
-                  <option key={n}>{n}</option>
-                ))}
-              </select>
-            </label>
-            <span>
-              Page {page} of {pages}
-            </span>
-            <button
-              aria-label="Previous page"
-              className={button}
-              disabled={page <= 1}
-              onClick={() => setPage(page - 1)}
-            >
-              <ChevronLeft className="size-4" />
-            </button>
-            <button
-              aria-label="Next page"
-              className={button}
-              disabled={page >= pages}
-              onClick={() => setPage(page + 1)}
-            >
-              <ChevronRight className="size-4" />
-            </button>
-          </footer>
-        </>
-      )}
+                <ChevronLeft className="size-4" />
+              </button>
+              <button
+                aria-label="Next page"
+                className={button}
+                disabled={page >= pages}
+                onClick={() => setPage(page + 1)}
+              >
+                <ChevronRight className="size-4" />
+              </button>
+            </footer>
+          </>
+        )}
+      </div>
       <dialog
         ref={dialog}
         onClose={() => setDetail(undefined)}
@@ -389,14 +386,12 @@ function ReportTable({ storeId, report }: { storeId: string; report: Report }) {
               </button>
             </div>
             <dl className="divide-y divide-line text-sm">
-              {[...columns.slice(1), ["email", "Email"] as const, ["tier", "Store tier"] as const].map(
-                ([k, label]) => (
-                  <div key={k} className="flex justify-between gap-4 py-2.5">
-                    <dt className={muted}>{label}</dt>
-                    <dd className="min-w-0 break-all text-right">{value(detail, k)}</dd>
-                  </div>
-                ),
-              )}
+              {details.map(([k, label]) => (
+                <div key={k} className="flex justify-between gap-4 py-2.5">
+                  <dt className={muted}>{label}</dt>
+                  <dd className="min-w-0 break-all text-right">{value(detail, k)}</dd>
+                </div>
+              ))}
             </dl>
           </>
         )}
