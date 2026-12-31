@@ -365,7 +365,7 @@ export function VendorOrdersWorkspace({ selectedStore, theme }: VendorOrdersWork
 
   return (
     <div className="space-y-5">
-      <section className={`rounded-[8px] border p-5 ${styles.panel}`}>
+      <section className="py-1">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <div className="flex items-center gap-3">

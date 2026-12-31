@@ -315,7 +315,7 @@ function PurchasesWorkspaceContent({ theme, selectedStore, account }: BackOffice
 
   return (
     <section className="space-y-5">
-      <section className={`rounded-[8px] border p-6 ${styles.panel}`}>
+      <section className="py-1">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <h1 className="text-2xl font-bold tracking-normal">Purchases</h1>
@@ -335,7 +335,7 @@ function PurchasesWorkspaceContent({ theme, selectedStore, account }: BackOffice
         </div>
       </section>
 
-      <section className={`rounded-[8px] border p-5 ${styles.panel}`} aria-label="Purchase filters">
+      <section className="border-y border-line py-4" aria-label="Purchase filters">
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-6">
           <label className="text-sm font-bold xl:col-span-2">
             Search

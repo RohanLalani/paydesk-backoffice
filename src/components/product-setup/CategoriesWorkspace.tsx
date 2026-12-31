@@ -213,8 +213,11 @@ function CategoryList({
 
       <StatusMessages message={message} error={error} />
 
-      <form onSubmit={handleSubmit} className={`rounded-[8px] border p-6 ${cardClass}`}>
-        <h2 className="text-lg font-bold tracking-normal">Create Category</h2>
+      <form onSubmit={handleSubmit} className="setup-form">
+        <div>
+          <h2>Create category</h2>
+          <p>Choose the department this category belongs to.</p>
+        </div>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <Field label="Category Name" error={fieldErrors.name}>
             <input value={form.name} onChange={(event) => updateForm("name", event.target.value)} disabled={!canEdit || isSaving} placeholder="e.g. Disposable Vapes" className={`h-11 w-full rounded-[8px] border px-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 ${inputClass}`} />
@@ -247,7 +250,7 @@ function CategoryList({
         </div>
       </form>
 
-      <section className={`rounded-[8px] border p-6 ${cardClass}`}>
+      <section className="border-t border-line pt-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <h2 className="text-lg font-bold tracking-normal">Categories</h2>
@@ -277,7 +280,7 @@ function CategoryList({
         </div>
 
         {isLoading ? (
-          <div className="mt-5 flex min-h-44 items-center justify-center gap-2 text-sm font-bold">
+          <div className="mt-5 flex min-h-20 items-center justify-center gap-2 text-sm font-bold">
             <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
             Loading categories...
           </div>
@@ -300,7 +303,7 @@ function CategoryList({
             ))}
           </div>
         ) : (
-          <div className="mt-5 min-h-44 rounded-[8px] border border-dashed p-6">
+          <div className="mt-5 border-t border-line py-5">
             <h3 className="text-base font-bold tracking-normal">No categories found</h3>
             <p className={`mt-2 text-sm font-semibold leading-6 ${mutedClass}`}>Create a category or adjust the search and filters.</p>
           </div>
@@ -400,7 +403,7 @@ function CategoryDetail({ storeId, canEdit, cardClass, nestedClass, inputClass, 
         Back to Categories
       </a>
       <StatusMessages message={message} error={error} />
-      <section className={`rounded-[8px] border p-6 ${cardClass}`}>
+      <section className="border-t border-line pt-5">
         {isLoading && !category ? (
           <div className="flex min-h-32 items-center justify-center gap-2 text-sm font-bold">
             <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
@@ -424,7 +427,7 @@ function CategoryDetail({ storeId, canEdit, cardClass, nestedClass, inputClass, 
       </section>
 
       {category ? (
-        <form onSubmit={saveEdit} className={`rounded-[8px] border p-6 ${cardClass}`}>
+        <form onSubmit={saveEdit} className="border-t border-line pt-5">
           <h2 className="flex items-center gap-2 text-lg font-bold tracking-normal"><Edit3 className="size-4" aria-hidden="true" />Edit Category</h2>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             <Field label="Category Name">
@@ -455,7 +458,7 @@ function CategoryDetail({ storeId, canEdit, cardClass, nestedClass, inputClass, 
         </form>
       ) : null}
 
-      <section className={`rounded-[8px] border p-6 ${cardClass}`}>
+      <section className="border-t border-line pt-5">
         <div role="tablist" aria-label="Category detail tabs" className="flex gap-2 border-b border-slate-500/20">
           <TabButton active={tab === "contents"} onClick={() => setTab("contents")}>Contents</TabButton>
           <TabButton active={tab === "add-products"} onClick={() => setTab("add-products")}>Add Products</TabButton>

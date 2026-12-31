@@ -42,7 +42,7 @@ function MultiPackLogsContent({ theme, selectedStore }: BackOfficeShellContext) 
 
   return (
           <section className="space-y-5">
-            <div className={`rounded-[8px] border p-6 ${panel}`}>
+            <div className="py-1">
               <h1 className="text-2xl font-bold tracking-normal">Multi Pack Logs</h1>
               <p className={`mt-2 text-sm font-semibold ${muted}`}>Review multi-pack proposal and approval audit history.</p>
             </div>

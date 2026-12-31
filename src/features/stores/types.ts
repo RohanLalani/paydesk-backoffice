@@ -50,6 +50,7 @@ export type StoreCapabilities = {
 };
 
 export type Store = {
+  timeZone?: string;
   id: string;
   name: string;
   address?: string;

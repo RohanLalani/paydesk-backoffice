@@ -237,7 +237,7 @@ function InventoryOverviewContent({ theme, selectedStore }: BackOfficeShellConte
 
   return (
     <section className="space-y-5">
-      <section className={`rounded-[8px] border p-6 ${styles.panel}`}>
+      <header>
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <h1 className="text-2xl font-bold tracking-normal">Inventory Overview</h1>
@@ -275,7 +275,7 @@ function InventoryOverviewContent({ theme, selectedStore }: BackOfficeShellConte
             </button>
           </div>
         </div>
-      </section>
+      </header>
 
       {error && overview ? (
         <p role="alert" className="text-sm font-semibold">Refresh failed. Showing the last available inventory.</p>
@@ -302,20 +302,20 @@ function InventoryOverviewContent({ theme, selectedStore }: BackOfficeShellConte
         </section>
       ) : null}
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-live="polite">
+      <section className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line xl:grid-cols-4" aria-live="polite">
         {loading && !overview
           ? Array.from({ length: 4 }).map((_, index) => (
-              <div key={index} className={`rounded-[8px] border p-5 ${styles.panel}`}>
+              <div key={index} className="min-w-0 bg-surface p-4">
                 <div className="h-4 w-28 rounded-[4px] bg-slate-400/20" />
                 <div className="mt-4 h-8 w-24 rounded-[4px] bg-slate-400/20" />
                 <div className="mt-3 h-4 w-full rounded-[4px] bg-slate-400/20" />
               </div>
             ))
           : summaryCards.map((card) => (
-              <div key={card.label} className={`rounded-[8px] border p-5 ${styles.panel}`}>
-                <p className={`text-xs font-extrabold uppercase ${styles.muted}`}>{card.label}</p>
-                <p className="mt-3 text-3xl font-extrabold tracking-normal">{card.value}</p>
-                <p className={`mt-3 text-sm font-semibold leading-6 ${styles.muted}`}>{card.helper}</p>
+              <div key={card.label} className="min-w-0 bg-surface p-4">
+                <p className={`text-xs font-semibold ${styles.muted}`}>{card.label}</p>
+                <p className="mt-2 text-2xl font-bold">{card.value}</p>
+                <p className={`mt-1 text-xs leading-5 ${styles.muted}`}>{card.helper}</p>
               </div>
             ))}
       </section>

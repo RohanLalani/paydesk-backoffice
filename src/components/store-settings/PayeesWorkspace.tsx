@@ -236,7 +236,7 @@ function PayeesContent({ theme, selectedStore, canEdit }: BackOfficeShellContext
 
   return (
     <section className="mx-auto w-full max-w-[1320px] space-y-5">
-      <div className={`rounded-[8px] border p-6 ${styles.panel}`}>
+      <div className="py-1">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <h1 className="text-2xl font-bold tracking-normal">Payees</h1>
@@ -262,7 +262,7 @@ function PayeesContent({ theme, selectedStore, canEdit }: BackOfficeShellContext
         {!canEdit ? <Alert tone="warning" title="You can view payees, but you do not have permission to manage them." /> : null}
       </div>
 
-      <section className={`rounded-[8px] border p-5 ${styles.panel}`} aria-label="Payee filters">
+      <section className="border-y border-line py-4" aria-label="Payee filters">
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_170px_170px_170px_140px]">
           <label className="relative block">
             <span className="sr-only">Search payees</span>

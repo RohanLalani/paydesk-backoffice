@@ -171,7 +171,6 @@ function DepartmentsWorkspaceContent({
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
 
-  const cardClass = "border-line bg-surface";
   const nestedClass = "border-line bg-background";
   const inputClass = isDark
     ? "border-line bg-control text-foreground placeholder:text-slate-500 disabled:bg-background disabled:text-slate-500"
@@ -345,11 +344,10 @@ function DepartmentsWorkspaceContent({
         {!canEdit ? <Alert tone="warning" title="You do not have permission to manage departments." /> : null}
       </div>
 
-      <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
+      <form ref={formRef} onSubmit={handleSubmit} className="max-w-[65rem]">
         <DepartmentFormSection
           title="Department Details"
           subtitle={editingDepartment ? "Update this department's core setup." : "Add the core setup for products and POS workflows."}
-          className={cardClass}
           mutedClass={mutedClass}
         >
           <div className="grid gap-4 md:grid-cols-2">
@@ -390,7 +388,6 @@ function DepartmentsWorkspaceContent({
         <DepartmentFormSection
           title="Pricing and Ring-Up Defaults"
           subtitle="Set optional product defaults and manual ring-up guardrails."
-          className={cardClass}
           mutedClass={mutedClass}
         >
           <div className="grid gap-4 md:grid-cols-3">
@@ -409,10 +406,9 @@ function DepartmentsWorkspaceContent({
         <DepartmentFormSection
           title="Department Behavior"
           subtitle="Choose the default sales, inventory, and POS behavior for this department."
-          className={cardClass}
           mutedClass={mutedClass}
         >
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="setting-rows">
             <ToggleRow label="Track inventory" helper="Products in this department track on-hand quantities by default." checked={form.trackInventory} disabled={!canEdit || isSaving} onChange={(checked) => updateForm("trackInventory", checked)} />
             <ToggleRow label="Allow negative inventory sales" helper="Allow sales when tracked inventory is below zero." checked={form.allowNegativeInventorySales} disabled={!canEdit || isSaving} onChange={(checked) => updateForm("allowNegativeInventorySales", checked)} />
             <ToggleRow label="Allow EBT" helper="Products in this department are EBT eligible by default." checked={form.allowEbt} disabled={!canEdit || isSaving} onChange={(checked) => updateForm("allowEbt", checked)} />
@@ -422,7 +418,7 @@ function DepartmentsWorkspaceContent({
           </div>
         </DepartmentFormSection>
 
-        <div className={`flex flex-col-reverse gap-3 rounded-[8px] border p-6 sm:flex-row sm:justify-end ${cardClass}`}>
+        <div className="flex flex-wrap justify-end gap-3 pb-2">
           {editingDepartment ? (
             <button
               type="button"
@@ -454,7 +450,7 @@ function DepartmentsWorkspaceContent({
         </div>
       </form>
 
-      <div className={`rounded-[8px] border p-6 ${cardClass}`}>
+      <div className="border-t border-line pt-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
               <h2 className="text-lg font-bold tracking-normal">Existing Departments</h2>
@@ -473,7 +469,7 @@ function DepartmentsWorkspaceContent({
             </button>
           </div>
 
-          <div className="mt-5 grid gap-3 md:grid-cols-[minmax(0,1fr)_180px]">
+          <div className="mt-4 grid max-w-2xl gap-3 md:grid-cols-[minmax(0,1fr)_180px]">
             <label className="relative block">
               <span className="sr-only">Search departments</span>
               <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedClass}`} aria-hidden="true" />
@@ -500,7 +496,7 @@ function DepartmentsWorkspaceContent({
 
           <div className={`mt-5 overflow-hidden rounded-[8px] border ${nestedClass}`}>
             {isLoading ? (
-              <div className="flex min-h-44 items-center justify-center gap-2 text-sm font-bold">
+              <div className="flex min-h-20 items-center justify-center gap-2 text-sm font-bold">
                 <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
                 Loading departments...
               </div>
@@ -612,18 +608,16 @@ function DepartmentsWorkspaceContent({
 function DepartmentFormSection({
   title,
   subtitle,
-  className,
   mutedClass,
   children,
 }: {
   title: string;
   subtitle: string;
-  className: string;
   mutedClass: string;
   children: ReactNode;
 }) {
   return (
-    <section className={`rounded-[8px] border p-6 ${className}`}>
+    <section className="setup-form">
       <div>
         <h2 className="text-lg font-bold tracking-normal">{title}</h2>
         <p className={`mt-1.5 text-sm font-semibold leading-6 ${mutedClass}`}>{subtitle}</p>

@@ -627,8 +627,9 @@ function PurchaseHeaderForm({ header, payees, filteredPayees, selectedPayee, pay
   onUpdate: <K extends keyof PurchaseHeaderState>(key: K, value: PurchaseHeaderState[K]) => void;
 }) {
   return (
-    <section className={`rounded-[8px] border p-5 ${styles.panel}`}>
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+    <section className="border-y border-line py-4">
+      <h2 className="mb-3 font-semibold">Invoice details</h2>
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-[10rem_minmax(14rem,1fr)_minmax(9rem,0.65fr)_12rem]">
         <Field label="Purchase Date" error={errors.purchaseDate} required styles={styles}>
           <input type="date" value={header.purchaseDate} onChange={(event) => onUpdate("purchaseDate", event.target.value)} className={inputClass(styles)} />
         </Field>
@@ -668,7 +669,7 @@ function ManualPurchaseEntry({ manual, margin, departments, styles, onUpdate }: 
   return (
     <div className="space-y-4" role="tabpanel" id="panel-manual" aria-labelledby="tab-manual">
       <p className={`text-sm font-semibold leading-6 ${styles.muted}`}>Use these fields for a single summary entry of the complete invoice. Only total case cost and total case retail are required here.</p>
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+      <div className="grid max-w-[66rem] gap-4 sm:grid-cols-2 xl:grid-cols-[repeat(4,minmax(0,1fr))_minmax(12rem,1.5fr)]">
         <Field label="Default Margin" styles={styles}><input inputMode="decimal" value={manual.defaultMargin} onChange={(event) => onUpdate("defaultMargin", event.target.value)} className={inputClass(styles)} /></Field>
         <Field label="Cost" styles={styles}><input inputMode="decimal" value={manual.cost} onChange={(event) => onUpdate("cost", event.target.value)} className={inputClass(styles)} /></Field>
         <Field label="Retail" styles={styles}><input inputMode="decimal" value={manual.retail} onChange={(event) => { onUpdate("retailTouched", true); onUpdate("retail", event.target.value); }} className={inputClass(styles)} /></Field>

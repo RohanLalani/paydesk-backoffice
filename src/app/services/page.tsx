@@ -323,7 +323,7 @@ function ServicesContent({ selectedStore, capabilities, theme }: BackOfficeShell
   }
 
   return (
-    <section className="rounded-[8px] border p-6 border-line bg-surface">
+    <section className="settings-page">
       <h1 className="text-2xl font-bold tracking-normal">Services</h1>
       <p className={`mt-2 max-w-[720px] text-sm font-semibold leading-6 ${isDark ? "text-slate-400" : "text-slate-500"}`}>
         Manage included store features and optional paid services.
@@ -332,43 +332,44 @@ function ServicesContent({ selectedStore, capabilities, theme }: BackOfficeShell
       {successMessage ? <p className="mt-5 rounded-[8px] border border-emerald-500/25 bg-emerald-500/10 p-3 text-sm font-bold text-accent">{successMessage}</p> : null}
       {error ? <p className="mt-5 rounded-[8px] border border-red-500/25 bg-red-500/10 p-3 text-sm font-bold text-red-500">{error}</p> : null}
 
-      <div className="mt-7 grid gap-5">
-        <section className="rounded-[8px] border p-5 border-line bg-background">
-          <h2 className="text-base font-bold">Included store features</h2>
-          <div className="mt-4 grid gap-3">
+      <div className="divide-y divide-line">
+        <section className="settings-section">
+          <div>
+            <h2>Included features</h2>
+            <p>Changes here take effect immediately. Neither feature adds a monthly charge.</p>
+          </div>
+          <div className="setting-rows">
             <PayDeskSwitch
               label="Lottery"
-              helper="Included feature, no monthly add-on charge."
+              helper="Show the Lottery workspace for this store."
               checked={lottery}
               disabled={isSavingFeature}
               onChange={(checked) => {
                 setLottery(checked);
                 void saveIncludedFeatures(checked, recipeSuite);
               }}
-              className="flex-row-reverse items-center justify-between gap-4"
             />
             <PayDeskSwitch
               label="Recipe Suite"
-              helper="Included feature, no monthly add-on charge."
+              helper="Show the recipe management workspace."
               checked={recipeSuite}
               disabled={isSavingFeature}
               onChange={(checked) => {
                 setRecipeSuite(checked);
                 void saveIncludedFeatures(lottery, checked);
               }}
-              className="flex-row-reverse items-center justify-between gap-4"
             />
           </div>
         </section>
 
-        <section className="rounded-[8px] border p-5 border-line bg-background">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <section className="settings-section">
+          <div>
+            <h2>Loyalty</h2>
+            <p>Offer customer rewards with this paid add-on.</p>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="text-base font-bold">Loyalty</h2>
-              <p className={`mt-2 text-sm font-semibold leading-6 ${isDark ? "text-slate-400" : "text-slate-500"}`}>
-                Customer loyalty tools and rewards for this store.
-              </p>
-              <p className="mt-3 text-sm font-extrabold text-accent">$49 / store / month</p>
+              <p className="text-base font-bold">$49 / store / month</p>
               <p className={`mt-1 text-xs font-bold uppercase ${isDark ? "text-slate-400" : "text-slate-500"}`}>
                 Status: {isLoading ? "Loading" : statusLabel(loyalty?.status)}
               </p>

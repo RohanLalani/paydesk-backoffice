@@ -32,7 +32,6 @@ const modalStyles = {
   light: {
     overlay: "bg-[rgba(15,23,42,0.20)] backdrop-blur-sm",
     panel: "border-line bg-white text-foreground shadow-lg",
-    inner: "border-line bg-background",
     title: "text-foreground",
     body: "text-slate-500",
     label: "text-foreground",
@@ -49,7 +48,6 @@ const modalStyles = {
   dark: {
     overlay: "bg-[rgba(0,0,0,0.55)] backdrop-blur-sm",
     panel: "border-line bg-raised text-foreground shadow-lg",
-    inner: "border-line bg-background",
     title: "text-foreground",
     body: "text-slate-500",
     label: "text-foreground",
@@ -271,9 +269,9 @@ export function CreateStoreModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className={`mt-5 rounded-lg border p-4 ${styles.inner}`}>
+        <form onSubmit={handleSubmit} className="mt-5 border-t border-line pt-4">
           <motion.div
-            className="space-y-5"
+            className="space-y-4"
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.22, delay: 0.08, ease: "easeOut" }}
@@ -365,8 +363,8 @@ export function CreateStoreModal({
               </div>
             </div>
 
-            <fieldset className="grid gap-3">
-              <legend className={`text-sm font-bold ${styles.label}`}>
+            <fieldset className="setting-rows">
+              <legend className={`mb-2 text-sm font-bold ${styles.label}`}>
                 Included Store Features
               </legend>
               {[
@@ -390,13 +388,6 @@ export function CreateStoreModal({
                   checked={feature.checked}
                   onChange={feature.onChange}
                   disabled={isSubmitting}
-                  className={`rounded-[8px] border p-3 text-sm transition ${
-                    feature.checked
-                      ? "border-accent bg-action/10"
-                      : theme === "dark"
-                        ? "border-line bg-night"
-                        : "border-line bg-white"
-                  }`}
                 />
               ))}
             </fieldset>

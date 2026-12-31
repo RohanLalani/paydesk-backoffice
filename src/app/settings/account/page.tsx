@@ -23,8 +23,6 @@ const styles = {
   light: {
     screen:
       "bg-background text-slate-950",
-    frame: "border-line bg-surface",
-    card: "border-line bg-white",
     muted: "text-slate-600",
     title: "text-slate-950",
     control: "border-line bg-white text-slate-700 hover:border-accent/60 hover:text-accent",
@@ -33,8 +31,6 @@ const styles = {
   dark: {
     screen:
       "bg-background text-foreground",
-    frame: "border-line bg-surface",
-    card: "border-line bg-raised",
     muted: "text-slate-300",
     title: "text-foreground",
     control: "border-line bg-raised text-slate-300 hover:border-accent/60 hover:text-accent",
@@ -64,12 +60,12 @@ function SettingsSection({
   const themeStyles = styles[theme];
 
   return (
-    <section className={`rounded-[8px] border p-5 ${themeStyles.card}`}>
+    <section className="settings-section">
       <h2 className={`flex items-center gap-2 text-lg font-bold ${themeStyles.title}`}>
         {icon}
         {title}
       </h2>
-      <div className="mt-5">{children}</div>
+      <div className="min-w-0">{children}</div>
     </section>
   );
 }
@@ -109,7 +105,7 @@ export default function AccountSettingsPage() {
   return (
     <main data-paydesk-theme={theme} className={`min-h-dvh w-full px-4 py-6 sm:px-6 lg:px-8 ${themeStyles.screen}`}>
       <motion.section
-        className={`mx-auto min-h-[calc(100dvh-3rem)] w-full max-w-[900px] rounded-xl border p-5 sm:p-7 lg:p-9 ${themeStyles.frame}`}
+        className="settings-page"
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: "easeOut" }}
@@ -130,30 +126,30 @@ export default function AccountSettingsPage() {
           </div>
         </header>
 
-        <div className="mt-8 grid gap-4 lg:grid-cols-2">
+        <div className="divide-y divide-line">
           <SettingsSection
             title="Profile Information"
             icon={<User className="size-5" aria-hidden="true" />}
             theme={theme}
           >
-            <dl className="grid gap-4">
-              <div>
-                <dt className={`text-xs font-bold uppercase tracking-[0.08em] ${themeStyles.muted}`}>
+            <dl className="grid gap-3 text-sm">
+              <div className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:items-baseline">
+                <dt className={`text-sm font-medium ${themeStyles.muted}`}>
                   Name
                 </dt>
-                <dd className="mt-1 text-base font-semibold">{displayValue(account?.name)}</dd>
+                <dd className="min-w-0 wrap-anywhere font-semibold">{displayValue(account?.name)}</dd>
               </div>
-              <div>
-                <dt className={`text-xs font-bold uppercase tracking-[0.08em] ${themeStyles.muted}`}>
+              <div className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:items-baseline">
+                <dt className={`text-sm font-medium ${themeStyles.muted}`}>
                   Email
                 </dt>
-                <dd className="mt-1 text-base font-semibold">{displayValue(account?.email)}</dd>
+                <dd className="min-w-0 wrap-anywhere font-semibold">{displayValue(account?.email)}</dd>
               </div>
-              <div>
-                <dt className={`text-xs font-bold uppercase tracking-[0.08em] ${themeStyles.muted}`}>
+              <div className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:items-baseline">
+                <dt className={`text-sm font-medium ${themeStyles.muted}`}>
                   Role
                 </dt>
-                <dd className="mt-1 text-base font-semibold">{formatRole(account?.role)}</dd>
+                <dd className="min-w-0 wrap-anywhere font-semibold">{formatRole(account?.role)}</dd>
               </div>
             </dl>
           </SettingsSection>
@@ -165,12 +161,12 @@ export default function AccountSettingsPage() {
           >
             <button
               type="button"
-              className="inline-flex h-11 items-center gap-2 rounded-[7px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35"
+              className="inline-flex h-9 items-center gap-2 rounded-[7px] bg-action px-4 text-sm font-bold text-white transition hover:bg-action-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35"
             >
               <KeyRound className="size-4" aria-hidden="true" />
               Change Password
             </button>
-            <p className={`mt-4 text-sm font-medium leading-6 ${themeStyles.muted}`}>
+            <p className={`mt-2 text-sm font-medium leading-5 ${themeStyles.muted}`}>
               Two Factor Authentication placeholder
             </p>
           </SettingsSection>
@@ -204,7 +200,7 @@ export default function AccountSettingsPage() {
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex h-11 items-center gap-2 rounded-[7px] bg-red-600 px-4 text-sm font-bold text-white transition hover:bg-red-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-500/35"
+              className="inline-flex h-9 items-center gap-2 rounded-[7px] bg-red-600 px-4 text-sm font-bold text-white transition hover:bg-red-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-500/35"
             >
               <LogOut className="size-4" aria-hidden="true" />
               Logout
@@ -216,18 +212,18 @@ export default function AccountSettingsPage() {
             icon={<Store className="size-5" aria-hidden="true" />}
             theme={theme}
           >
-            <dl className="grid gap-4">
-              <div>
-                <dt className={`text-xs font-bold uppercase tracking-[0.08em] ${themeStyles.muted}`}>
+            <dl className="grid gap-3 text-sm">
+              <div className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:items-baseline">
+                <dt className={`text-sm font-medium ${themeStyles.muted}`}>
                   PayDesk version
                 </dt>
-                <dd className="mt-1 text-base font-semibold">{packageJson.version}</dd>
+                <dd className="min-w-0 wrap-anywhere font-semibold">{packageJson.version}</dd>
               </div>
-              <div>
-                <dt className={`text-xs font-bold uppercase tracking-[0.08em] ${themeStyles.muted}`}>
+              <div className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:items-baseline">
+                <dt className={`text-sm font-medium ${themeStyles.muted}`}>
                   Current selected store
                 </dt>
-                <dd className="mt-1 text-base font-semibold">
+                <dd className="min-w-0 wrap-anywhere font-semibold">
                   {selectedStore?.name ?? "No store selected"}
                 </dd>
               </div>

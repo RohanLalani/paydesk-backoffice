@@ -960,7 +960,7 @@ function Content({
       onSubmit={submitPromotion("ACTIVE")}
       className="space-y-4"
     >
-      <div className={`rounded-[8px] border p-5 ${panel}`}>
+      <div className="py-1">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Link
@@ -1035,7 +1035,7 @@ function Content({
           </p>
         )}
       </div>
-      <Card title="1. Promotion name" panel={panel}>
+      <PromotionSection title="1. Promotion name">
         <div className="grid gap-4 md:grid-cols-2">
           <Field label="Promotion name" error={errors.name?.message}>
             <input {...register("name")} className={input} />
@@ -1053,8 +1053,8 @@ function Content({
             />
           </Field>
         </div>
-      </Card>
-      <Card title="2. Choose the deal type" panel={panel}>
+      </PromotionSection>
+      <PromotionSection title="2. Choose the deal type">
         <p className="mb-3 text-sm font-semibold text-slate-500">
           Choose how the customer should receive the discount.
         </p>
@@ -1068,8 +1068,8 @@ function Content({
             />
           ))}
         </div>
-      </Card>
-      <Card title="3. Configure the offer" panel={panel}>
+      </PromotionSection>
+      <PromotionSection title="3. Configure the offer">
         <div className="grid gap-4 md:grid-cols-3">
           {fields[resolvedType].map((field) =>
             field.kind === "boolean" ? (
@@ -1111,8 +1111,8 @@ function Content({
             {customerOffer ?? "Complete the promotion details to preview the customer offer."}
           </p>
         </div>
-      </Card>
-      <Card title="4. Choose eligible products" panel={panel}>
+      </PromotionSection>
+      <PromotionSection title="4. Choose eligible products">
         <ProductFinder
           search={search}
           setSearch={setSearch}
@@ -1137,9 +1137,9 @@ function Content({
             register={register("useSeparateRewardProducts")}
           />
         </div>
-      </Card>
+      </PromotionSection>
       {separate && (
-        <Card title="4a. Choose reward products" panel={panel}>
+        <PromotionSection title="4a. Choose reward products">
           <ProductFinder
             search={search}
             setSearch={setSearch}
@@ -1153,9 +1153,9 @@ function Content({
             }
             onRemove={(id) => setRewards((s) => s.filter((p) => p.id !== id))}
           />
-        </Card>
+        </PromotionSection>
       )}
-      <Card title="5. Schedule and limits" panel={panel}>
+      <PromotionSection title="5. Schedule and limits">
         <div className="grid gap-4 md:grid-cols-3">
           <Field label="Start date and time" error={errors.startAt?.message}>
             <input
@@ -1251,13 +1251,13 @@ function Content({
             />
           </Field>
         </div>
-      </Card>
-      <Card title="6. Review the customer offer" panel={panel}>
+      </PromotionSection>
+      <PromotionSection title="6. Review the customer offer">
         <p className="text-sm font-extrabold text-accent">Customer offer</p>
         <p className="mt-2 font-semibold leading-7">{customerOffer ?? "Complete the promotion details to preview the customer offer."}</p>
         <p className="font-semibold leading-7">{summary}</p>
-      </Card>
-      <Card title="7. Save promotion" panel={panel}>
+      </PromotionSection>
+      <PromotionSection title="7. Save promotion">
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
@@ -1279,22 +1279,20 @@ function Content({
             Save promotion
           </button>
         </div>
-      </Card>
+      </PromotionSection>
     </form>
   );
 }
-function Card({
+function PromotionSection({
   title,
-  panel,
   children,
 }: {
   title: string;
-  panel: string;
   children: React.ReactNode;
 }) {
   return (
-    <section className={`rounded-[8px] border p-5 ${panel}`}>
-      <h2 className="mb-4 text-lg font-extrabold">{title}</h2>
+    <section className="border-t border-line pt-5">
+      <h2 className="mb-4 text-base font-semibold">{title}</h2>
       {children}
     </section>
   );

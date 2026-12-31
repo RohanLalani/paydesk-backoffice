@@ -217,7 +217,7 @@ function PriceGroupList({
 
       <StatusMessages message={message} error={error} />
 
-      <form onSubmit={handleSubmit} className={`rounded-[8px] border p-6 ${cardClass}`}>
+      <form onSubmit={handleSubmit} className="setup-form">
         <div>
           <h2 className="text-lg font-bold tracking-normal">Create Price Group</h2>
           <p className={`mt-1.5 text-sm font-semibold leading-6 ${mutedClass}`}>New groups start with a default retail value; assigned products may still use a different Unit Retail.</p>
@@ -246,7 +246,7 @@ function PriceGroupList({
         </div>
       </form>
 
-      <section className={`rounded-[8px] border p-6 ${cardClass}`}>
+      <section className="border-t border-line pt-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <h2 className="text-lg font-bold tracking-normal">Price Groups</h2>
@@ -257,7 +257,7 @@ function PriceGroupList({
             Refresh
           </button>
         </div>
-        <div className="mt-5 grid gap-3 md:grid-cols-[minmax(0,1fr)_180px]">
+        <div className="mt-4 grid max-w-2xl gap-3 md:grid-cols-[minmax(0,1fr)_180px]">
           <label className="relative block">
             <Search className={`pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 ${mutedClass}`} aria-hidden="true" />
             <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search price groups" className={`h-11 w-full rounded-[8px] border py-2 pl-10 pr-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 ${inputClass}`} />
@@ -270,14 +270,14 @@ function PriceGroupList({
         </div>
 
         {isLoading ? (
-          <div className="mt-5 flex min-h-44 items-center justify-center gap-2 text-sm font-bold">
+          <div className="mt-5 flex min-h-20 items-center justify-center gap-2 text-sm font-bold">
             <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
             Loading price groups...
           </div>
         ) : visiblePriceGroups.length ? (
           <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {visiblePriceGroups.map((priceGroup) => (
-              <a key={priceGroup.id} href={`/product-setup/price-groups/details?id=${encodeURIComponent(priceGroup.id)}`} className={`group flex min-h-44 flex-col rounded-[8px] border p-4 outline-none transition hover:-translate-y-0.5 hover:border-accent focus-visible:ring-4 focus-visible:ring-accent/25 ${cardClass}`}>
+              <a key={priceGroup.id} href={`/product-setup/price-groups/details?id=${encodeURIComponent(priceGroup.id)}`} className={`group flex flex-col rounded-[8px] border p-4 outline-none transition hover:-translate-y-0.5 hover:border-accent focus-visible:ring-4 focus-visible:ring-accent/25 ${cardClass}`}>
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h3 className="text-base font-extrabold tracking-normal">{priceGroup.name}</h3>
@@ -285,7 +285,7 @@ function PriceGroupList({
                   </div>
                   <Badge tone={priceGroup.isActive ? "success" : "neutral"}>{priceGroup.isActive ? "Active" : "Inactive"}</Badge>
                 </div>
-                <div className="mt-5 grid grid-cols-2 gap-3 text-sm font-bold">
+                <div className="mt-3 grid grid-cols-2 gap-3 text-sm font-medium">
                   <Metric label="Products" value={priceGroup.productCount} mutedClass={mutedClass} />
                   <Metric label="Mismatched" value={priceGroup.mismatchedItemCount} mutedClass={mutedClass} />
                 </div>
@@ -297,7 +297,7 @@ function PriceGroupList({
             ))}
           </div>
         ) : (
-          <div className="mt-5 min-h-44 rounded-[8px] border border-dashed p-6">
+          <div className="mt-5 border-t border-line py-5">
             <h3 className="text-base font-bold tracking-normal">No price groups found</h3>
             <p className={`mt-2 text-sm font-semibold leading-6 ${mutedClass}`}>Create a price group or adjust the search and status filters.</p>
           </div>
@@ -414,7 +414,7 @@ function PriceGroupDetail({
 
       <StatusMessages message={message} error={error} />
 
-      <section className={`rounded-[8px] border p-6 ${cardClass}`}>
+      <section className="border-t border-line pt-5">
         {isLoading && !priceGroup ? (
           <div className="flex min-h-32 items-center justify-center gap-2 text-sm font-bold">
             <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
@@ -440,7 +440,7 @@ function PriceGroupDetail({
       </section>
 
       {priceGroup ? (
-        <form onSubmit={saveEdit} className={`rounded-[8px] border p-6 ${cardClass}`}>
+        <form onSubmit={saveEdit} className="border-t border-line pt-5">
           <h2 className="flex items-center gap-2 text-lg font-bold tracking-normal">
             <Edit3 className="size-4" aria-hidden="true" />
             Edit Price Group
@@ -466,7 +466,7 @@ function PriceGroupDetail({
         </form>
       ) : null}
 
-      <section className={`rounded-[8px] border p-6 ${cardClass}`}>
+      <section className="border-t border-line pt-5">
         <div role="tablist" aria-label="Price group detail tabs" className="flex gap-2 border-b border-slate-500/20">
           <TabButton active={tab === "contents"} onClick={() => setTab("contents")}>Contents</TabButton>
           <TabButton active={tab === "add-products"} onClick={() => setTab("add-products")}>Add Products</TabButton>

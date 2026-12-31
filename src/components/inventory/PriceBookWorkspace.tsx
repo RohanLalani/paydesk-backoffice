@@ -282,7 +282,7 @@ function PriceBookContent({ theme, selectedStore }: BackOfficeShellContext) {
         </p>
       </div>
 
-      <section className={`rounded-[8px] border p-5 ${styles.panel}`} aria-label="Price book filters">
+      <section className="border-y border-line py-4" aria-label="Price book filters">
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           <label className="text-sm font-bold">
             Search

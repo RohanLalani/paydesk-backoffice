@@ -61,7 +61,7 @@ function LoyaltySummaryContent({ capabilities, selectedStore, theme }: BackOffic
 
   if (!capabilities.loyalty.available) {
     return (
-      <section className={`rounded-[8px] border p-6 ${panel}`}>
+      <section className="py-1">
         <h1 className="text-2xl font-bold tracking-normal">Loyalty Summary</h1>
         <p className={`mt-2 max-w-[720px] text-sm font-semibold leading-6 ${muted}`}>
           Manage customer loyalty tools and rewards for this store.
@@ -81,7 +81,7 @@ function LoyaltySummaryContent({ capabilities, selectedStore, theme }: BackOffic
 
   return (
     <section className="space-y-5">
-      <div className={`rounded-[8px] border p-6 ${panel}`}>
+      <div className="py-1">
         <h1 className="text-2xl font-bold tracking-normal">Loyalty Summary</h1>
         <p className={`mt-2 max-w-[720px] text-sm font-semibold leading-6 ${muted}`}>
           Manage customer loyalty tools and rewards for this store.

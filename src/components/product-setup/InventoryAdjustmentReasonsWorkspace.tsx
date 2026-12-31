@@ -55,7 +55,6 @@ function InventoryAdjustmentReasonsContent({
   const [isSaving, setIsSaving] = useState(false);
   const [search, setSearch] = useState("");
 
-  const cardClass = "border-line bg-surface";
   const nestedClass = "border-line bg-background";
   const inputClass = isDark
     ? "border-line bg-control text-foreground placeholder:text-slate-500 disabled:bg-background disabled:text-slate-500"
@@ -166,7 +165,7 @@ function InventoryAdjustmentReasonsContent({
         {!canEdit ? <Alert tone="warning" title="You do not have permission to manage inventory adjustment reasons." /> : null}
       </div>
 
-      <form onSubmit={handleSubmit} className={`rounded-[8px] border p-6 ${cardClass}`}>
+      <form onSubmit={handleSubmit} className="setup-form">
         <div>
           <h2 className="text-lg font-bold tracking-normal">Create Reason</h2>
           <p className={`mt-1.5 text-sm font-semibold leading-6 ${mutedClass}`}>
@@ -191,7 +190,7 @@ function InventoryAdjustmentReasonsContent({
               onChange={(event) => updateForm("description", event.target.value)}
               disabled={!canEdit || isSaving}
               placeholder="Used when inventory is reduced because an item was damaged."
-              className={`min-h-24 w-full resize-y rounded-[8px] border px-3 py-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 disabled:cursor-not-allowed ${inputClass}`}
+              className={`min-h-20 w-full resize-y rounded-[8px] border px-3 py-3 text-sm font-bold outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 disabled:cursor-not-allowed ${inputClass}`}
             />
           </Field>
         </div>
@@ -208,7 +207,7 @@ function InventoryAdjustmentReasonsContent({
         </div>
       </form>
 
-      <div className={`rounded-[8px] border p-6 ${cardClass}`}>
+      <div className="border-t border-line pt-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <h2 className="text-lg font-bold tracking-normal">Existing Reasons</h2>
@@ -240,7 +239,7 @@ function InventoryAdjustmentReasonsContent({
 
         <div className={`mt-5 overflow-hidden rounded-[8px] border ${nestedClass}`}>
           {isLoading ? (
-            <div className="flex min-h-44 items-center justify-center gap-2 text-sm font-bold">
+            <div className="flex min-h-20 items-center justify-center gap-2 text-sm font-bold">
               <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
               Loading reasons...
             </div>

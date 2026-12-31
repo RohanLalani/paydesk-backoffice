@@ -1,11 +1,5 @@
-import { BackOfficePlaceholderPage } from "@/src/components/layout/BackOfficePlaceholderPage";
+import { CustomerWorkspace } from "@/src/app/customers/CustomerWorkspace";
 
-export default function CustomersPage() {
-  return (
-    <BackOfficePlaceholderPage
-      activeItem="customers"
-      title="Customers"
-      description="Customer profiles and loyalty tools will be available here soon."
-    />
-  );
+export default function Page() {
+  return <CustomerWorkspace report="customers" />;
 }

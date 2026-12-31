@@ -233,7 +233,7 @@ export function StoreSelector() {
   return (
     <main data-paydesk-theme={theme} className={`min-h-dvh w-full px-4 py-6 sm:px-6 lg:px-8 ${styles.screen}`}>
       <motion.section
-        className={`mx-auto flex w-full max-w-[1024px] flex-col rounded-xl border ${styles.frame}`}
+        className="mx-auto flex w-full max-w-4xl flex-col"
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
@@ -298,7 +298,7 @@ export function StoreSelector() {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search stores..."
-                className={`h-12 w-full rounded-[8px] border pl-12 pr-4 text-sm font-medium outline-none transition focus:ring-4 ${styles.input}`}
+                className={`h-10 w-full rounded-[8px] border pl-12 pr-4 text-sm font-medium outline-none transition focus:ring-4 ${styles.input}`}
               />
             </label>
 
@@ -308,7 +308,7 @@ export function StoreSelector() {
                   type="button"
                   whileTap={{ scale: 0.97 }}
                   onClick={handleCreateStore}
-                  className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-[7px] bg-action px-6 text-sm font-bold text-white transition hover:bg-action-hover sm:flex-none"
+                  className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-[7px] bg-action px-6 text-sm font-bold text-white transition hover:bg-action-hover sm:flex-none"
                 >
                   <Plus className="size-5" aria-hidden="true" />
                   Create Store
@@ -342,7 +342,7 @@ export function StoreSelector() {
             </motion.div>
           ) : null}
 
-          <div className="mt-6 grid flex-1 content-start gap-4 overflow-y-auto pb-2 lg:grid-cols-2">
+          <div className="mt-6 grid flex-1 content-start gap-3 overflow-y-auto pb-2 lg:grid-cols-2">
             {loadState === "loading" ? (
               Array.from({ length: 4 }, (_, index) => <SkeletonCard key={index} theme={theme} />)
             ) : null}

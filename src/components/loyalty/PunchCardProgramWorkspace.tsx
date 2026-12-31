@@ -314,7 +314,7 @@ function PunchCardProgramContent({ capabilities, selectedStore, theme }: BackOff
 
   if (!canUseLoyalty) {
     return (
-      <section className={`rounded-[8px] border p-6 ${styles.panel}`}>
+      <section className="py-1">
         <h1 className="text-2xl font-bold tracking-normal">Punch Card Program</h1>
         <p className={`mt-2 max-w-[720px] text-sm font-semibold leading-6 ${styles.muted}`}>
           Customers will earn a reward after completing a configured number of qualifying transactions.
@@ -337,14 +337,14 @@ function PunchCardProgramContent({ capabilities, selectedStore, theme }: BackOff
 
   return (
     <section className="space-y-5">
-      <div className={`rounded-[8px] border p-6 ${styles.panel}`}>
+      <div className="py-1">
         <h1 className="text-2xl font-bold tracking-normal">Punch Card Program</h1>
         <p className={`mt-2 max-w-[760px] text-sm font-semibold leading-6 ${styles.muted}`}>
           Configure the reward customers earn after completing a set number of qualifying transactions.
         </p>
       </div>
 
-      <section className={`rounded-[8px] border p-5 ${styles.panel}`} aria-label="Punch card program setup">
+      <section className="border-y border-line py-4" aria-label="Punch card program setup">
         <Stepper currentIndex={stepIndex} styles={styles} />
 
         <div className="mt-7">
@@ -526,7 +526,7 @@ function RewardStep({
       </div>
 
       {rewardType === "PERCENTAGE_DISCOUNT" ? (
-        <section className={`rounded-[8px] border p-5 ${styles.nested}`}>
+        <section className="border-t border-line py-4">
           <h3 className="text-base font-extrabold">Percentage Discount</h3>
           <label className="mt-4 block max-w-sm text-sm font-bold">
             Discount Percentage
@@ -538,7 +538,7 @@ function RewardStep({
           {!discountPercentage ? <p className="mt-3 text-sm font-bold text-red-500">Enter a discount greater than 0 and no more than 100.</p> : null}
         </section>
       ) : (
-        <section className={`rounded-[8px] border p-5 ${styles.nested}`}>
+        <section className="border-t border-line py-4">
           <h3 className="text-base font-extrabold">Free Product</h3>
           <label className="mt-4 block text-sm font-bold">
             Search by barcode or product #
@@ -630,7 +630,7 @@ function QualificationRulesStep({
         <h2 className="text-xl font-extrabold tracking-normal">Qualification Rules</h2>
         <p className={`mt-2 text-sm font-semibold leading-6 ${styles.muted}`}>Define when a transaction counts as one punch.</p>
       </div>
-      <section className={`rounded-[8px] border p-5 ${styles.nested}`}>
+      <section className="border-t border-line py-4">
         <h3 className="text-base font-extrabold">Required Transactions</h3>
         <label className="mt-4 block max-w-sm text-sm font-bold">
           Number of qualifying transactions required
@@ -638,7 +638,7 @@ function QualificationRulesStep({
         </label>
         {requiredTransactions ? <p className={`mt-3 text-sm font-semibold ${styles.muted}`}>Customers will receive this reward after {requiredTransactions} qualifying transactions.</p> : <p className="mt-3 text-sm font-bold text-red-500">Enter a positive whole number.</p>}
       </section>
-      <section className={`rounded-[8px] border p-5 ${styles.nested}`}>
+      <section className="border-t border-line py-4">
         <h3 className="text-base font-extrabold">Minimum Transaction Amount</h3>
         <label className="mt-4 block max-w-sm text-sm font-bold">
           Minimum qualifying transaction amount
@@ -649,7 +649,7 @@ function QualificationRulesStep({
         </label>
         {minimumTransactionCents === null ? <p className="mt-3 text-sm font-bold text-red-500">Enter a valid dollar amount.</p> : <p className={`mt-3 text-sm font-semibold ${styles.muted}`}>{minimumTransactionCents === 0 ? "There is no minimum dollar requirement." : `A transaction must meet or exceed ${formatCurrency(minimumTransactionCents)} to count as one punch.`}</p>}
       </section>
-      <section className={`rounded-[8px] border p-5 ${styles.nested}`}>
+      <section className="border-t border-line py-4">
         <h3 className="text-base font-extrabold">Eligible Departments</h3>
         <label className={`mt-4 flex items-center gap-3 rounded-[8px] border p-3 text-sm font-bold ${styles.panel}`}>
           <input type="checkbox" checked={storeWide || allDepartmentsSelected} onChange={(event) => onStoreWideChange(event.target.checked)} className="size-4 accent-accent" />

@@ -116,7 +116,7 @@ function ActivityLogsWorkspace({ theme, selectedStore }: BackOfficeShellContext)
 
   return (
     <section className="space-y-5">
-      <div className={`rounded-[8px] border p-5 ${panel}`}>
+      <div className="border-b border-line pb-4">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h1 className="text-2xl font-bold tracking-normal">Activity Logs</h1>

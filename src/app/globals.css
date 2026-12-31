@@ -107,3 +107,57 @@ tbody tr:is(:hover,:focus-within) > td { background-color: color-mix(in srgb, va
     scroll-behavior: auto !important;
   }
 }
+
+/* Use the available workspace width after both navigation columns. */
+[role="main"], .settings-page { container-type: inline-size; }
+.settings-page {
+  max-width: 56rem;
+  margin-inline: auto;
+  padding-block: clamp(.5rem, 2vw, 2rem);
+}
+.settings-page > h1, .settings-page > header { margin-bottom: 1rem; }
+.settings-section, .setup-form {
+  display: grid;
+  align-items: start;
+  gap: 1rem;
+  padding-block: 1.5rem;
+}
+.settings-section + .settings-section, .setup-form { border-top: 1px solid var(--line); }
+.settings-section h2, .setup-form h2 { font-weight: 600; }
+.settings-section > div:first-child > p, .setup-form > div:first-child > p {
+  max-width: 36ch;
+  margin-top: .375rem;
+  font-size: .875rem;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--secondary);
+}
+.settings-section > *, .setup-form > * { min-width: 0; }
+.setting-rows > [role="switch"] {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: .875rem;
+}
+.setting-rows > [role="switch"] + [role="switch"] { border-top: 1px solid var(--line); }
+.setting-rows > [role="switch"]:first-child { padding-top: 0; }
+.setting-rows > [role="switch"]:last-child { padding-bottom: 0; }
+.setup-form { max-width: 65rem; }
+.setup-form > :not(:first-child) { margin-top: 0; }
+@container (min-width: 42rem) {
+  .settings-section, .setup-form {
+    grid-template-columns: minmax(12rem, 2fr) minmax(0, 3fr);
+    column-gap: clamp(2rem, 6cqw, 5rem);
+  }
+  .setup-form > :not(:first-child) { grid-column: 2; }
+}
+@container (min-width: 56rem) {
+  .setup-form { grid-template-columns: minmax(13rem, 1fr) minmax(0, 2fr); }
+}
+[role="main"] :is(input, select, textarea):not([type="checkbox"], [type="radio"]) {
+  min-width: 0;
+  font-weight: 450;
+}
+[role="main"] :is(input, select, button, a).h-11 { height: 2.5rem; }
+[role="main"] h1 + p { margin-top: .375rem; font-weight: 400; line-height: 1.5; }
+[role="main"] :is(h2, h3) + p.text-sm { font-weight: 400; }

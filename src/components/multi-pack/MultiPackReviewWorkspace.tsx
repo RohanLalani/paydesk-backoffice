@@ -158,7 +158,7 @@ function MultiPackReviewContent(context: BackOfficeShellContext) {
 
   return (
     <section className="space-y-6">
-      <div className={`rounded-[8px] border p-6 ${classes.panel}`}>
+      <div className="py-1">
         <h1 className="text-2xl font-bold tracking-normal">Multi Pack Review</h1>
         <p className={`mt-2 max-w-[760px] text-sm font-semibold leading-6 ${classes.muted}`}>
           Review pending multi-pack pricing changes before publishing them to store registers.
@@ -225,7 +225,7 @@ function Notice({ tone, message, issues = [] }: { tone: "success" | "error"; mes
 
 function BulkActionBar({ classes, count, sending, onSend }: { classes: ThemeClasses; count: number; sending: boolean; onSend: () => void }) {
   return (
-    <section className={`rounded-[8px] border p-5 ${classes.panel}`} aria-label="Bulk multi-pack review actions">
+    <section className="border-y border-line py-4" aria-label="Bulk multi-pack review actions">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-lg font-extrabold tracking-normal">Pending changes: {count}</p>

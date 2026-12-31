@@ -54,7 +54,6 @@ function InventoryAdjustmentsContent({
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
 
-  const cardClass = "border-line bg-surface";
   const nestedClass = "border-line bg-background";
   const inputClass = isDark
     ? "border-line bg-control text-foreground placeholder:text-slate-500 disabled:bg-background disabled:text-slate-500"
@@ -211,7 +210,7 @@ function InventoryAdjustmentsContent({
         {!canEdit ? <Alert tone="warning" title="You do not have permission to manage inventory adjustments." /> : null}
       </div>
 
-      <form onSubmit={handleSubmit} className={`rounded-[8px] border p-6 ${cardClass}`}>
+      <form onSubmit={handleSubmit} className="max-w-[64rem] border-t border-line pt-5">
         <div>
           <h2 className="text-lg font-bold tracking-normal">Apply Adjustment</h2>
           <p className={`mt-1.5 text-sm font-semibold leading-6 ${mutedClass}`}>
@@ -219,7 +218,7 @@ function InventoryAdjustmentsContent({
           </p>
         </div>
 
-        <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1fr)_180px_minmax(220px,0.5fr)]">
+        <div className="mt-6 grid gap-4 xl:grid-cols-[minmax(0,1fr)_9rem_minmax(12rem,0.65fr)]">
           <Field label="Barcode" error={fieldErrors.barcode}>
             <div className="flex flex-col gap-3 sm:flex-row">
               <input
@@ -308,7 +307,7 @@ function InventoryAdjustmentsContent({
         </div>
       </form>
 
-      <div className={`rounded-[8px] border p-6 ${cardClass}`}>
+      <div className="py-1">
         <div>
           <h2 className="text-lg font-bold tracking-normal">Adjustment History</h2>
           <p className={`mt-1 text-sm font-semibold leading-6 ${mutedClass}`}>

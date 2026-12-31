@@ -614,7 +614,7 @@ function ItemsWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
   const modeTone = mode === "edit" ? "bg-emerald-500/15 text-accent" : mode === "create" ? "bg-sky-500/15 text-sky-500" : "bg-tint text-accent";
 
   return (
-    <form onSubmit={handleSave} className="mx-auto w-full max-w-[1320px] space-y-6">
+    <form onSubmit={handleSave} className="mx-auto w-full max-w-[70rem] space-y-5">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-normal">Items</h1>
@@ -627,8 +627,8 @@ function ItemsWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
         </span>
       </header>
 
-      <FormSectionCard title="Barcode Lookup" subtitle="Scan, type, or paste a barcode to load an item or begin a new one." cardClass={cardClass}>
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_220px_auto_auto] lg:items-start">
+      <ItemSection title="Barcode Lookup" subtitle="Scan, type, or paste a barcode to load an item or begin a new one.">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_10rem_auto_auto] xl:items-start">
           <div>
             <TextField
               label="Barcode"
@@ -657,13 +657,13 @@ function ItemsWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
             disabled
             helperText={productNumber ? "Store product number." : "Assigned automatically for this store."}
           />
-          <div className="lg:pt-[29px]">
+          <div className="xl:pt-[29px]">
             <PrimaryButton type="button" onClick={() => void handleLookup()} disabled={isLookingUp}>
               {isLookingUp ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Search className="size-4" aria-hidden="true" />}
               {isLookingUp ? "Looking up..." : "Lookup"}
             </PrimaryButton>
           </div>
-          <div className="lg:pt-[29px]">
+          <div className="xl:pt-[29px]">
             <SecondaryButton type="button" onClick={() => void openCamera()} inputClass={inputClass}>
               <Camera className="size-4" aria-hidden="true" />
               Scan with camera
@@ -688,10 +688,10 @@ function ItemsWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
             />
           ) : null}
         </div>
-      </FormSectionCard>
+      </ItemSection>
 
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-12">
-        <FormSectionCard title="General Information" subtitle="Core item identity and classification." cardClass={cardClass} className="xl:col-span-12">
+        <ItemSection title="General Information" subtitle="Core item identity and classification." className="xl:col-span-12">
           <div className="grid gap-4 md:grid-cols-2">
             <TextField className="md:col-span-2" label="Description / Item name" value={form.name} onChange={(value) => updateField("name", value)} error={fieldErrors.name} inputClass={inputClass} required />
             <SelectField label="Sale type" value={form.saleType} onChange={(value) => updateField("saleType", value as ProductSaleType)} inputClass={inputClass} required options={[
@@ -707,9 +707,9 @@ function ItemsWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
             <SelectField label="Price group" value={form.priceGroupId} onChange={handlePriceGroupChange} inputClass={inputClass} options={priceGroups.map((item) => [item.id, item.name])} placeholder="None" />
             <ToggleRow className="md:col-span-2" label="Active item" helper="Available for sale, lookup, and product workflows." checked={form.isActive} onChange={(value) => updateField("isActive", value)} />
           </div>
-        </FormSectionCard>
+        </ItemSection>
 
-        <FormSectionCard title="Pricing and Cost" subtitle="Retail, case cost, discounts, and margin defaults." cardClass={cardClass} className="xl:col-span-12">
+        <ItemSection title="Pricing and Cost" subtitle="Retail, case cost, discounts, and margin defaults." className="xl:col-span-12">
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             <TextField label="Unit retail" value={form.unitRetail} onChange={(value) => updateField("unitRetail", value)} error={fieldErrors.unitRetail} inputClass={inputClass} helperText={priceGroupDefaultMessage || undefined} required />
             <TextField label="Online retail price" value={form.onlineRetailPrice} onChange={(value) => updateField("onlineRetailPrice", value)} error={fieldErrors.onlineRetailPrice} inputClass={inputClass} />
@@ -723,9 +723,9 @@ function ItemsWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
             <p className="text-sm font-extrabold tracking-normal">Calculated values</p>
             <MetricGrid values={calculations} className="mt-3" />
           </div>
-        </FormSectionCard>
+        </ItemSection>
 
-        <FormSectionCard title="Inventory" subtitle="Stock counts and inventory behavior." cardClass={cardClass} className="xl:col-span-6">
+        <ItemSection title="Inventory" subtitle="Stock counts and inventory behavior." className="xl:col-span-6">
           <div className="grid gap-4 md:grid-cols-2">
             <TextField
               label="Current quantity"
@@ -743,9 +743,9 @@ function ItemsWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
             <ToggleRow label="Track inventory" helper="Include this item in stock counts and low-stock workflows." checked={form.trackInventory} onChange={(value) => updateField("trackInventory", value)} />
             <ToggleRow label="Allow negative inventory" helper="Permit sales even when stock falls below zero." checked={form.allowNegativeInventory} onChange={(value) => updateField("allowNegativeInventory", value)} />
           </div>
-        </FormSectionCard>
+        </ItemSection>
 
-        <FormSectionCard title="Item Details" subtitle="Size, age restrictions, and NACS metadata." cardClass={cardClass} className="xl:col-span-6">
+        <ItemSection title="Item Details" subtitle="Size, age restrictions, and NACS metadata." className="xl:col-span-6">
           <div className="grid gap-4 md:grid-cols-2">
             <TextField label="Unit of measure" value={form.unitOfMeasure} onChange={(value) => updateField("unitOfMeasure", value)} inputClass={inputClass} />
             <TextField label="Size" value={form.size} onChange={(value) => updateField("size", value)} inputClass={inputClass} />
@@ -754,9 +754,9 @@ function ItemsWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
             <TextField label="NACS category" value={form.nacsCategory} onChange={(value) => updateField("nacsCategory", value)} inputClass={inputClass} />
             <TextField label="NACS subcategory" value={form.nacsSubCategory} onChange={(value) => updateField("nacsSubCategory", value)} inputClass={inputClass} />
           </div>
-        </FormSectionCard>
+        </ItemSection>
 
-        <FormSectionCard title="Tax and Sales Controls" subtitle="Tax setup and register behavior for this item." cardClass={cardClass} className="xl:col-span-12">
+        <ItemSection title="Tax and Sales Controls" subtitle="Tax setup and register behavior for this item." className="xl:col-span-12">
           <div className="grid gap-6">
             <div>
               <p className={`mb-3 text-xs font-extrabold uppercase tracking-[0.08em] ${mutedClass}`}>Tax configuration</p>
@@ -776,14 +776,14 @@ function ItemsWorkspaceContent({ theme, storeId, canEdit }: { theme: "light" | "
             </div>
             <div>
               <p className={`mb-3 text-xs font-extrabold uppercase tracking-[0.08em] ${mutedClass}`}>Sales controls</p>
-              <div className="grid gap-3 md:grid-cols-3 xl:grid-cols-1 2xl:grid-cols-3">
+              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 <ToggleRow label="Allow EBT" helper="Eligible for EBT tender." checked={form.allowEbt} onChange={(value) => updateField("allowEbt", value)} compact />
                 <ToggleRow label="Blue law" helper="Apply local sales restrictions." checked={form.blueLaw} onChange={(value) => updateField("blueLaw", value)} compact />
                 <ToggleRow label="Kitchen print" helper="Send to kitchen printers." checked={form.kitchenPrint} onChange={(value) => updateField("kitchenPrint", value)} compact />
               </div>
             </div>
           </div>
-        </FormSectionCard>
+        </ItemSection>
       </div>
 
       <ActionBar
@@ -823,9 +823,9 @@ function FormField({ label, error, required, helperText, children, className = "
       <span className="mt-2 block">{children}</span>
       {error ? (
         <span className="mt-2 block min-h-4 text-xs font-bold text-danger">{error}</span>
-      ) : (
-        <span className="mt-2 block min-h-4 text-xs font-semibold leading-5 text-slate-500">{helperText}</span>
-      )}
+      ) : helperText ? (
+        <span className="mt-1 block text-xs leading-5 text-slate-500">{helperText}</span>
+      ) : null}
     </label>
   );
 }
@@ -918,14 +918,14 @@ function CheckboxRow({ label, helper, checked, onChange }: { label: string; help
   );
 }
 
-function FormSectionCard({ title, subtitle, cardClass, className = "", children }: { title: string; subtitle?: string; cardClass: string; className?: string; children: ReactNode }) {
+function ItemSection({ title, subtitle, className = "", children }: { title: string; subtitle?: string; className?: string; children: ReactNode }) {
   return (
-    <section className={`rounded-[8px] border p-6 ${cardClass} ${className}`}>
+    <section className={`min-w-0 border-t border-line pt-4 ${className}`}>
       <div>
         <h2 className="text-xl font-bold tracking-normal">{title}</h2>
-        {subtitle ? <p className="mt-1 text-sm font-semibold leading-6 text-slate-500">{subtitle}</p> : null}
+        {subtitle ? <p className="mt-1 text-sm leading-5 text-slate-500">{subtitle}</p> : null}
       </div>
-      <div className="mt-6">{children}</div>
+      <div className="mt-4">{children}</div>
     </section>
   );
 }
@@ -1002,7 +1002,7 @@ function SecondaryButton({ children, inputClass, ...props }: ButtonHTMLAttribute
 
 function ActionBar({ mutedClass, updatedAt, mode, isSaving, canSave, inputClass, onReset }: { mutedClass: string; updatedAt: string | null; mode: FormMode; isSaving: boolean; canSave: boolean; inputClass: string; onReset: () => void }) {
   return (
-    <div className="sticky bottom-16 z-10 rounded-lg border p-4 lg:bottom-0 sm:flex sm:items-center sm:justify-between border-line bg-surface">
+    <div className="sticky bottom-16 z-10 border-t py-3 lg:bottom-0 sm:flex sm:items-center sm:justify-between border-line bg-surface">
       <p className={`text-xs font-semibold ${mutedClass}`}>
         {updatedAt ? `Last updated ${new Date(updatedAt).toLocaleString()}` : "Scan or enter a barcode before saving."}
       </p>

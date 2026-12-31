@@ -315,7 +315,7 @@ function PointsProgramContent({ capabilities, selectedStore, theme }: BackOffice
 
   if (!canUseLoyalty) {
     return (
-      <section className={`rounded-[8px] border p-6 ${styles.panel}`}>
+      <section className="py-1">
         <h1 className="text-2xl font-bold tracking-normal">Points Program</h1>
         <p className={`mt-2 max-w-[720px] text-sm font-semibold leading-6 ${styles.muted}`}>
           Customers will earn points from purchases and redeem those points for rewards.
@@ -338,14 +338,14 @@ function PointsProgramContent({ capabilities, selectedStore, theme }: BackOffice
 
   return (
     <section className="space-y-5">
-      <div className={`rounded-[8px] border p-6 ${styles.panel}`}>
+      <div className="py-1">
         <h1 className="text-2xl font-bold tracking-normal">Points Program</h1>
         <p className={`mt-2 max-w-[760px] text-sm font-semibold leading-6 ${styles.muted}`}>
           Configure how customers earn points, how those points convert into value, and which products can be redeemed.
         </p>
       </div>
 
-      <section className={`rounded-[8px] border p-5 ${styles.panel}`} aria-label="Points program setup">
+      <section className="border-y border-line py-4" aria-label="Points program setup">
         <Stepper steps={steps} currentIndex={stepIndex} styles={styles} />
 
         <div className="mt-7">
@@ -571,7 +571,7 @@ function RulesStep({
         </p>
       </div>
 
-      <section className={`rounded-[8px] border p-5 ${styles.nested}`}>
+      <section className="border-t border-line py-4">
         <h3 className="text-base font-extrabold">Point Earning</h3>
         <div className="mt-4 grid gap-4 md:grid-cols-[1fr_1fr]">
           <label className="text-sm font-bold">
@@ -607,7 +607,7 @@ function RulesStep({
         </p>
       </section>
 
-      <section className={`rounded-[8px] border p-5 ${styles.nested}`}>
+      <section className="border-t border-line py-4">
         <h3 className="text-base font-extrabold">Point Value</h3>
         <label className="mt-4 block max-w-sm text-sm font-bold">
           1 point equals
@@ -627,7 +627,7 @@ function RulesStep({
         )}
       </section>
 
-      <section className={`rounded-[8px] border p-5 ${styles.nested}`}>
+      <section className="border-t border-line py-4">
         <h3 className="text-base font-extrabold">Redemption Type</h3>
         <div className="mt-4 grid gap-3 lg:grid-cols-3">
           {redemptionOptions.map((option) => {

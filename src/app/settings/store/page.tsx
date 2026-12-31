@@ -1,16 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Loader2, Save } from "lucide-react";
+import { FormSelect } from "@/src/components/ui/FormSelect";
+import { saveSelectedStore } from "@/src/context/StoreContext";
+import { Loader2 } from "lucide-react";
 import { BackOfficeShell, type BackOfficeShellContext } from "@/src/components/layout/BackOfficeShell";
 import { PayDeskSwitch } from "@/src/components/ui/Switch";
 import { STORE_CAPABILITIES_UPDATED_EVENT } from "@/src/features/stores/capabilities";
 import { updateStore, updateStoreFeatures } from "@/src/features/stores/api";
 
-function StoreSettingsForm({ selectedStore, capabilities, theme }: BackOfficeShellContext) {
-  const isDark = theme === "dark";
+function StoreSettingsForm({ selectedStore, capabilities }: BackOfficeShellContext) {
   const [name, setName] = useState(selectedStore.name);
   const [address, setAddress] = useState(selectedStore.address ?? "");
+  const [timeZone, setTimeZone] = useState(selectedStore.timeZone ?? "UTC");
   const [lottery, setLottery] = useState(capabilities.lottery.available);
   const [recipeSuite, setRecipeSuite] = useState(capabilities.recipeSuite.available);
   const [isSaving, setIsSaving] = useState(false);
@@ -20,6 +22,7 @@ function StoreSettingsForm({ selectedStore, capabilities, theme }: BackOfficeShe
   useEffect(() => {
     queueMicrotask(() => {
       setName(selectedStore.name);
+      setTimeZone(selectedStore.timeZone ?? "UTC");
       setAddress(selectedStore.address ?? "");
     });
   }, [selectedStore]);
@@ -37,10 +40,12 @@ function StoreSettingsForm({ selectedStore, capabilities, theme }: BackOfficeShe
     setError("");
 
     try {
-      await updateStore(selectedStore.id, {
+      const updated = await updateStore(selectedStore.id, {
+        timeZone,
         name: name.trim(),
         address: address.trim() || null,
       });
+      saveSelectedStore({ ...selectedStore, ...updated });
       await updateStoreFeatures(selectedStore.id, {
         lottery,
         recipeSuite,
@@ -55,61 +60,74 @@ function StoreSettingsForm({ selectedStore, capabilities, theme }: BackOfficeShe
   }
 
   return (
-    <section className="rounded-[8px] border p-6 border-line bg-surface">
-      <h1 className="text-2xl font-bold tracking-normal">General</h1>
-      <p className={`mt-2 max-w-[720px] text-sm font-semibold leading-6 ${isDark ? "text-slate-400" : "text-slate-500"}`}>
-        Manage store details and included feature availability.
-      </p>
+    <div className="settings-page">
+      <h1 className="font-bold">General</h1>
+      <section className="settings-section">
+        <div>
+          <h2>Store information</h2>
+          <p>Update the name and address shown for this location.</p>
+        </div>
+        <div className="grid gap-4">
+          <label className="grid gap-1.5 text-sm font-semibold">
+            Store name
+            <input
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              className="h-10 w-full max-w-sm rounded-md border border-line bg-control px-3 font-normal"
+            />
+          </label>
+          <label className="grid gap-1.5 text-sm font-semibold">
+            Address
+            <input
+              value={address}
+              onChange={(event) => setAddress(event.target.value)}
+              className="h-10 w-full rounded-md border border-line bg-control px-3 font-normal"
+            />
+          </label>
+          <FormSelect label="Reporting time zone" value={timeZone} onChange={(event) => setTimeZone(event.target.value)}
+            selectClassName="border-line bg-control" className="max-w-sm">
+            {Array.from(new Set(["UTC", ...(Intl.supportedValuesOf?.("timeZone") ?? []), timeZone])).map((zone) => (
+              <option key={zone} value={zone}>{zone.replaceAll("_", " ")}</option>
+            ))}
+          </FormSelect>
+        </div>
+      </section>
 
-      <div className="mt-7 grid gap-5">
-        <label className="grid gap-2 text-sm font-bold">
-          Store name
-          <input
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            className="h-11 rounded-[8px] border px-3 text-sm font-semibold outline-none focus:ring-4 focus:ring-accent/25 border-line bg-surface"
-          />
-        </label>
-
-        <label className="grid gap-2 text-sm font-bold">
-          Address
-          <input
-            value={address}
-            onChange={(event) => setAddress(event.target.value)}
-            className="h-11 rounded-[8px] border px-3 text-sm font-semibold outline-none focus:ring-4 focus:ring-accent/25 border-line bg-surface"
-          />
-        </label>
-
-        <div className="grid gap-3">
-          <p className="text-sm font-bold">Included store features</p>
+      <section className="settings-section">
+        <div>
+          <h2>Included features</h2>
+          <p>Choose which tools are available at this store. Both are included at no extra charge.</p>
+        </div>
+        <div className="setting-rows">
           <PayDeskSwitch
             label="Lottery"
+            helper="Show the Lottery workspace for this store."
             checked={lottery}
             onChange={setLottery}
-            className="flex-row-reverse items-center justify-between rounded-[8px] border p-4 border-line bg-background"
           />
           <PayDeskSwitch
             label="Recipe Suite"
+            helper="Show the recipe management workspace."
             checked={recipeSuite}
             onChange={setRecipeSuite}
-            className="flex-row-reverse items-center justify-between rounded-[8px] border p-4 border-line bg-background"
           />
         </div>
+      </section>
+
+      <div className="flex flex-wrap items-center justify-end gap-4 border-t border-line pt-5">
+        {message && <p role="status" className="text-sm text-accent">{message}</p>}
+        {error && <p role="alert" className="text-sm text-danger">{error}</p>}
+        <button
+          type="button"
+          onClick={handleSave}
+          disabled={isSaving || !name.trim()}
+          className="inline-flex h-10 items-center gap-2 rounded-md bg-action px-4 text-sm font-semibold text-white hover:bg-action-hover disabled:opacity-60"
+        >
+          {isSaving && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
+          Save settings
+        </button>
       </div>
-
-      {message ? <p className="mt-4 text-sm font-bold text-accent">{message}</p> : null}
-      {error ? <p className="mt-4 text-sm font-bold text-red-500">{error}</p> : null}
-
-      <button
-        type="button"
-        onClick={handleSave}
-        disabled={isSaving || !name.trim()}
-        className="mt-6 inline-flex h-11 items-center gap-2 rounded-[7px] bg-action px-5 text-sm font-bold text-white transition hover:bg-action-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/35 disabled:cursor-not-allowed disabled:opacity-60"
-      >
-        {isSaving ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Save className="size-4" aria-hidden="true" />}
-        Save settings
-      </button>
-    </section>
+    </div>
   );
 }
 

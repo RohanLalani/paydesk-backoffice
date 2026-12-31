@@ -17,7 +17,7 @@ function OrdersUnavailableMessage({
   const isDark = theme === "dark";
 
   return (
-    <section className="rounded-[8px] border p-6 border-line bg-surface">
+    <section className="max-w-2xl py-3">
       <h1 className="text-2xl font-bold tracking-normal">{title}</h1>
       <p className={`mt-2 max-w-[720px] text-sm font-semibold leading-6 ${isDark ? "text-slate-400" : "text-slate-500"}`}>
         {message}

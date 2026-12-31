@@ -42,7 +42,7 @@ export async function updateStoreFeatures(
 
 export async function updateStore(
   storeId: string,
-  input: { name?: string; address?: string | null; businessType?: Store["businessType"] },
+  input: { timeZone?: string; name?: string; address?: string | null; businessType?: Store["businessType"] },
 ) {
   return apiClient<Store>(`/store/${storeId}`, {
     method: "PATCH",

@@ -319,7 +319,7 @@ export function MultiPackPricingWorkspace() {
 
         return (
           <section className="space-y-5">
-            <div className={`rounded-[8px] border p-6 ${panel}`}>
+            <div className="py-1">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <h1 className="text-2xl font-bold tracking-normal">Multi Pack Pricing</h1>
@@ -341,7 +341,7 @@ export function MultiPackPricingWorkspace() {
             ) : null}
             {preloadingProposal ? <div className={`rounded-[8px] border p-4 text-sm font-bold ${nested}`}>Loading pending review request...</div> : null}
 
-            <div className={`rounded-[8px] border p-5 ${panel}`}>
+            <div className="border-b border-line pb-4">
               <h2 className="text-base font-extrabold">Barcode Lookup</h2>
               <div className="mt-4 flex flex-col gap-3 sm:flex-row">
                 <input
