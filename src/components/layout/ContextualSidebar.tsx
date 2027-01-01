@@ -42,8 +42,9 @@ export function ContextualSidebar({
           const isActive = activeItem?.href === item.href;
 
           return (
+            <div key={item.href}>
+              {item.href === "/employees/setup" && <p className={"mt-4 border-t border-line px-2 pt-4 pb-2 text-[10px] font-extrabold uppercase tracking-wide " + eyebrowClass}>Payroll &amp; Compliance</p>}
             <Link
-              key={item.href}
               href={item.href}
               aria-current={isActive ? "page" : undefined}
               title={item.label}
@@ -55,7 +56,7 @@ export function ContextualSidebar({
             >
               <Icon className="size-4 shrink-0" aria-hidden="true" />
               <span className="leading-tight">{item.label}</span>
-            </Link>
+            </Link></div>
           );
         })}
       </nav>

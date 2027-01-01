@@ -1,4 +1,5 @@
 import {
+  CalendarDays, Clock3, CalendarOff, Calculator, ReceiptText,
   Blocks,
   Boxes,
   Building2,
@@ -279,8 +280,25 @@ export const primaryNavigation: PrimaryNavigationItem[] = [
     category: "personnel",
     match: ["/employees", "/staff"],
     permission: "manage_employees",
+    secondaryLabel: "Employees",
+    secondaryNavigation: [
+      { id: "employees", label: "Employee Details", icon: UserCog, href: "/employees", exact: true, description: "Employee Details" },
+      { id: "schedule", label: "Shift Scheduler", icon: CalendarDays, href: "/employees/schedule", exact: true, description: "Shift Scheduler" },
+      { id: "attendance", label: "Attendance", icon: Clock3, href: "/employees/attendance", exact: true, description: "Attendance" },
+      { id: "timesheets", label: "Timesheets", icon: ClipboardList, href: "/employees/timesheets", exact: true, description: "Timesheets" },
+      { id: "time-off", label: "Time Off", icon: CalendarOff, href: "/employees/time-off", exact: true, description: "Time Off" },
+      { id: "payroll", label: "Payroll Generator", icon: Calculator, href: "/employees/payroll", exact: true, description: "Payroll Generator" },
+      { id: "history", label: "Payroll History", icon: ReceiptText, href: "/employees/history", exact: true, description: "Payroll History" },
+      { id: "labor", label: "Labor Reports", icon: ChartColumn, href: "/employees/labor", exact: true, description: "Labor Reports" },
+      { id: "setup", label: "Payroll Setup", icon: Building2, href: "/employees/setup", exact: true, description: "Payroll Setup" },
+      { id: "tax", label: "Tax Center", icon: Landmark, href: "/employees/tax", exact: true, description: "Tax Center" },
+      { id: "compliance", label: "Compliance Center", icon: ShieldCheck, href: "/employees/compliance", exact: true, description: "Compliance Center" },
+      { id: "documents", label: "Employee Documents", icon: NotebookTabs, href: "/employees/documents", exact: true, description: "Employee Documents" },
+    ],
   },
 ];
+
+export const workforcePermissions = ["manage_employees","view_employees","manage_schedules","view_attendance","edit_attendance","approve_timesheets","manage_time_off","view_compensation","manage_compensation","generate_payroll","finalize_payroll","view_payroll_history","view_labor_reports","manage_payroll_setup","manage_payroll_provider","approve_payroll","submit_payroll","view_tax_documents","view_tax_center","manage_compliance","manage_employee_documents","administer_rules"];
 
 export function canShowPrimaryNavigationItem(
   account: AuthAccount | null,
@@ -295,6 +313,7 @@ export function canShowPrimaryNavigationItem(
     return true;
   }
 
+  if (item.key === "employees") return account.permissions?.some(p => workforcePermissions.includes(p)) === true;
   return account.permissions?.includes(item.permission) === true;
 }
 

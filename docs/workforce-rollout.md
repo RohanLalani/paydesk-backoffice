@@ -1,0 +1,55 @@
+# PayDesk workforce extension
+
+## Release decision
+
+Local development only. Do not enable real payroll processing. All provider requests are pinned to the Check sandbox. The twelve Back Office pages are available for local testing. The legal coverage matrix is a gap register. No jurisdiction is certified.
+
+## Changes in this pass
+
+Back Office routes under src/app/employees include setup, tax, compliance and documents. Controls.tsx handles store-scoped controls, Sandbox.tsx handles provider review, and WorkForm.tsx, Workforce.tsx and workforce-ui.tsx extend the existing workforce UI. ContextualSidebar.tsx and primaryNavigation.ts add the Payroll & Compliance group. src/features/workforce/TimeClock.tsx is an unmounted POS client component that requires an authenticated request function and account and store IDs.
+
+Backend changes are in prisma/schema.prisma, src/main.ts, src/permissions/permissions.service.ts and src/workforce. New files include allocation.ts, controls.ts, provider.ts, check-events.ts sources.ts and rules.ts. Existing workforce files changed for assignment, payroll, labor, attendance, scheduling, tests and authorization. Test-only changes in cart, customer, loyalty, product, purchase, store and transaction address fixture typing.
+
+The 20270101090000_payroll_controls migration follows 20261231150000_workforce. It adds LegalEmployer, WorkDepartment, ClockReceipt, WorkforceRecord, SourceObservation, nullable employer references, address JSON, department relations and permission enum values. Existing store assignments have no inferred employer. Until linked, legacy payroll still groups by owner. Complete entity mapping and review any historical period that straddles an assignment before using employer payroll. There is no automated historical transfer.
+
+New permissions are manage_payroll_setup, manage_payroll_provider, approve_payroll, submit_payroll, view_tax_documents, view_tax_center, manage_compliance, manage_employee_documents and administer_rules. Some workflows also require owner access. The tax document permission is reserved for future provider document access.
+
+## Operations
+
+Under /workforce/:storeId, GET setup, compliance, documents and tax return store controls. POST setup, department, location, review-note, rule, document, download and sandbox update or retrieve controlled resources. POST clock now accepts an eventId and ISO stamp. GET labor accepts tab=department. Provider events use POST /workforce-events/check.
+
+- Create or select a legal employer per store. Configure the employer workweek after linkage. Set matching rates, periods and timesheets across participating stores. Owner consolidation supports matching store time zones, one salary, equal or actual-time allocation and reconciled cents. Joint employment, mixed worker classifications, different time zones, complex premiums and historical transfers need qualified review. Estimated labor before finalization uses the existing salary equivalent. After finalization multi-store salary uses the saved store shares.
+- Define workforce departments independently of merchandise groups. Assign a department to an employee, shift or correction. Existing unassigned entries remain unassigned. Department-specific wage overrides are outstanding.
+- Clock events use the authenticated assignment. The POS component queues punches in local storage and retries on reconnect. Conflicts remain pending for manual review. Test physical devices and manager resolutions before cashier rollout. No POS repository was available.
+- Employee Documents handles small encrypted PDF versions and audited downloads. The browser limit is 65,000 bytes. The PDF prefix check is not malware scanning. Add scanning, retention and deletion policy, acknowledgment signing, key rotation, sensitive provider-hosted forms and recovery tests before production. Invitations use the existing email service. Local tests stub delivery and supply an authenticated principal.
+
+## Activation and recovery
+
+1. Keep the existing DATABASE_URL and DIRECT_URL isolated to a restored staging database. Verify a backup can be restored before any authorized migration. Review migration SQL, run Prisma validate, generate, migrate deploy, migrate status and compare the schema. If rollback is needed, disable new workflows, retain additive data and restore only under an approved recovery plan. Reconcile provider state before retrying any operation.
+2. Provision WORKFORCE_DOCUMENT_KEY as a protected, backed-up base64 encoding of 32 random bytes per environment. Losing it loses document access. Do not log payloads, authentication headers, employee documents or reauthentication requests.
+3. Run WORKFORCE_MONITOR=enabled on one backend instance. The in-process daily monitor observes selected DOL, California and IRS pages. A changed digest requires human review. It cannot interpret law, discover every new rule or activate numeric payroll policies.
+4. After commercial and industry approval, configure CHECK_SANDBOX_KEY, CHECK_SANDBOX_WEBHOOK_KEY and CHECK_SANDBOX_BINDINGS in protected backend configuration. Bind each local legal employer ID to an object containing company (Check company ID) and runs (local payroll run IDs mapped to Check sandbox payroll IDs), plus employees (local assignment IDs mapped to Check employee IDs). Configure the HTTPS event endpoint. Validate with an enrolled sandbox employer, synthetic employees, funding, authorizations and registration data. No direct production endpoint is configured.
+5. Verify sandbox API version, item mappings, taxes, check and direct deposit methods, per-employee reconciliation, returns, retries, notices, filings and deposit history. The current review checks each mapped employee’s gross/net and expires approvals after 15 minutes for an existing draft. It does not originate provider payroll from shifts, import withholding into finalized snapshots or confirm settlement. The webhook receiver authenticates and records matching events without changing pay status. Run a full provider acceptance test before considering rollout.
+6. Verify live identity flows in staging, including invitations, activation, password setup, sign-in, permission changes, deactivation and token revocation. No actual email delivery or real financial transaction was performed here.
+
+## Coverage and provider evaluation
+
+AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY all have unverified coverage for minimum wage, overtime, breaks, leave, payday, final pay, scheduling, exemptions, registrations, local tax and onboarding. Federal and local legal automation is also unverified. Structured city, county, state, ZIP, residence and remote work provide candidates only. Boundary resolution, nexus, reciprocity, employee exceptions, daily and double overtime, weighted regular rates and jurisdiction-specific examples require validated rules. Do not rely on account workweek configuration as a legal finding. A scoped guard supports a store-wide hourly base wage floor by work date. POST propose-floor requires an HTTPS government source, evidence, amount and effective date. POST approve-floor requires a different actor with administer_rules and an ID in WORKFORCE_RULE_REVIEWERS (comma-separated staff IDs). Only approved versions enter new timesheet checks. This guard does not determine location boundaries, coverage, legal sufficiency or exemptions. Do not enter general thresholds that do not apply uniformly to that store. Review entries and pending rule versions have no effect on calculations.
+
+Check was provisionally selected for its documented sandbox payroll preview, approval, filing, tax deposit and idempotency interfaces. Gusto Embedded also documents payroll submission and asynchronous processing. For both providers confirm commercial terms, pricing, underwriting for tobacco/vape and other retail, supported entities, exact state/DC and local coverage, multi-state workers, registrations, employer and employee onboarding, year-end forms, tax handling and payment methods in writing. No eligibility decision or price was assumed.
+
+- [Check API authentication](https://docs.checkhq.com/reference/authentication), [payroll preview and approval](https://docs.checkhq.com/docs/payroll-preview-and-approval), [company enrollment](https://docs.checkhq.com/docs/company-enrollment), [filings](https://docs.checkhq.com/docs/tax-filings), [tax deposits](https://docs.checkhq.com/reference/list-tax-deposits), [webhook signature verification](https://docs.checkhq.com/docs/the-shape-of-your-webhook-endpoint), [idempotency](https://docs.checkhq.com/docs/idempotent-requests)
+- [Gusto Embedded payroll submission](https://docs.gusto.com/embedded-payroll/v2026-06-15/reference/put-v1-companies-company_id-payrolls-payroll_id-submit)
+- [DOL regular rate](https://www.dol.gov/agencies/whd/fact-sheets/56a-regular-rate/), [California overtime guidance](https://dir.ca.gov/dlse/FAQ_overtime.htm). These are review sources, not a complete regulatory corpus.
+
+## Repeatable checks
+
+In paydesk-backend build with npm run build, run npx prisma validate, npx tsc --noEmit and npm test -- --runInBand. Use scripts/workforce-integration.cjs only with WORKFORCE_TEST_DATABASE_URL pointing to a disposable migrated PostgreSQL on 127.0.0.1 port 54783. It creates synthetic entities, employees and payroll, stubs invitations and calls the authenticated controller with test principals. It does not exercise a real identity session or provider. In paydesk-backoffice run npm run lint, npx tsc --noEmit, npm test, node scripts/test-retail.mjs and npm run desktop:build -- --no-bundle.
+
+## Local validation results
+
+- The isolated PostgreSQL database has all 32 migrations. Prisma validation and migration status passed. Schema comparison found no difference.
+- Backend Nest build, no-emit TypeScript and scoped ESLint passed. All 209 Jest tests in 21 suites passed. Test-only changes fixed 34 pre-existing type errors.
+- The repeatable controller integration test passed with two synthetic stores, historical wages, overnight attendance, unpaid and paid breaks, salaried allocation, local wage floor review, payroll duplicates, voids, locked hours, PDF generation, scoped document downloads and offline event replay. A synthetic reviewer was supplied to the rule service. This did not test staff identity verification over HTTP.
+- The Back Office static export, Windows desktop build, TypeScript, lint, UI audit and retail checks passed locally. Chrome used a simulated session and intercepted backend requests. Screenshots and the tests do not verify financial integration, provider approval, mail delivery, live authentication, disaster recovery or statutory compliance.
+- Approval before using this software for payroll still requires verified rule coverage, tax and provider reconciliation, independent security review, POS and identity testing and qualified payroll sign-off.

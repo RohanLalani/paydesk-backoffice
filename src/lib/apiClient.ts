@@ -82,6 +82,7 @@ export async function apiClient<T>(
   }
 
   const contentType = response.headers.get("content-type");
+  if (response.ok && contentType?.includes("application/pdf")) return (await response.blob()) as T;
   const hasJson = contentType?.includes("application/json");
   const payload = hasJson ? await response.json().catch(() => null) : null;
 

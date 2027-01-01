@@ -8,6 +8,7 @@ import type { AuthAccount } from "@/src/features/auth/types";
 import type { Store } from "@/src/features/stores/types";
 import type { StoreCapabilities } from "@/src/features/stores/types";
 import { useStoreCapabilities } from "@/src/features/stores/capabilities";
+import { apiClient } from "@/src/lib/apiClient";
 import { getSelectedStore } from "@/src/context/StoreContext";
 import { getAccount, getToken } from "@/src/lib/authStorage";
 import { getStoreTypeConfig } from "@/src/lib/storeTypeConfig";
@@ -354,6 +355,15 @@ export function BackOfficeShell({
 
     router.replace("/dashboard");
   }, [account, isReady, requiredPermission, router]);
+
+  useEffect(() => {
+    if (!selectedStore || account?.role !== "manager") return;
+    const controller = new AbortController();
+    apiClient<{permissions:string[]}>("/workforce/"+selectedStore.id+"/access",{signal:controller.signal})
+      .then(({permissions})=>{ if(!controller.signal.aborted) setAccount(previous=>previous?{...previous,permissions}:previous); })
+      .catch(()=>{ /* Protected endpoints still verify each request. */ });
+    return ()=>controller.abort();
+  }, [selectedStore,account?.role]);
 
   const shellStyles = useMemo(() => {
     const isDark = theme === "dark";
